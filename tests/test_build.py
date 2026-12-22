@@ -1,13 +1,15 @@
 """정적 페이지 테스트. 원본 자료로 사이트 전체를 한 번 만들어 확인한다."""
 
+import json
 import re
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from customs.build import build_site, headline_case, similar_products
+from customs.build import build_site, content_version, headline_case, similar_products
 from customs.edition import latest_edition
 from customs.verdict import Product, Rules, judge
 
@@ -31,7 +33,8 @@ class Page(HTMLParser):
         self.verdict = ""
         self.html = path.read_text(encoding="utf-8")
         self.feed(self.html)
-        self.text = " ".join(unescape(re.sub(r"<[^>]+>", " ", self.html)).split())
+        shown = re.sub(r"<script.*?</script>", " ", self.html, flags=re.S)
+        self.text = " ".join(unescape(re.sub(r"<[^>]+>", " ", shown)).split())
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -126,8 +129,12 @@ def test_forbidden_wording_is_absent(pages: dict[str, Page]) -> None:
     assert found == set()
 
 
-def test_pages_read_without_scripts(pages: dict[str, Page]) -> None:
-    assert [path for path, page in pages.items() if "script" in page.tags] == []
+def test_scripts_only_come_from_this_site(pages: dict[str, Page]) -> None:
+    """내용은 HTML에 다 있고, 스크립트는 가방에만 쓴다. 외부 스크립트는 없다."""
+    for path, page in pages.items():
+        scripts = re.findall(r"<script[^>]*>", page.html)
+        assert all("json" in s or re.search(r'src="(\./|\.\./\.\./)static/', s) for s in scripts)
+        assert len(scripts) == (2 if path == "." else 1), path
 
 
 def test_internal_links_resolve(site: Path, pages: dict[str, Page]) -> None:
@@ -141,7 +148,10 @@ def test_internal_links_resolve(site: Path, pages: dict[str, Page]) -> None:
             file = (site / path / target).resolve()
             if target == "" or target.endswith("/"):
                 file /= "index.html"
-            if not file.is_file() or (anchor and anchor not in by_file[file].ids):
+            shares_bag = anchor.startswith("bag=")
+            if not file.is_file() or (
+                anchor and not shares_bag and anchor not in by_file[file].ids
+            ):
                 broken.append((path, link))
     assert broken == []
 
@@ -198,3 +208,86 @@ def test_unconfirmed_page_tells_what_to_do_per_ingredient(
     for row, rule in zip(rows, rules.controlled_ingredients, strict=True):
         assert rule.name_ko in row
         assert LABELS[rule.verdict] in row
+
+
+@pytest.fixture(scope="session")
+def client(pages: dict[str, Page]) -> dict[str, Any]:
+    """브라우저 코드가 읽는 자료."""
+    data: dict[str, Any] = json.loads(
+        pages["."].first(r'<script type="application/json" id="data">(.*?)</script>')
+    )
+    return data
+
+
+def test_client_data_carries_the_judged_verdict(
+    client: dict[str, Any], products: tuple[Product, ...], rules: Rules
+) -> None:
+    assert {i: p["verdict"] for i, p in client["products"].items()} == {
+        p.id: judge(p, rules) for p in products
+    }
+    assert [i["id"] for i in client["ingredients"]] == [c.id for c in rules.controlled_ingredients]
+
+
+def test_client_hits_have_amount_and_law(client: dict[str, Any]) -> None:
+    eve = client["products"]["eve-quick-dx"]
+    assert eve["basis"] == "2정"
+    assert eve["hits"] == [
+        {
+            "id": "allylisopropylacetylurea",
+            "ja": "アリルイソプロピルアセチル尿素",
+            "amount": "60mg",
+        }
+    ]
+
+
+def test_alternatives_come_from_the_same_answer_and_have_no_hits(client: dict[str, Any]) -> None:
+    products = client["products"]
+    assert products["eve-quick"]["others"] == ["loxonin-s", "tylenol-a"]
+    for product in products.values():
+        if product["verdict"] != "stop":
+            assert product["others"] == []
+        assert all(products[i]["verdict"] == "pass" for i in product["others"])
+
+
+def test_ids_fit_in_the_share_address(client: dict[str, Any]) -> None:
+    """주소에서 .은 약 사이, _는 수량, t-는 붙여 넣은 성분표를 뜻한다."""
+    assert all(re.fullmatch(r"(?!t-)[a-z0-9-]+", i) for i in client["products"])
+    assert all(re.fullmatch(r"[a-z]+", i["id"]) for i in client["ingredients"])
+
+
+def test_product_page_can_be_put_in_the_bag(pages: dict[str, Page]) -> None:
+    assert "../../#bag=eve-a" in pages["p/eve-a"].links
+
+
+def test_home_offers_to_pick_every_product(
+    pages: dict[str, Page], products: tuple[Product, ...]
+) -> None:
+    buttons = re.findall(r'data-add="([^"]+)"', pages["."].html)
+    assert sorted(buttons) == sorted(p.id for p in products)
+
+
+def test_client_source_is_named_for_what_it_is(client: dict[str, Any]) -> None:
+    """제삼자 사이트를 공식 설명서라고 적으면 안 된다."""
+    products = client["products"]
+    assert products["claritin-ex"]["source"]["label"] == "의약품 정보 사이트"
+    assert products["eve-a"]["source"]["label"] == "제조사 제품 설명"
+    assert products["gaster-10"]["source"] is None
+
+
+def test_static_address_changes_with_content(tmp_path: Path) -> None:
+    """배포 뒤에 새 HTML이 브라우저에 남은 옛 스크립트를 부르면 안 된다."""
+    (tmp_path / "a.js").write_text("1", encoding="utf-8")
+    first = content_version(tmp_path)
+    assert content_version(tmp_path) == first
+
+    (tmp_path / "a.js").write_text("2", encoding="utf-8")
+    assert content_version(tmp_path) != first
+
+
+def test_pages_use_the_versioned_static_folder(site: Path, pages: dict[str, Page]) -> None:
+    version = content_version(DATA.parent / "static")
+    assert [p.name for p in (site / "static").iterdir()] == [version]
+    for path, page in pages.items():
+        static = [link for link in page.links if "static/" in link]
+        assert static, path
+        assert all(f"static/{version}/" in link for link in static), path

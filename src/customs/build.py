@@ -1,7 +1,9 @@
 """Jinja2로 정적 HTML을 만든다. 실행: python -m customs.build"""
 
+import hashlib
 import logging
 import shutil
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -155,6 +157,14 @@ def similar_products(product: Product, products: Iterable[Product]) -> list[Prod
     ]
 
 
+def content_version(directory: Path) -> str:
+    """폴더 내용으로 만든 짧은 값. 파일이 바뀌면 주소도 바뀌어 옛 저장본을 쓰지 않는다."""
+    digest = hashlib.sha256()
+    for path in sorted(directory.iterdir()):
+        digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()[:10]
+
+
 def build_site(data_dir: Path, out_dir: Path) -> None:
     """자료를 읽어 사이트 전체를 다시 만든다."""
     rules = load_rules(data_dir / "rules.json")
@@ -181,9 +191,11 @@ def build_site(data_dir: Path, out_dir: Path) -> None:
     # 표에서 빠진 약의 옛 판정이 남지 않게 만든 폴더를 비우고 시작한다.
     for name in ("p", "static"):
         shutil.rmtree(out_dir / name, ignore_errors=True)
-    shutil.copytree(ROOT / "static", out_dir / "static")
+    version = content_version(ROOT / "static")
+    env.globals["static"] = f"static/{version}/"
+    shutil.copytree(ROOT / "static", out_dir / "static" / version)
 
-    _write(out_dir / "index.html", _home(env, edition, entries))
+    _write(out_dir / "index.html", _home(env, edition, entries, rules))
     for entry in entries.values():
         html = env.get_template("product.html").render(
             root="../../",
@@ -205,7 +217,7 @@ def _entry(product: Product, rules: Rules) -> Entry:
     return Entry(product, judge(product, rules), hits)
 
 
-def _home(env: Environment, edition: Edition, entries: Mapping[str, Entry]) -> str:
+def _home(env: Environment, edition: Edition, entries: Mapping[str, Entry], rules: Rules) -> str:
     question = next(q for q in edition.questions if q.slug == HEADLINE_QUESTION)
     case = headline_case(question, {i: e.product for i, e in entries.items()})
     return env.get_template("home.html").render(
@@ -216,7 +228,61 @@ def _home(env: Environment, edition: Edition, entries: Mapping[str, Entry]) -> s
         question=question,
         entries=entries,
         groups=[(v, [e for e in entries.values() if e.verdict is v]) for v in LABELS],
+        client=_client_data(edition, entries, rules),
     )
+
+
+def _client_data(edition: Edition, entries: Mapping[str, Entry], rules: Rules) -> dict[str, object]:
+    """가방이 브라우저에서 쓸 자료. 판정은 여기서 끝내고 브라우저는 다시 계산하지 않는다."""
+    return {
+        "labels": LABELS,
+        "allowance": f"{rules.allowance.text_ko}만 들고 올 수 있다.",
+        "ingredients": [
+            {
+                "id": c.id,
+                "ko": c.name_ko,
+                "names": [*c.name_ja, *c.name_en, c.name_ko],
+                "law": c.law,
+                "source": c.source_url,
+                "verdict": c.verdict,
+            }
+            for c in rules.controlled_ingredients
+        ],
+        "products": {
+            i: {
+                "ja": e.product.name_ja,
+                "ko": e.product.name_ko,
+                "verdict": e.verdict,
+                "basis": e.basis,
+                "source": _source(e.product),
+                "hits": [
+                    {"id": h.rule.id, "ja": h.ingredient.name_ja, "amount": h.ingredient.amount}
+                    for h in e.hits
+                ],
+                "others": _others(i, edition, entries) if e.verdict is Verdict.STOP else [],
+            }
+            for i, e in entries.items()
+        },
+    }
+
+
+def _source(product: Product) -> dict[str, str] | None:
+    if product.source_url is None or product.source_type is None:
+        return None
+    return {"url": product.source_url, "label": SOURCE_LABELS[product.source_type]}
+
+
+def _others(product_id: str, edition: Edition, entries: Mapping[str, Entry]) -> list[str]:
+    """이 약을 말한 답에 함께 나온 약 가운데 걸리는 성분이 없는 약. 많이 나온 것부터다."""
+    together = Counter(
+        m.product_id
+        for question in edition.questions
+        for answer in question.answers
+        if answer.named(product_id)
+        for m in answer.mentions
+        if m.product_id and entries[m.product_id].verdict is Verdict.PASS
+    )
+    return sorted(together, key=lambda i: (-together[i], i))
 
 
 def _belt(question: QuestionRecord, entries: Mapping[str, Entry], star: str) -> list[Entry]:

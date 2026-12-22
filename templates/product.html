@@ -3,6 +3,7 @@
 {% set product = entry.product %}
 {% block title %}{{ entry.product.name_ko }} 한국 반입, 걸리는 성분과 근거 | 세관 검색대{% endblock %}
 {% block description %}{{ entry.product.name_ko }}({{ entry.product.name_ja }}): {{ entry.label }}. {{ entry.product.reason_ko }}{% endblock %}
+{% block script %}<script type="module" src="{{ root }}{{ static }}product.js"></script>{% endblock %}
 {% block main %}
 <section class="result" data-page-verdict="{{ entry.verdict }}">
   <svg class="scan" viewBox="0 0 390 220" role="img" aria-label="X선 화면. {{ product.name_ko }} 상자, {{ entry.label }}.">
@@ -16,6 +17,7 @@
     <p>{{ product.reason_ko }}</p>
     {% if product.discontinued %}<p>지금은 만들지 않는 약이다.</p>{% endif %}
     {% if product.note_ko %}<p>{{ product.note_ko }}</p>{% endif %}
+    <a class="button" href="{{ root }}#bag={{ product.id }}" data-add="{{ product.id }}">내 가방에 담기</a>
   </div>
 </section>
 
@@ -47,7 +49,7 @@
   <h2>이름이 비슷한 약</h2>
   <ul class="list">
     {% for e in similar %}
-    <li><a href="../{{ e.product.id }}/"><span class="mark mark-{{ e.verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}, {{ e.label }}</span></span></a></li>
+    <li><a href="../{{ e.product.id }}/" data-carry><span class="mark mark-{{ e.verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}, {{ e.label }}</span></span></a></li>
     {% endfor %}
   </ul>
 </section>
@@ -83,5 +85,5 @@
   <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
 </section>
 
-<p><a class="button" href="{{ root }}#medicines">다른 약 찾기</a></p>
+<p class="find"><a href="{{ root }}#medicines" data-carry>다른 약 찾기</a></p>
 {% endblock %}

@@ -10,12 +10,13 @@
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{{ self.description() }}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="{{ root }}static/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{{ root }}static/style.css">
+<link rel="icon" href="{{ root }}{{ static }}icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}{{ static }}style.css">
+{% block script %}{% endblock %}
 </head>
 <body>
 <header class="top">
-  <a href="{{ root }}">세관 검색대</a>
+  <a href="{{ root }}" data-carry>세관 검색대</a>
 </header>
 <main>
 {% block main %}{% endblock %}

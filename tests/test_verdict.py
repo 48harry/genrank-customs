@@ -1,10 +1,17 @@
 """판정 테스트. 원본 표의 69개 전부와 성분 이름 겹침을 확인한다."""
 
+import json
 from collections import Counter
+from pathlib import Path
+from typing import Any
 
 import pytest
 
 from customs.verdict import Product, Rules, Verdict, find_controlled, judge
+
+CASES: list[dict[str, Any]] = json.loads(
+    (Path(__file__).parent / "cases" / "find_controlled.json").read_text(encoding="utf-8")
+)
 
 
 def make(*ingredients: str, verdict: str = "pass", source_type: str | None = "maker") -> Product:
@@ -69,30 +76,10 @@ def test_similar_names_get_their_own_verdict(
     assert (judge(by_id[left], rules), judge(by_id[right], rules)) == expected
 
 
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("ジヒドロコデインリン酸塩", ["dihydrocodeine"]),
-        ("コデインリン酸塩水和物", ["codeine"]),
-        ("Dihydrocodeine Phosphate", ["dihydrocodeine"]),
-        ("디히드로코데인인산염", ["dihydrocodeine"]),
-        ("ジヒドロコデインリン酸塩、コデインリン酸塩", ["dihydrocodeine", "codeine"]),
-        ("ｼﾞﾋﾄﾞﾛｺﾃﾞｲﾝﾘﾝ酸塩", ["dihydrocodeine"]),
-        ("ジヒドロ\nコデイン リン酸塩", ["dihydrocodeine"]),
-        ("アリルイソプロピルアセチル尿素", ["allylisopropylacetylurea"]),
-        ("ブロムワレリル尿素", ["bromovalerylurea"]),
-        ("デキストロメトルファン臭化水素酸塩水和物", ["dextromethorphan"]),
-        ("アセトアミノフェン", []),
-        ("", []),
-    ],
-)
-def test_find_controlled(rules: Rules, text: str, expected: list[str]) -> None:
-    assert find_controlled(text, rules) == expected
-
-
-def test_removed_long_name_does_not_join_its_neighbours(rules: Rules) -> None:
-    """긴 이름을 지운 자리의 앞뒤가 붙어 없는 성분이 생기면 안 된다."""
-    assert find_controlled("コデジヒドロコデインイン", rules) == ["dihydrocodeine"]
+@pytest.mark.parametrize("case", CASES, ids=[c["text"][:12] for c in CASES])
+def test_find_controlled(rules: Rules, case: dict[str, Any]) -> None:
+    """같은 사례를 tests/js의 브라우저 코드 테스트도 쓴다."""
+    assert find_controlled(case["text"], rules) == case["expected"]
 
 
 def test_strictest_verdict_wins(rules: Rules) -> None:

@@ -1,0 +1,16 @@
+[
+  {"text": "ジヒドロコデインリン酸塩", "expected": ["dihydrocodeine"]},
+  {"text": "コデインリン酸塩水和物", "expected": ["codeine"]},
+  {"text": "Dihydrocodeine Phosphate", "expected": ["dihydrocodeine"]},
+  {"text": "디히드로코데인인산염", "expected": ["dihydrocodeine"]},
+  {"text": "ジヒドロコデインリン酸塩、コデインリン酸塩", "expected": ["dihydrocodeine", "codeine"]},
+  {"text": "ｼﾞﾋﾄﾞﾛｺﾃﾞｲﾝﾘﾝ酸塩", "expected": ["dihydrocodeine"]},
+  {"text": "ジヒドロ\nコデイン　リン酸塩", "expected": ["dihydrocodeine"]},
+  {"text": "コデジヒドロコデインイン", "expected": ["dihydrocodeine"]},
+  {"text": "アリルイソプロピルアセチル尿素", "expected": ["allylisopropylacetylurea"]},
+  {"text": "ブロムワレリル尿素", "expected": ["bromovalerylurea"]},
+  {"text": "デキストロメトルファン臭化水素酸塩水和物", "expected": ["dextromethorphan"]},
+  {"text": "2錠中 イブプロフェン 200mg\nアリルイソプロピル\nアセチル尿素 60mg\n無水カフェイン 80mg", "expected": ["allylisopropylacetylurea"]},
+  {"text": "アセトアミノフェン", "expected": []},
+  {"text": "", "expected": []}
+]
