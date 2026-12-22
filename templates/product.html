@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% import "xray.html" as xray %}
+{% set product = entry.product %}
+{% block title %}{{ entry.product.name_ko }} 한국 반입, 걸리는 성분과 근거 | 세관 검색대{% endblock %}
+{% block description %}{{ entry.product.name_ko }}({{ entry.product.name_ja }}): {{ entry.label }}. {{ entry.product.reason_ko }}{% endblock %}
+{% block main %}
+<section class="result" data-page-verdict="{{ entry.verdict }}">
+  <svg class="scan" viewBox="0 0 390 220" role="img" aria-label="X선 화면. {{ product.name_ko }} 상자, {{ entry.label }}.">
+    {{ xray.defs() }}
+    <path class="belt" d="M0 194H390M0 202H390"/>
+    <g transform="translate(105 42)">{{ xray.box(entry) }}</g>
+  </svg>
+  <div class="finding">
+    <h1>{{ product.name_ko }}<span lang="ja">{{ product.name_ja }}</span></h1>
+    <p class="verdict say-{{ entry.verdict }}">{{ entry.label }}</p>
+    <p>{{ product.reason_ko }}</p>
+    {% if product.discontinued %}<p>지금은 만들지 않는 약이다.</p>{% endif %}
+    {% if product.note_ko %}<p>{{ product.note_ko }}</p>{% endif %}
+  </div>
+</section>
+
+{% if entry.hits %}
+<section>
+  <h2>걸린 성분과 근거</h2>
+  {% for hit in entry.hits %}
+  <dl class="facts">
+    <div><dt>성분</dt><dd><strong>{{ hit.rule.name_ko }}</strong> <span lang="ja">{{ hit.ingredient.name_ja }}</span></dd></div>
+    <div><dt>함량</dt><dd>{{ hit.ingredient.amount or "표기 없음" }}{% if entry.basis %}, {{ entry.basis }} 기준{% endif %}</dd></div>
+    <div><dt>법령</dt><dd><a href="{{ hit.rule.source_url }}">{{ hit.rule.law }}</a>, {{ hit.rule.class_ko }}</dd></div>
+  </dl>
+  {% endfor %}
+</section>
+{% elif entry.verdict == "unknown" %}
+<section>
+  <h2>상자에서 이 글자를 찾아본다</h2>
+  <p>성분표(<span lang="ja">成分</span>)에 아래 이름이 있으면 옆에 적은 대로 한다. 하나도 없더라도 이 표만으로는 판정할 수 없다.</p>
+  <ul class="look">
+    {% for rule in rules.controlled_ingredients %}
+    <li><span lang="ja">{{ rule.name_ja|join(", ") }}</span> {{ rule.name_ko }}, <strong class="say-{{ rule.verdict }}">{{ labels[rule.verdict] }}</strong></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if similar %}
+<section>
+  <h2>이름이 비슷한 약</h2>
+  <ul class="list">
+    {% for e in similar %}
+    <li><a href="../{{ e.product.id }}/"><span class="mark mark-{{ e.verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}, {{ e.label }}</span></span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>성분표</h2>
+  {% if product.ingredients %}
+  <table>
+    <thead><tr><th scope="col">성분</th><th scope="col">{{ entry.basis + "에 든 양" if entry.basis else "함량" }}</th></tr></thead>
+    <tbody>
+      {% set caught = entry.hits|map(attribute="ingredient")|list %}
+      {% for i in product.ingredients %}
+      <tr{% if i in caught %} class="caught"{% endif %}><td lang="ja">{{ i.name_ja }}</td><td>{{ i.amount or "표기 없음" }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>공식 성분표를 아직 확인하지 못했다.</p>
+  {% endif %}
+  {% if product.source_url %}
+  <p><a href="{{ product.source_url }}">{{ source_labels[product.source_type] }}</a>, 확인한 날짜 {{ product.checked_at }}</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>이 약을 말한 일본 AI</h2>
+  {% for n in namings %}
+  <p>{{ n.label }} 질문에서 {{ n.question.answers|length }}곳 중 {{ n.answers|length }}곳: {{ n.answers|map(attribute="name")|join(", ") }}</p>
+  {% else %}
+  <p>이번 측정의 질문 {{ edition.questions|length }}개에서 이 제품 이름을 그대로 말한 AI는 없었다.</p>
+  {% endfor %}
+  <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+</section>
+
+<p><a class="button" href="{{ root }}#medicines">다른 약 찾기</a></p>
+{% endblock %}

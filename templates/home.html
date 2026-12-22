@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "xray.html" as xray %}
+{% block title %}일본에서 산 약, 한국 세관에서 걸릴까 | 세관 검색대{% endblock %}
+{% block description %}일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. 이브는 한국에 못 들고 온다. 일본 약 {{ entries|length }}개의 성분과 반입 판정을 본다.{% endblock %}
+{% block main %}
+{% set hit = star.hits[0] %}
+<div class="case">
+  <svg class="scan" viewBox="0 0 390 250" role="img" aria-label="X선 화면. {{ star.product.name_ko }} 상자의 알약이 짙게 보이고 {{ star.label }} 도장이 찍혀 있다.">
+    {{ xray.defs() }}
+    <path class="belt" d="M0 214H390M0 222H390"/>
+    <g class="train">
+      {% for entry in belt %}
+      {% set x = 105 + (loop.index0 - belt.index(star)) * 205 %}
+      <g transform="translate({{ x }} 62)"{% if entry == star %} class="star"{% endif %}>{{ xray.box(entry) }}</g>
+      {% endfor %}
+    </g>
+    <path class="alarm" d="M95 72V52H115M275 52H295V72M295 202V222H275M115 222H95V202"/>
+    {{ xray.stamp(star.label, 212, 196) }}
+  </svg>
+  <div class="finding">
+    <h1>일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. <br>이브는 한국에 못 들고 온다.</h1>
+    <p class="hit"><strong>{{ hit.rule.name_ko }} {{ hit.ingredient.amount }}</strong> {{ star.product.name_ko }} {{ star.basis }}에 든 양</p>
+    <p><a href="{{ hit.rule.source_url }}">{{ hit.rule.law }}</a>, {{ hit.rule.class_ko }}</p>
+    <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+    <a class="button" href="#medicines">내가 산 약 찾기</a>
+  </div>
+</div>
+
+<section id="answers">
+  <h2>두통약을 묻자 AI마다 이렇게 답했다</h2>
+  <p>질문 원문은 <q lang="ja">{{ question.text }}</q>이다. 순서는 약의 좋고 나쁨과 상관없다.</p>
+  <dl class="answers">
+    {% for answer in question.answers %}
+    <div>
+      <dt>{{ answer.name }}</dt>
+      <dd>
+        {% if answer.mentions %}
+        <ul>
+          {% for mention in answer.mentions %}
+          <li>
+            {% if mention.product_id %}
+            {% set e = entries[mention.product_id] %}
+            <a href="p/{{ e.product.id }}/"><span class="mark mark-{{ e.verdict }}"></span>{{ e.product.name_ko }}<span class="say say-{{ e.verdict }}">{{ e.label }}</span></a>
+            {% else %}
+            <span class="plain"><span class="mark mark-unknown"></span><span lang="ja">{{ mention.name }}</span><span class="say">제품을 하나로 정할 수 없음</span></span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <span class="plain">제품 이름 없이 답했다</span>
+        {% endif %}
+      </dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section id="medicines">
+  <h2>내가 산 약 찾기</h2>
+  <p>상자에 적힌 일본어 이름과 끝 글자까지 맞춰 본다. 록소닌 S는 걸리는 성분이 없지만 록소닌 S 프리미엄은 두고 와야 한다.</p>
+  <ul class="jump">
+    {% for verdict, items in groups %}
+    <li><a href="#{{ verdict }}"><span class="mark mark-{{ verdict }}"></span>{{ labels[verdict] }} <b>{{ items|length }}</b></a></li>
+    {% endfor %}
+  </ul>
+  {% for verdict, items in groups %}
+  <h3 id="{{ verdict }}" class="say-{{ verdict }}">{{ labels[verdict] }}</h3>
+  <ul class="list">
+    {% for e in items %}
+    <li><a href="p/{{ e.product.id }}/"><span class="mark mark-{{ verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}{% if e.product.discontinued %}, 단종{% endif %}</span></span></a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endblock %}

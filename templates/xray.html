@@ -1,0 +1,42 @@
+{# 가로 180, 세로 150인 상자 하나. 짙을수록 걸리는 성분이 있다는 뜻이다. #}
+{% macro box(entry) %}
+<g class="box box-{{ entry.verdict }}">
+  <rect class="carton" width="180" height="150" rx="3"/>
+  <path class="fold" d="M0 34H180M12 0V150M168 0V150"/>
+  <text class="name" x="90" y="23" text-anchor="middle" lang="ja"{% if entry.product.name_ja|length > 11 %} textLength="152" lengthAdjust="spacingAndGlyphs"{% endif %}>{{ entry.product.name_ja }}</text>
+  {% if entry.verdict == "unknown" %}
+  <rect class="unseen" x="24" y="46" width="132" height="92"/>
+  {% elif entry.shape == "patch" %}
+  <rect class="sheet" x="26" y="50" width="104" height="70" rx="6"/>
+  <rect class="sheet" x="38" y="58" width="104" height="70" rx="6"/>
+  <rect class="sheet" x="50" y="66" width="104" height="70" rx="6"/>
+  {% elif entry.shape == "pills" %}
+  {% for y in (44, 94) %}
+  <rect class="foil" x="22" y="{{ y }}" width="136" height="46" rx="4"/>
+  {% for row in range(2) %}{% for col in range(5) %}
+  <ellipse class="pill" cx="{{ 38 + col * 26 }}" cy="{{ y + 13 + row * 20 }}" rx="10" ry="6.5"/>
+  {% endfor %}{% endfor %}
+  {% endfor %}
+  {% else %}
+  <rect class="foil" x="58" y="48" width="64" height="88" rx="8"/>
+  <rect class="fill" x="66" y="74" width="48" height="54" rx="4"/>
+  {% endif %}
+</g>
+{% endmacro %}
+
+{% macro stamp(text, x, y) %}
+<g transform="translate({{ x }} {{ y }}) rotate(-8)">
+  <g class="stamp">
+    <rect x="-80" y="-24" width="160" height="48" rx="4"/>
+    <text text-anchor="middle" y="9">{{ text }}</text>
+  </g>
+</g>
+{% endmacro %}
+
+{% macro defs() %}
+<defs>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect class="hatch" width="4" height="9"/>
+  </pattern>
+</defs>
+{% endmacro %}

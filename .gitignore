@@ -17,3 +17,9 @@ __pycache__/
 .coverage
 htmlcov/
 dist/
+
+# 만들어 내는 사이트
+/site/
+
+# 편집기와 도구 설정
+/.claude/

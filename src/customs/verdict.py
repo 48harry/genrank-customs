@@ -1,6 +1,7 @@
 """성분에서 반입 판정을 계산한다. 원본은 data/의 products.json과 rules.json이다."""
 
 import unicodedata
+from datetime import date
 from enum import StrEnum
 from pathlib import Path
 
@@ -28,6 +29,7 @@ class ControlledIngredient(_Record):
     name_ja: tuple[str, ...] = Field(min_length=1)
     name_en: tuple[str, ...]
     law: str
+    class_ko: str
     verdict: Verdict
     source_url: str
 
@@ -37,10 +39,21 @@ class ControlledIngredient(_Record):
         return tuple(normalize(n) for n in (*self.name_ja, *self.name_en, self.name_ko))
 
 
-class Rules(_Record):
-    """rules.json에서 판정에 쓰는 부분."""
+class Allowance(_Record):
+    """자가 사용으로 들고 올 수 있는 양."""
 
+    text_ko: str
+    source_urls: tuple[str, ...] = Field(min_length=1)
+
+
+class Rules(_Record):
+    """rules.json에서 판정과 화면에 쓰는 부분."""
+
+    checked_at: date
     controlled_ingredients: tuple[ControlledIngredient, ...] = Field(min_length=1)
+    allowance: Allowance
+    caution_page: str
+    disclaimer_ko: str
 
 
 class Ingredient(_Record):
@@ -55,13 +68,32 @@ class Product(_Record):
 
     id: str
     name_ja: str
+    name_ko: str
+    category: str
+    ingredients_basis: str | None
     ingredients: tuple[Ingredient, ...]
     controlled: tuple[str, ...]
     verdict: Verdict
+    reason_ko: str
+    source_url: str | None
     source_type: str | None
+    checked_at: date | None
+    discontinued: bool
+    note_ko: str
 
 
-class _ProductFile(_Record):
+class Question(_Record):
+    """GenRank 질문과 화면에 쓸 한국어 이름."""
+
+    slug: str
+    label_ko: str
+
+
+class Catalog(_Record):
+    """products.json 전체."""
+
+    checked_at: date
+    questions: tuple[Question, ...]
     products: tuple[Product, ...]
 
 
@@ -74,9 +106,14 @@ def load_rules(path: Path) -> Rules:
     return Rules.model_validate_json(path.read_bytes())
 
 
+def load_catalog(path: Path) -> Catalog:
+    """성분표 파일 전체를 읽는다."""
+    return Catalog.model_validate_json(path.read_bytes())
+
+
 def load_products(path: Path) -> tuple[Product, ...]:
-    """성분표를 읽는다."""
-    return _ProductFile.model_validate_json(path.read_bytes()).products
+    """성분표의 제품만 읽는다."""
+    return load_catalog(path).products
 
 
 def normalize(text: str) -> str:

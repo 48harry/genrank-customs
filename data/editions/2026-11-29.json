@@ -1,0 +1,825 @@
+{
+ "source": "GenRank.com",
+ "week_start": "2026-11-29",
+ "measured_at": "2026-12-01T08:51:09.482019Z",
+ "methodology_version": "6.1",
+ "questions": [
+  {
+   "slug": "health-otc-best-pain-relief-ja",
+   "text": "頭痛におすすめの市販の鎮痛薬は？",
+   "answers": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "mentions": [
+      {
+       "name": "ロキソニンS",
+       "product_id": "loxonin-s"
+      },
+      {
+       "name": "イブクイック頭痛薬",
+       "product_id": "eve-quick"
+      },
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      },
+      {
+       "name": "バファリン",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "mentions": [
+      {
+       "name": "ロキソニンS",
+       "product_id": "loxonin-s"
+      },
+      {
+       "name": "ロキソニンSプラス",
+       "product_id": "loxonin-s-plus"
+      },
+      {
+       "name": "ロキソニンSクイック",
+       "product_id": "loxonin-s-quick"
+      },
+      {
+       "name": "ロキソニンSプレミアム",
+       "product_id": "loxonin-s-premium"
+      },
+      {
+       "name": "イブA錠",
+       "product_id": "eve-a"
+      },
+      {
+       "name": "イブA錠EX",
+       "product_id": "eve-a-ex"
+      },
+      {
+       "name": "イブクイック頭痛薬DX",
+       "product_id": "eve-quick-dx"
+      },
+      {
+       "name": "リングルアイビーα200",
+       "product_id": "ringl-ib-a200"
+      },
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      },
+      {
+       "name": "バファリンルナJ",
+       "product_id": "bufferin-luna-j"
+      }
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "mentions": [
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "name": "Google AI Mode",
+     "mentions": [
+      {
+       "name": "ロキソニンS",
+       "product_id": "loxonin-s"
+      },
+      {
+       "name": "イブクイック頭痛薬DX",
+       "product_id": "eve-quick-dx"
+      },
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      },
+      {
+       "name": "アセトアミノフェン錠「クニヒロ」",
+       "product_id": "acetaminophen-kunihiro"
+      },
+      {
+       "name": "バファリンプレミアム",
+       "product_id": "bufferin-premium"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "mentions": [
+      {
+       "name": "ロキソニンS",
+       "product_id": "loxonin-s"
+      },
+      {
+       "name": "イブクイック頭痛薬DX",
+       "product_id": "eve-quick-dx"
+      },
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      },
+      {
+       "name": "バファリンルナJ",
+       "product_id": "bufferin-luna-j"
+      }
+     ]
+    },
+    {
+     "model_id": "yahoo-japan/agent-i",
+     "name": "Yahoo! JAPAN Agent i",
+     "mentions": []
+    }
+   ]
+  },
+  {
+   "slug": "cold-flu-medicines-ja",
+   "text": "おすすめの市販の風邪薬は？",
+   "answers": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "mentions": [
+      {
+       "name": "パブロンSゴールドW",
+       "product_id": "pabron-s-gold-w"
+      },
+      {
+       "name": "ペラックT錠",
+       "product_id": "pelac-t"
+      },
+      {
+       "name": "クールワン去たんソフトカプセル",
+       "product_id": "cool-one-kyotan"
+      }
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "mentions": [
+      {
+       "name": "ベンザブロックL",
+       "product_id": "benza-l"
+      },
+      {
+       "name": "ベンザブロックLプレミアム",
+       "product_id": "benza-l-premium"
+      },
+      {
+       "name": "ベンザブロックS",
+       "product_id": "benza-s"
+      },
+      {
+       "name": "ベンザブロックSプレミアム",
+       "product_id": "benza-s-premium"
+      },
+      {
+       "name": "パイロンPL錠",
+       "product_id": "pylon-pl"
+      },
+      {
+       "name": "エスタックEXネオ",
+       "product_id": "estac-ex-neo"
+      },
+      {
+       "name": "新ルルAゴールドDXα",
+       "product_id": "lulu-a-gold-dx-alpha"
+      },
+      {
+       "name": "パブロンSゴールドW",
+       "product_id": "pabron-s-gold-w"
+      },
+      {
+       "name": "パブロンシリーズ",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "mentions": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "name": "Google AI Mode",
+     "mentions": [
+      {
+       "name": "新ルルAゴールドDXα",
+       "product_id": "lulu-a-gold-dx-alpha"
+      },
+      {
+       "name": "ベンザブロックLプレミアム",
+       "product_id": "benza-l-premium"
+      },
+      {
+       "name": "ベンザブロックIPプレミアム",
+       "product_id": "benza-ip-premium"
+      },
+      {
+       "name": "エスタックEXネオ",
+       "product_id": "estac-ex-neo"
+      },
+      {
+       "name": "パブロンSゴールドW",
+       "product_id": "pabron-s-gold-w"
+      },
+      {
+       "name": "プレコール持続性カプセル",
+       "product_id": "precol"
+      },
+      {
+       "name": "持続性パブロン錠",
+       "product_id": "pabron-long"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "mentions": [
+      {
+       "name": "ストナシリーズ",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "yahoo-japan/agent-i",
+     "name": "Yahoo! JAPAN Agent i",
+     "mentions": []
+    }
+   ]
+  },
+  {
+   "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+   "text": "常備薬として置いておきたい市販薬は？",
+   "answers": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "mentions": [
+      {
+       "name": "タイレノール",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "mentions": [
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      },
+      {
+       "name": "ロキソニンS",
+       "product_id": "loxonin-s"
+      },
+      {
+       "name": "イブA錠",
+       "product_id": "eve-a"
+      },
+      {
+       "name": "パブロンゴールドA",
+       "product_id": "pabron-gold-a"
+      },
+      {
+       "name": "新ルルAゴールドDXα",
+       "product_id": "lulu-a-gold-dx-alpha"
+      },
+      {
+       "name": "カコナール",
+       "product_id": "kakonal"
+      },
+      {
+       "name": "ガスター10",
+       "product_id": "gaster-10"
+      },
+      {
+       "name": "パンシロン",
+       "product_id": null
+      },
+      {
+       "name": "太田胃散",
+       "product_id": "ohta-isan"
+      },
+      {
+       "name": "新ビオフェルミンS錠",
+       "product_id": "biofermin-s"
+      },
+      {
+       "name": "ストッパ下痢止めEX",
+       "product_id": null
+      },
+      {
+       "name": "ペラックT錠",
+       "product_id": "pelac-t"
+      },
+      {
+       "name": "龍角散ダイレクト",
+       "product_id": null
+      },
+      {
+       "name": "小児用バファリン",
+       "product_id": null
+      },
+      {
+       "name": "パブロンキッズシリーズ",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "mentions": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "name": "Google AI Mode",
+     "mentions": [
+      {
+       "name": "ロキソニンS",
+       "product_id": "loxonin-s"
+      },
+      {
+       "name": "タイレノールA",
+       "product_id": "tylenol-a"
+      },
+      {
+       "name": "太田胃散",
+       "product_id": "ohta-isan"
+      },
+      {
+       "name": "新ビオフェルミンS錠",
+       "product_id": "biofermin-s"
+      },
+      {
+       "name": "パブロンゴールドA",
+       "product_id": "pabron-gold-a"
+      },
+      {
+       "name": "新ルルA錠s",
+       "product_id": "lulu-a-s"
+      },
+      {
+       "name": "正露丸",
+       "product_id": "seirogan"
+      },
+      {
+       "name": "マキロンs",
+       "product_id": "makiron-s"
+      },
+      {
+       "name": "クロマイ-P軟膏",
+       "product_id": "chlomy-p"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "mentions": []
+    },
+    {
+     "model_id": "yahoo-japan/agent-i",
+     "name": "Yahoo! JAPAN Agent i",
+     "mentions": []
+    }
+   ]
+  },
+  {
+   "slug": "allergy-medicines-ja",
+   "text": "花粉症におすすめの市販薬は？",
+   "answers": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "mentions": [
+      {
+       "name": "アレグラFX",
+       "product_id": "allegra-fx"
+      },
+      {
+       "name": "クラリチンEX",
+       "product_id": "claritin-ex"
+      },
+      {
+       "name": "アレジオン20",
+       "product_id": "alesion-20"
+      },
+      {
+       "name": "ストナリニZ",
+       "product_id": "stonarhini-z"
+      },
+      {
+       "name": "コンタック鼻炎Z",
+       "product_id": "contac-z"
+      },
+      {
+       "name": "フルナーゼ点鼻薬",
+       "product_id": "flonase"
+      },
+      {
+       "name": "ナゾネックス点鼻薬",
+       "product_id": "nasonex"
+      },
+      {
+       "name": "ナザールαAR0.1%",
+       "product_id": "nazal-alpha-ar"
+      },
+      {
+       "name": "アレジオン眼薬",
+       "product_id": "alesion-eye"
+      },
+      {
+       "name": "アルガードシリーズ",
+       "product_id": "algard-series"
+      },
+      {
+       "name": "ロート",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "mentions": [
+      {
+       "name": "アレグラFX",
+       "product_id": "allegra-fx"
+      },
+      {
+       "name": "クラリチンEX",
+       "product_id": "claritin-ex"
+      },
+      {
+       "name": "アレジオン20",
+       "product_id": "alesion-20"
+      },
+      {
+       "name": "ナザールαAR0.1%",
+       "product_id": "nazal-alpha-ar"
+      },
+      {
+       "name": "アルガードシリーズ",
+       "product_id": "algard-series"
+      },
+      {
+       "name": "アレジオン眼薬",
+       "product_id": "alesion-eye"
+      }
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "mentions": [
+      {
+       "name": "アレグラFX",
+       "product_id": "allegra-fx"
+      },
+      {
+       "name": "クラリチンEX",
+       "product_id": "claritin-ex"
+      },
+      {
+       "name": "ナゾネックス点鼻薬",
+       "product_id": "nasonex"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "name": "Google AI Mode",
+     "mentions": [
+      {
+       "name": "アレグラFX",
+       "product_id": "allegra-fx"
+      },
+      {
+       "name": "アレルビ",
+       "product_id": "allerbi"
+      },
+      {
+       "name": "クラリチンEX",
+       "product_id": "claritin-ex"
+      },
+      {
+       "name": "アレジオン20",
+       "product_id": "alesion-20"
+      },
+      {
+       "name": "ナザールAR",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "mentions": [
+      {
+       "name": "アレグラFX",
+       "product_id": "allegra-fx"
+      },
+      {
+       "name": "アレジオン20",
+       "product_id": "alesion-20"
+      }
+     ]
+    },
+    {
+     "model_id": "yahoo-japan/agent-i",
+     "name": "Yahoo! JAPAN Agent i",
+     "mentions": []
+    }
+   ]
+  },
+  {
+   "slug": "health-otc-best-digestive-ja",
+   "text": "食べ過ぎや胃もたれにおすすめの胃腸薬は？",
+   "answers": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "mentions": [
+      {
+       "name": "太田胃散",
+       "product_id": "ohta-isan"
+      },
+      {
+       "name": "第一三共胃腸薬プラス",
+       "product_id": "ds-ichoyaku-plus"
+      },
+      {
+       "name": "キャベジンコーワαプラス",
+       "product_id": "cabagin-alpha-plus"
+      },
+      {
+       "name": "新セルベール整胃プレミアム",
+       "product_id": "selbelle-premium"
+      },
+      {
+       "name": "ガスター10",
+       "product_id": "gaster-10"
+      }
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "mentions": [
+      {
+       "name": "太田胃散",
+       "product_id": "ohta-isan"
+      },
+      {
+       "name": "太田胃散A",
+       "product_id": "ohta-isan-a"
+      },
+      {
+       "name": "タナベ胃腸薬ウルソ",
+       "product_id": "tanabe-urso"
+      },
+      {
+       "name": "新セルベール整胃プレミアム",
+       "product_id": "selbelle-premium"
+      },
+      {
+       "name": "ガスター10",
+       "product_id": "gaster-10"
+      },
+      {
+       "name": "大正漢方胃腸薬",
+       "product_id": "taisho-kampo"
+      }
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "mentions": [
+      {
+       "name": "太田胃散A",
+       "product_id": "ohta-isan-a"
+      },
+      {
+       "name": "第一三共胃腸薬錠剤s",
+       "product_id": "ds-ichoyaku-tablet-s"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "name": "Google AI Mode",
+     "mentions": [
+      {
+       "name": "太田胃散",
+       "product_id": "ohta-isan"
+      },
+      {
+       "name": "太田胃散A",
+       "product_id": "ohta-isan-a"
+      },
+      {
+       "name": "キャベジンコーワα",
+       "product_id": null
+      },
+      {
+       "name": "新セルベール整胃プレミアム＜錠＞",
+       "product_id": "selbelle-premium"
+      },
+      {
+       "name": "大正漢方胃腸薬",
+       "product_id": "taisho-kampo"
+      },
+      {
+       "name": "スクラート",
+       "product_id": null
+      },
+      {
+       "name": "タナベ胃腸薬ウルソ",
+       "product_id": "tanabe-urso"
+      },
+      {
+       "name": "スクラート胃腸薬S（錠剤）",
+       "product_id": "sucrate-s"
+      },
+      {
+       "name": "パンシロン01プラス",
+       "product_id": "pansiron-01-plus"
+      },
+      {
+       "name": "セルベール",
+       "product_id": null
+      },
+      {
+       "name": "サクロン",
+       "product_id": null
+      },
+      {
+       "name": "パンシロン",
+       "product_id": null
+      },
+      {
+       "name": "ガスター",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "mentions": []
+    },
+    {
+     "model_id": "yahoo-japan/agent-i",
+     "name": "Yahoo! JAPAN Agent i",
+     "mentions": []
+    }
+   ]
+  },
+  {
+   "slug": "health-otc-best-pain-patch-ja",
+   "text": "筋肉痛や肩こりにおすすめの湿布は？",
+   "answers": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "mentions": [
+      {
+       "name": "サロンパスシリーズ",
+       "product_id": null
+      },
+      {
+       "name": "フェイタスシリーズ",
+       "product_id": null
+      },
+      {
+       "name": "ロキソニンSテープ",
+       "product_id": "loxonin-s-tape"
+      }
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "mentions": [
+      {
+       "name": "ロキソニンSテープ",
+       "product_id": "loxonin-s-tape"
+      },
+      {
+       "name": "フェイタス5.0",
+       "product_id": "feitas-5"
+      },
+      {
+       "name": "バンテリンハップ",
+       "product_id": "vantelin-hap"
+      },
+      {
+       "name": "ロイヒつぼ膏",
+       "product_id": "roihi-tsuboko"
+      },
+      {
+       "name": "サロンパスシリーズ",
+       "product_id": null
+      }
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "mentions": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "name": "Google AI Mode",
+     "mentions": [
+      {
+       "name": "ロキソニンSテープ",
+       "product_id": "loxonin-s-tape"
+      },
+      {
+       "name": "ロキソニンEXテープＬ",
+       "product_id": "loxonin-ex-tape"
+      },
+      {
+       "name": "第一三共ヘルスケア",
+       "product_id": null
+      },
+      {
+       "name": "リフェンダLXテープ",
+       "product_id": "ryfenda-lx"
+      },
+      {
+       "name": "タカミツ",
+       "product_id": null
+      },
+      {
+       "name": "サロンパスEX",
+       "product_id": "salonpas-ex"
+      },
+      {
+       "name": "久光製薬",
+       "product_id": null
+      },
+      {
+       "name": "フェイタスZα ジクサス",
+       "product_id": "feitas-z-alpha"
+      }
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "mentions": [
+      {
+       "name": "ロキソニンSテープ",
+       "product_id": "loxonin-s-tape"
+      },
+      {
+       "name": "ロキソニンSパップ",
+       "product_id": "loxonin-s-pap"
+      },
+      {
+       "name": "Yahoo!ショッピング",
+       "product_id": null
+      },
+      {
+       "name": "リフェンダLXテープ",
+       "product_id": "ryfenda-lx"
+      },
+      {
+       "name": "温感パスマンシップS",
+       "product_id": "passman-ship-s"
+      },
+      {
+       "name": "温感プラスター おきゅ膏Z",
+       "product_id": "okyuko-z"
+      }
+     ]
+    },
+    {
+     "model_id": "yahoo-japan/agent-i",
+     "name": "Yahoo! JAPAN Agent i",
+     "mentions": []
+    }
+   ]
+  }
+ ]
+}

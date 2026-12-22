@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{ root }}static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}static/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="{{ root }}">세관 검색대</a>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <p><strong>{{ rules.disclaimer_ko }}</strong> 이 표는 법률 자문이 아니고, 먹어도 되는지는 약사에게 묻는다.</p>
+  <p>걸리는 성분이 없는 약도 {{ rules.allowance.text_ko }}만 들고 올 수 있다.
+    <a href="{{ rules.allowance.source_urls[0] }}">보도자료</a>
+    <a href="{{ rules.caution_page }}">관세청 의약품 주의사항</a></p>
+  <p>성분표와 법령을 확인한 날짜 {{ catalog.checked_at }}</p>
+  <p><a href="{{ genrank_url }}">출처: GenRank.com</a>, 일본어 지수, 측정 주 {{ edition.week_start }}</p>
+</footer>
+</body>
+</html>

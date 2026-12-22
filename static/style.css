@@ -1,0 +1,138 @@
+/* 색은 수하물 X선 화면의 규칙을 따른다. 주황은 유기물, 초록은 섞인 것, 파랑은 금속이고 짙을수록 밀도가 높다. */
+:root {
+  --film: #ffffff;
+  --ink: #13262f;
+  --muted: #4a5e68;
+  --line: #cfdadf;
+  --organic: #e58a1f;
+  --mixed: #3f9a63;
+  --metal: #2d6ea8;
+  --dense: #8f2a0b;
+  --ask-ink: #8a4b00;
+  --pass-ink: #1f6b41;
+  --ko: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --ja: "Hiragino Sans", "Noto Sans CJK JP", "Meiryo", "Noto Sans JP", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  background: var(--film);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--ko);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+[lang="ja"] { font-family: var(--ja); word-break: normal; }
+a { color: var(--metal); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--metal); outline-offset: 2px; }
+ul { list-style: none; padding: 0; }
+
+.top, main, .foot { max-width: 1080px; margin-inline: auto; padding-inline: 20px; }
+.top a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  color: var(--ink); font-weight: 700; text-decoration: none;
+}
+
+h1 { font-size: 28px; line-height: 1.32; font-weight: 800; letter-spacing: -0.03em; }
+h1 [lang="ja"] { display: block; margin-top: 4px; font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+h2 { font-size: 22px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+h3 { font-size: 18px; font-weight: 700; margin: 32px 0 4px; }
+main section:not(.result) { padding-top: 52px; max-width: 680px; }
+section > p + p, .finding > p { margin-top: 10px; }
+
+/* X선 화면 */
+.scan { display: block; width: calc(100% + 40px); margin-inline: -20px; background: linear-gradient(#f3f8fa, #fff 22%, #fff 80%, #f3f8fa); }
+.belt { stroke: var(--metal); stroke-opacity: .35; fill: none; }
+.box > * { mix-blend-mode: multiply; }
+.carton { fill: var(--organic); fill-opacity: .13; stroke: var(--organic); stroke-opacity: .7; }
+.fold { fill: none; stroke: var(--organic); stroke-opacity: .35; }
+.name { font: 600 13px var(--ja); fill: var(--ink); }
+.foil { fill: var(--metal); fill-opacity: .16; stroke: var(--metal); stroke-opacity: .55; }
+.pill, .fill { fill: var(--mixed); fill-opacity: .45; stroke: var(--mixed); }
+.sheet { fill: var(--mixed); fill-opacity: .2; stroke: var(--mixed); stroke-opacity: .8; }
+.box-ask .pill, .box-ask .fill { fill: var(--organic); fill-opacity: .85; stroke: var(--ask-ink); }
+.box-stop .pill, .box-stop .fill { fill: var(--dense); fill-opacity: .95; stroke: var(--dense); }
+.unseen { fill: url(#hatch); stroke: var(--muted); }
+.hatch { fill: var(--muted); fill-opacity: .45; }
+.alarm { fill: none; stroke: var(--dense); stroke-width: 3; }
+.stamp rect { fill: #fff; fill-opacity: .9; stroke: var(--dense); stroke-width: 4; }
+.stamp text { font: 800 26px var(--ko); letter-spacing: -0.02em; fill: var(--dense); }
+
+.finding { padding-top: 20px; }
+.hit strong { display: block; font-size: 20px; color: var(--dense); }
+.button {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 54px; margin-top: 22px; padding: 0 24px; border-radius: 4px;
+  background: var(--ink); color: #fff; font-weight: 700; text-decoration: none;
+}
+.verdict { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.say-stop { color: var(--dense); }
+.say-ask { color: var(--ask-ink); }
+.say-pass { color: var(--pass-ink); }
+.say-unknown { color: var(--muted); }
+
+/* 판정 표시. 색을 못 가려도 짙기와 빗금으로 다르고, 옆에 늘 글자가 있다. */
+.mark { flex: none; display: inline-block; width: 24px; height: 15px; border-radius: 50%; border: 1.5px solid; }
+.mark-stop { background: var(--dense); border-color: var(--dense); }
+.mark-ask { background: var(--organic); border-color: var(--ask-ink); }
+.mark-pass { background: #dcefe3; border-color: var(--mixed); }
+.mark-unknown { border-color: var(--muted); background: repeating-linear-gradient(45deg, #a4b0b6 0 2px, #fff 2px 5px); }
+
+.answers { margin-top: 18px; }
+.answers > div { padding: 14px 0 6px; border-top: 1px solid var(--line); }
+.answers dt { font-weight: 700; }
+.answers dd { margin: 0; }
+.answers a, .plain { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; }
+.say { margin-left: auto; padding-left: 8px; font-size: 14px; text-align: right; }
+.plain .say { color: var(--muted); }
+
+.jump { display: grid; grid-template-columns: 1fr; margin-top: 14px; }
+.jump a { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); }
+.jump b { margin-left: auto; }
+.list li { border-bottom: 1px solid var(--line); }
+.list a { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 0; color: var(--ink); text-decoration: none; }
+.list .ja, .list .ko { display: block; line-height: 1.45; }
+.list .ja { font-weight: 600; }
+.list .ko { font-size: 15px; color: var(--muted); }
+
+.facts > div { display: grid; grid-template-columns: 56px 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.look { margin-top: 12px; }
+.look li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.look [lang="ja"] { display: block; font-weight: 600; color: var(--ink); }
+
+table { width: 100%; border-collapse: collapse; font-size: 16px; margin-bottom: 12px; }
+th, td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 14px; font-weight: 400; color: var(--muted); }
+th:last-child, td:last-child { padding-left: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+.caught td { font-weight: 700; color: var(--dense); }
+
+.foot { margin-top: 64px; padding-block: 24px 48px; font-size: 15px; color: var(--muted); }
+.foot p + p { margin-top: 8px; }
+.foot a { display: inline-block; padding-block: 8px; margin-right: 10px; }
+
+@media (hover: hover) {
+  .list a:hover .ja, .answers a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (min-width: 860px) {
+  .case, .result { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-top: 24px; }
+  .scan { width: 100%; margin: 0; }
+  .finding { padding-top: 0; }
+  h1 { font-size: 34px; }
+  .button { display: inline-flex; }
+}
+
+/* 첫 화면에서 한 번만 움직인다. 끝난 모습이 곧 기본 모습이라 움직임이 없어도 내용이 같다. */
+@media (prefers-reduced-motion: no-preference) {
+  .train { animation: ride 2.4s cubic-bezier(.25, .6, .25, 1) backwards; }
+  .star .pill { animation: reveal .5s 2.3s ease-in backwards; }
+  .alarm { animation: appear .15s 2.8s backwards; }
+  .case .stamp { animation: press .22s 3.1s cubic-bezier(.3, 0, .6, 1) backwards; }
+}
+@keyframes ride { from { transform: translateX(1015px); } }
+@keyframes reveal { from { fill: var(--mixed); fill-opacity: .45; stroke: var(--mixed); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes press { from { opacity: 0; transform: scale(1.7); } }
