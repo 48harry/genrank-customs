@@ -1,0 +1,2803 @@
+{
+ "schema_version": 1,
+ "checked_at": "2026-12-22",
+ "genrank_week_start": "2026-11-29",
+ "genrank_language": "ja",
+ "source_label": "출처: GenRank.com",
+ "notes": [
+  "named_by는 GenRank 공개 페이지에 보이는 답 요약에서 읽은 것이다. 빈 목록은 질문에는 나오지만 어느 AI가 말했는지 옮기지 않았다는 뜻이다. 실제 서비스는 API 응답으로 다시 채운다.",
+  "verdict 값: stop=반입 금지 성분, ask=마약류 성분이 있어 세관 확인, pass=확인한 목록에 걸리는 성분 없음, unknown=확인 필요.",
+  "최종 판단은 세관이 한다. 이 표는 법률 자문이 아니다."
+ ],
+ "questions": [
+  {
+   "slug": "health-otc-best-pain-relief-ja",
+   "label_ko": "두통에 쓰는 시판 진통제",
+   "products_listed": 14
+  },
+  {
+   "slug": "cold-flu-medicines-ja",
+   "label_ko": "감기약",
+   "products_listed": 15
+  },
+  {
+   "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+   "label_ko": "집에 두는 상비약",
+   "products_listed": 20
+  },
+  {
+   "slug": "allergy-medicines-ja",
+   "label_ko": "알레르기약",
+   "products_listed": 13
+  },
+  {
+   "slug": "health-otc-best-digestive-ja",
+   "label_ko": "위장약",
+   "products_listed": 18
+  },
+  {
+   "slug": "health-otc-best-pain-patch-ja",
+   "label_ko": "파스",
+   "products_listed": 17
+  }
+ ],
+ "products": [
+  {
+   "id": "eve-quick-dx",
+   "name_ja": "イブクイック頭痛薬DX",
+   "name_ko": "이브퀵 두통약 DX",
+   "category": "pain",
+   "genrank_rank": 11,
+   "genrank_score": 31.3,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "google-ai-overview",
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "200mg"
+    },
+    {
+     "name_ja": "アリルイソプロピルアセチル尿素",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "酸化マグネシウム",
+     "amount": "100mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "80mg"
+    }
+   ],
+   "controlled": [
+    "allylisopropylacetylurea"
+   ],
+   "verdict": "stop",
+   "reason_ko": "알릴이소프로필아세틸우레아가 들어 있다. 마약류 관리법 시행령 별표 5의 54번 향정신성의약품이라 개인 휴대 반입이 안 된다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1512000011_04_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987300058817",
+     "pack": "20錠",
+     "source_url": "https://shop.tsuruha.co.jp/10101760.html"
+    },
+    {
+     "code": "4987300058824",
+     "pack": "40錠",
+     "source_url": "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4987300058824"
+    },
+    {
+     "code": "4987300058855",
+     "pack": "60錠",
+     "source_url": "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4987300058855"
+    }
+   ],
+   "note_ko": ""
+  },
+  {
+   "id": "eve-quick",
+   "name_ja": "イブクイック頭痛薬",
+   "name_ko": "이브퀵 두통약",
+   "category": "pain",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "claude"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "アリルイソプロピルアセチル尿素",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "酸化マグネシウム",
+     "amount": "100mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "80mg"
+    }
+   ],
+   "controlled": [
+    "allylisopropylacetylurea"
+   ],
+   "verdict": "stop",
+   "reason_ko": "알릴이소프로필아세틸우레아가 들어 있다. 마약류 관리법 시행령 별표 5의 54번 향정신성의약품이라 개인 휴대 반입이 안 된다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K0704000011_05_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "eve-a",
+   "name_ja": "イブA錠",
+   "name_ko": "이브 A",
+   "category": "pain",
+   "genrank_rank": 19,
+   "genrank_score": 22.2,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "gemini"
+    ],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "アリルイソプロピルアセチル尿素",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "80mg"
+    }
+   ],
+   "controlled": [
+    "allylisopropylacetylurea"
+   ],
+   "verdict": "stop",
+   "reason_ko": "알릴이소프로필아세틸우레아가 들어 있다. 마약류 관리법 시행령 별표 5의 54번 향정신성의약품이라 개인 휴대 반입이 안 된다.",
+   "source_url": "https://www.ssp.co.jp/product/detail/evea/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987300028483",
+     "pack": "60錠",
+     "source_url": "https://shop.tsuruha.co.jp/10087138.html"
+    }
+   ],
+   "note_ko": ""
+  },
+  {
+   "id": "eve-a-ex",
+   "name_ja": "イブA錠EX",
+   "name_ko": "이브 A EX",
+   "category": "pain",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "200mg"
+    },
+    {
+     "name_ja": "アリルイソプロピルアセチル尿素",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "80mg"
+    }
+   ],
+   "controlled": [
+    "allylisopropylacetylurea"
+   ],
+   "verdict": "stop",
+   "reason_ko": "알릴이소프로필아세틸우레아가 들어 있다. 마약류 관리법 시행령 별표 5의 54번 향정신성의약품이라 개인 휴대 반입이 안 된다.",
+   "source_url": "https://www.ssp.co.jp/product/detail/eveaex/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987300058503",
+     "pack": "20錠",
+     "source_url": "https://shop.tsuruha.co.jp/10088377.html"
+    },
+    {
+     "code": "4987300058510",
+     "pack": "40錠",
+     "source_url": "https://shop.tsuruha.co.jp/10088378.html"
+    }
+   ],
+   "note_ko": ""
+  },
+  {
+   "id": "bufferin-premium",
+   "name_ja": "バファリンプレミアム",
+   "name_ko": "버퍼린 프리미엄",
+   "category": "pain",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "130mg"
+    },
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "130mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "80mg"
+    },
+    {
+     "name_ja": "アリルイソプロピルアセチル尿素",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "乾燥水酸化アルミニウムゲル",
+     "amount": "70mg"
+    }
+   ],
+   "controlled": [
+    "allylisopropylacetylurea"
+   ],
+   "verdict": "stop",
+   "reason_ko": "알릴이소프로필아세틸우레아가 들어 있다. 마약류 관리법 시행령 별표 5의 54번 향정신성의약품이라 개인 휴대 반입이 안 된다.",
+   "source_url": "https://www.bufferin.net/products/premium",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "loxonin-s-premium",
+   "name_ja": "ロキソニンSプレミアム",
+   "name_ko": "록소닌 S 프리미엄",
+   "category": "pain",
+   "genrank_rank": 47,
+   "genrank_score": 11.2,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "68.1mg"
+    },
+    {
+     "name_ja": "アリルイソプロピルアセチル尿素",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "50mg"
+    },
+    {
+     "name_ja": "メタケイ酸アルミン酸マグネシウム",
+     "amount": "100mg"
+    }
+   ],
+   "controlled": [
+    "allylisopropylacetylurea"
+   ],
+   "verdict": "stop",
+   "reason_ko": "알릴이소프로필아세틸우레아가 들어 있다. 마약류 관리법 시행령 별표 5의 54번 향정신성의약품이라 개인 휴대 반입이 안 된다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/content/000087468.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987107619006",
+     "pack": "12錠",
+     "source_url": "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4987107619006"
+    }
+   ],
+   "note_ko": "이름이 비슷한 록소닌 S와 판정이 다르다."
+  },
+  {
+   "id": "loxonin-s",
+   "name_ja": "ロキソニンS",
+   "name_ko": "록소닌 S",
+   "category": "pain",
+   "genrank_rank": 2,
+   "genrank_score": 80.0,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "google-ai-overview",
+     "gemini",
+     "claude",
+     "google-ai-mode"
+    ],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "68.1mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/site_loxonin-s/naifuku/loxonin-s.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987107610867",
+     "pack": "12錠",
+     "source_url": "https://shop.tsuruha.co.jp/10088349.html"
+    }
+   ],
+   "note_ko": ""
+  },
+  {
+   "id": "loxonin-s-plus",
+   "name_ja": "ロキソニンSプラス",
+   "name_ko": "록소닌 S 플러스",
+   "category": "pain",
+   "genrank_rank": 39,
+   "genrank_score": 12.9,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "68.1mg"
+    },
+    {
+     "name_ja": "酸化マグネシウム",
+     "amount": "33.3mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/content/000036721.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "loxonin-s-quick",
+   "name_ja": "ロキソニンSクイック",
+   "name_ko": "록소닌 S 퀵",
+   "category": "pain",
+   "genrank_rank": 42,
+   "genrank_score": 11.9,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "68.1mg"
+    },
+    {
+     "name_ja": "メタケイ酸アルミン酸マグネシウム",
+     "amount": "100mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/site_loxonin-s/naifuku/loxonin-s-quick.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "tylenol-a",
+   "name_ja": "タイレノールA",
+   "name_ko": "타이레놀 A",
+   "category": "pain",
+   "genrank_rank": 3,
+   "genrank_score": 77.1,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "google-ai-overview",
+     "chatgpt",
+     "gemini",
+     "claude",
+     "google-ai-mode"
+    ],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "300mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://alinamin-kenko.jp/products/genestu/tylenol.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "bufferin-luna-j",
+   "name_ja": "バファリンルナJ",
+   "name_ko": "버퍼린 루나 J",
+   "category": "pain",
+   "genrank_rank": 18,
+   "genrank_score": 22.7,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "google-ai-overview",
+     "gemini"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": null
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.lion.co.jp/ja/products/191",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "제조사 페이지에 함량이 없다. 유효 성분은 아세트아미노펜 하나로 적혀 있다."
+  },
+  {
+   "id": "ringl-ib-a200",
+   "name_ja": "リングルアイビーα200",
+   "name_ko": "링글아이비 α200",
+   "category": "pain",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "1カプセル",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "200mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://search.sato-seiyaku.co.jp/pub/product/2442/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "acetaminophen-kunihiro",
+   "name_ja": "アセトアミノフェン錠「クニヒロ」",
+   "name_ko": "아세트아미노펜정 쿠니히로",
+   "category": "pain",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-relief-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "pabron-s-gold-w",
+   "name_ja": "パブロンSゴールドW錠",
+   "name_ko": "파브론 S 골드 W",
+   "category": "cold",
+   "genrank_rank": 9,
+   "genrank_score": 33.5,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini",
+     "claude",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "300mg"
+    },
+    {
+     "name_ja": "アンブロキソール塩酸塩",
+     "amount": "15mg"
+    },
+    {
+     "name_ja": "L-カルボシステイン",
+     "amount": "250mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "8mg"
+    },
+    {
+     "name_ja": "クロルフェニラミンマレイン酸塩",
+     "amount": "2.5mg"
+    },
+    {
+     "name_ja": "リボフラビン",
+     "amount": "4mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.pmda.go.jp/PmdaSearch/otcDetail/ResultDataSetPDF/400059_K1506000009_06_01/A",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "pabron-gold-a",
+   "name_ja": "パブロンゴールドA錠",
+   "name_ko": "파브론 골드 A",
+   "category": "cold",
+   "genrank_rank": 30,
+   "genrank_score": 17.2,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "3錠",
+   "ingredients": [
+    {
+     "name_ja": "グアイフェネシン",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "8mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "20mg"
+    },
+    {
+     "name_ja": "リボフラビン",
+     "amount": "4mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "25mg"
+    },
+    {
+     "name_ja": "クロルフェニラミンマレイン酸塩",
+     "amount": "2.5mg"
+    },
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "300mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1506000007_06_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987306045156",
+     "pack": "微粒 44包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306045156"
+    }
+   ],
+   "note_ko": "언론 보도에 따르면 관세청이 여행객에게 보낸 안내 문자가 이 제품 이름을 직접 들었다. 바코드는 같은 이름의 가루약(微粒) 것이고, 성분표는 알약 것이다."
+  },
+  {
+   "id": "lulu-a-gold-dx-alpha",
+   "name_ja": "新ルルAゴールドDXα",
+   "name_ko": "신루루 A 골드 DXα",
+   "category": "cold",
+   "genrank_rank": 10,
+   "genrank_score": 31.6,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini",
+     "google-ai-mode"
+    ],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "クレマスチンフマル酸塩",
+     "amount": "1.34mg"
+    },
+    {
+     "name_ja": "ベラドンナ総アルカロイド",
+     "amount": "0.3mg"
+    },
+    {
+     "name_ja": "ブロムヘキシン塩酸塩",
+     "amount": "12mg"
+    },
+    {
+     "name_ja": "トラネキサム酸",
+     "amount": "420mg"
+    },
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "900mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "デキストロメトルファン臭化水素酸塩水和物",
+     "amount": "48mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "60mg"
+    }
+   ],
+   "controlled": [
+    "dextromethorphan"
+   ],
+   "verdict": "ask",
+   "reason_ko": "덱스트로메토르판이 들어 있다. 시행령 별표 6의 65번 향정신성의약품이고 관세청이 감기약 주의 성분으로 안내한다. 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/products/package_insert/pdf/lulu_a_gold_dx_alpha_2.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "lulu-a-s",
+   "name_ja": "新ルルA錠s",
+   "name_ko": "신루루 A정 s",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "900mg"
+    },
+    {
+     "name_ja": "クレマスチンフマル酸塩",
+     "amount": "1.34mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "ノスカピン",
+     "amount": "48mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "グアヤコールスルホン酸カリウム",
+     "amount": "240mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    },
+    {
+     "name_ja": "ベンフォチアミン",
+     "amount": "24mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/content/000087037.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "estac-ex-neo",
+   "name_ja": "エスタックEXネオ",
+   "name_ko": "에스탁 EX 네오",
+   "category": "cold",
+   "genrank_rank": 29,
+   "genrank_score": 17.6,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "ヨウ化イソプロパミド",
+     "amount": "6mg"
+    },
+    {
+     "name_ja": "クロルフェニラミンマレイン酸塩",
+     "amount": "7.5mg"
+    },
+    {
+     "name_ja": "アンブロキソール塩酸塩",
+     "amount": "45mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "酸化マグネシウム",
+     "amount": "300mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.ssp.co.jp/product/detail/stexneo/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "benza-l",
+   "name_ja": "ベンザブロックL",
+   "name_ko": "벤자블록 L",
+   "category": "cold",
+   "genrank_rank": 26,
+   "genrank_score": 19.0,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "450mg"
+    },
+    {
+     "name_ja": "塩酸プソイドエフェドリン",
+     "amount": "135mg"
+    },
+    {
+     "name_ja": "クロルフェニラミンマレイン酸塩",
+     "amount": "7.5mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://alinamin-kenko.jp/products/kaze/bbl.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "benza-s",
+   "name_ja": "ベンザブロックS",
+   "name_ko": "벤자블록 S",
+   "category": "cold",
+   "genrank_rank": 41,
+   "genrank_score": 12.9,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "900mg"
+    },
+    {
+     "name_ja": "ヨウ化イソプロパミド",
+     "amount": "6mg"
+    },
+    {
+     "name_ja": "d-クロルフェニラミンマレイン酸塩",
+     "amount": "3.5mg"
+    },
+    {
+     "name_ja": "トラネキサム酸",
+     "amount": "420mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    },
+    {
+     "name_ja": "ヘスペリジン",
+     "amount": "90mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://alinamin-kenko.jp/products/kaze/bbs.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "benza-l-premium",
+   "name_ja": "ベンザブロックLプレミアム",
+   "name_ko": "벤자블록 L 프리미엄",
+   "category": "cold",
+   "genrank_rank": 16,
+   "genrank_score": 23.1,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "トラネキサム酸",
+     "amount": "750mg"
+    },
+    {
+     "name_ja": "塩酸プソイドエフェドリン",
+     "amount": "135mg"
+    },
+    {
+     "name_ja": "d-クロルフェニラミンマレイン酸塩",
+     "amount": "3.5mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "L-カルボシステイン",
+     "amount": "750mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://alinamin-kenko.jp/products/kaze/benza_l_premium.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": true,
+   "jan": [],
+   "note_ko": "단종. 후속은 프리미엄 DX 시리즈다."
+  },
+  {
+   "id": "benza-s-premium",
+   "name_ja": "ベンザブロックSプレミアム",
+   "name_ko": "벤자블록 S 프리미엄",
+   "category": "cold",
+   "genrank_rank": 44,
+   "genrank_score": 11.9,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "900mg"
+    },
+    {
+     "name_ja": "ヨウ化イソプロパミド",
+     "amount": "6mg"
+    },
+    {
+     "name_ja": "d-クロルフェニラミンマレイン酸塩",
+     "amount": "3.5mg"
+    },
+    {
+     "name_ja": "トラネキサム酸",
+     "amount": "420mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "グアイフェネシン",
+     "amount": "250mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    },
+    {
+     "name_ja": "リボフラビン",
+     "amount": "12mg"
+    },
+    {
+     "name_ja": "ヘスペリジン",
+     "amount": "90mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://alinamin-kenko.jp/products/kaze/benza_s_premium.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": true,
+   "jan": [],
+   "note_ko": "단종."
+  },
+  {
+   "id": "benza-ip-premium",
+   "name_ja": "ベンザブロックIPプレミアム",
+   "name_ko": "벤자블록 IP 프리미엄",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "360mg"
+    },
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "180mg"
+    },
+    {
+     "name_ja": "d-クロルフェニラミンマレイン酸塩",
+     "amount": "3.5mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "グリチルリチン酸",
+     "amount": "39mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    },
+    {
+     "name_ja": "アスコルビン酸カルシウム",
+     "amount": "500mg"
+    },
+    {
+     "name_ja": "ヘスペリジン",
+     "amount": "90mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://alinamin-kenko.jp/products/kaze/benza_ip_premium.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": true,
+   "jan": [],
+   "note_ko": "단종."
+  },
+  {
+   "id": "precol",
+   "name_ja": "プレコール持続性カプセル",
+   "name_ko": "프레콜 지속성 캡슐",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "4カプセル",
+   "ingredients": [
+    {
+     "name_ja": "イソプロピルアンチピリン",
+     "amount": "300mg"
+    },
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "450mg"
+    },
+    {
+     "name_ja": "クロルフェニラミンマレイン酸塩",
+     "amount": "7.5mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "12mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "カンゾウエキス",
+     "amount": "118mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/products/package_insert_foreign/pdf/precol_cup_1.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "stona-ib-gel-ex",
+   "name_ja": "ストナアイビージェルEX",
+   "name_ko": "스토나 아이비 젤 EX",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {},
+   "ingredients_basis": "6カプセル",
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "トラネキサム酸",
+     "amount": "750mg"
+    },
+    {
+     "name_ja": "ブロムヘキシン塩酸塩",
+     "amount": "12mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "d-クロルフェニラミンマレイン酸塩",
+     "amount": "3.5mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "75mg"
+    }
+   ],
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://search.sato-seiyaku.co.jp/pub/product/2048/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "GenRank에는 ストナシリーズ(14위, 28.0점)로 묶여 나온다. 시리즈의 한 제품을 대표로 확인한 것이라 시리즈 전체 판정은 아니다."
+  },
+  {
+   "id": "pelac-t",
+   "name_ja": "ペラックT錠a",
+   "name_ko": "페라크 T정 a",
+   "category": "cold",
+   "genrank_rank": 22,
+   "genrank_score": 21.5,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "claude"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "トラネキサム酸",
+     "amount": "750mg"
+    },
+    {
+     "name_ja": "カンゾウ乾燥エキス",
+     "amount": "198mg"
+    },
+    {
+     "name_ja": "ピリドキシン塩酸塩",
+     "amount": "50mg"
+    },
+    {
+     "name_ja": "リボフラビン",
+     "amount": "12mg"
+    },
+    {
+     "name_ja": "アスコルビン酸ナトリウム",
+     "amount": "500mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://online.daiichisankyo-hc.co.jp/shop/g/g626981/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987107626981",
+     "pack": "18錠",
+     "source_url": "https://online.daiichisankyo-hc.co.jp/shop/g/g626981/"
+    }
+   ],
+   "note_ko": "GenRank 표기는 ペラックT錠이고 지금 파는 이름은 끝에 a가 붙는다."
+  },
+  {
+   "id": "pylon-pl",
+   "name_ja": "パイロンPL錠",
+   "name_ko": "파이론 PL",
+   "category": "cold",
+   "genrank_rank": 48,
+   "genrank_score": 11.2,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "サリチルアミド",
+     "amount": "648mg"
+    },
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "360mg"
+    },
+    {
+     "name_ja": "無水カフェイン",
+     "amount": "144mg"
+    },
+    {
+     "name_ja": "プロメタジンメチレンジサリチル酸塩",
+     "amount": "32.4mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.shionogi-hc.co.jp/wellness/medicine/plj.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "이름이 비슷한 パイロンPL錠ゴールド에는 덱스트로메토르판이 들어 있다."
+  },
+  {
+   "id": "pylon-pl-gold",
+   "name_ja": "パイロンPL錠ゴールド",
+   "name_ko": "파이론 PL 골드",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {},
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "デキストロメトルファン臭化水素酸塩水和物",
+     "amount": "48mg"
+    }
+   ],
+   "controlled": [
+    "dextromethorphan"
+   ],
+   "verdict": "ask",
+   "reason_ko": "덱스트로메토르판이 들어 있다. 시행령 별표 6의 65번 향정신성의약품이고 관세청이 감기약 주의 성분으로 안내한다. 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J2001000122_01_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "GenRank 추천 목록에는 없다. パイロンPL錠과 헷갈리기 쉬워 비교용으로 넣었다. 나머지 성분은 옮기지 않았다."
+  },
+  {
+   "id": "kakonal",
+   "name_ja": "カコナール",
+   "name_ko": "카코날",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": "90mL(1日量)",
+   "ingredients": [
+    {
+     "name_ja": "葛根湯抽出液(カッコン8g・マオウ4g・タイソウ4g・ケイヒ3g・シャクヤク3g・カンゾウ2g・ショウキョウ1g)",
+     "amount": "90mL"
+    }
+   ],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J0601008751_04_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "마황이 들어 있다. 마약류 성분 목록에는 없지만 마황의 반입 기준을 따로 확인하지 못했다."
+  },
+  {
+   "id": "cool-one-kyotan",
+   "name_ja": "クールワン去たんソフトカプセル",
+   "name_ko": "쿨원 거담 소프트캡슐",
+   "category": "cold",
+   "genrank_rank": 45,
+   "genrank_score": 11.5,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "claude"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "pabron-long",
+   "name_ja": "持続性パブロン錠",
+   "name_ko": "지속성 파브론",
+   "category": "cold",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "cold-flu-medicines-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [
+    {
+     "name_ja": "イブプロフェン",
+     "amount": null
+    },
+    {
+     "name_ja": "アンブロキソール塩酸塩",
+     "amount": null
+    },
+    {
+     "name_ja": "d-クロルフェニラミンマレイン酸塩",
+     "amount": null
+    }
+   ],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": "https://brand.taisho.co.jp/pabron/jizoku/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "제조사 페이지가 6개 성분 중 3개만 적었다."
+  },
+  {
+   "id": "allegra-fx",
+   "name_ja": "アレグラFX",
+   "name_ko": "알레그라 FX",
+   "category": "allergy",
+   "genrank_rank": 1,
+   "genrank_score": 91.4,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "フェキソフェナジン塩酸塩",
+     "amount": "60mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.ssp.co.jp/product/detail/allegrafx/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "alesion-20",
+   "name_ja": "アレジオン20",
+   "name_ko": "알레지온 20",
+   "category": "allergy",
+   "genrank_rank": 6,
+   "genrank_score": 52.1,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "エピナスチン塩酸塩",
+     "amount": "20mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.ssp.co.jp/product/detail/alesion20/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "claritin-ex",
+   "name_ja": "クラリチンEX",
+   "name_ko": "클라리틴 EX",
+   "category": "allergy",
+   "genrank_rank": 7,
+   "genrank_score": 49.5,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "ロラタジン",
+     "amount": "10mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": "https://www.qlife.jp/meds/otc4987306048393.html",
+   "source_type": "third_party",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987306048393",
+     "pack": "14錠",
+     "source_url": "https://www.qlife.jp/meds/otc4987306048393.html"
+    }
+   ],
+   "note_ko": "성분은 의약품 정보 사이트에서만 확인했다. 제조사나 PMDA 설명서로 다시 확인해야 한다."
+  },
+  {
+   "id": "stonarhini-z",
+   "name_ja": "ストナリニZジェル",
+   "name_ko": "스토나리니 Z 젤",
+   "category": "allergy",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": "1カプセル",
+   "ingredients": [
+    {
+     "name_ja": "セチリジン塩酸塩",
+     "amount": "10mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://search.sato-seiyaku.co.jp/pub/product/2078/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "GenRank 표기는 ストナリニZ다."
+  },
+  {
+   "id": "nazal-alpha-ar",
+   "name_ja": "ナザールαAR0.1%",
+   "name_ko": "나잘 αAR 0.1%",
+   "category": "allergy",
+   "genrank_rank": 23,
+   "genrank_score": 20.8,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": "100g",
+   "ingredients": [
+    {
+     "name_ja": "ベクロメタゾンプロピオン酸エステル",
+     "amount": "0.1g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://search.sato-seiyaku.co.jp/pub/product/2184/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "nasonex",
+   "name_ja": "ナゾネックス点鼻薬",
+   "name_ko": "나조넥스 점비약",
+   "category": "allergy",
+   "genrank_rank": 17,
+   "genrank_score": 22.8,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [
+    {
+     "name_ja": "モメタゾンフランカルボン酸エステル水和物",
+     "amount": null
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://search.sato-seiyaku.co.jp/pub/wp-content/uploads/2025/09/ナソネックス_添付文書.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "설명서에서 성분 이름은 확인했고 함량은 글자가 깨져 비워 두었다."
+  },
+  {
+   "id": "algard-series",
+   "name_ja": "アルガードシリーズ",
+   "name_ko": "알가드 시리즈",
+   "category": "allergy",
+   "genrank_rank": 24,
+   "genrank_score": 19.7,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "alesion-eye",
+   "name_ja": "アレジオン眼科用薬",
+   "name_ko": "알레지온 안약",
+   "category": "allergy",
+   "genrank_rank": 25,
+   "genrank_score": 19.4,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "contac-z",
+   "name_ja": "コンタック鼻炎Z",
+   "name_ko": "콘택 비염 Z",
+   "category": "allergy",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "flonase",
+   "name_ja": "フルナーゼ点鼻薬",
+   "name_ko": "플루나제 점비약",
+   "category": "allergy",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "allerbi",
+   "name_ja": "アレルビ",
+   "name_ko": "알레르비",
+   "category": "allergy",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "allergy-medicines-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "ohta-isan",
+   "name_ja": "太田胃散",
+   "name_ko": "오타이산",
+   "category": "stomach",
+   "genrank_rank": 5,
+   "genrank_score": 55.0,
+   "named_by": {
+    "health-otc-best-digestive-ja": [],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "1.3g(1回量)",
+   "ingredients": [
+    {
+     "name_ja": "ケイヒ",
+     "amount": "92mg"
+    },
+    {
+     "name_ja": "ウイキョウ",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "ニクズク",
+     "amount": "20mg"
+    },
+    {
+     "name_ja": "チョウジ",
+     "amount": "12mg"
+    },
+    {
+     "name_ja": "チンピ",
+     "amount": "22mg"
+    },
+    {
+     "name_ja": "ゲンチアナ",
+     "amount": "15mg"
+    },
+    {
+     "name_ja": "ニガキ末",
+     "amount": "15mg"
+    },
+    {
+     "name_ja": "炭酸水素ナトリウム",
+     "amount": "625mg"
+    },
+    {
+     "name_ja": "沈降炭酸カルシウム",
+     "amount": "133mg"
+    },
+    {
+     "name_ja": "炭酸マグネシウム",
+     "amount": "26mg"
+    },
+    {
+     "name_ja": "合成ケイ酸アルミニウム",
+     "amount": "273.4mg"
+    },
+    {
+     "name_ja": "ビオヂアスターゼ",
+     "amount": "40mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisan/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": true,
+   "jan": [
+    {
+     "code": "4987033904016",
+     "pack": "75g",
+     "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisan/"
+    },
+    {
+     "code": "4987033904023",
+     "pack": "140g",
+     "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisan/"
+    },
+    {
+     "code": "4987033904030",
+     "pack": "210g",
+     "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisan/"
+    }
+   ],
+   "note_ko": "2025년 9월에 생산이 끝났다. 후속은 太田胃散S다."
+  },
+  {
+   "id": "ohta-isan-a",
+   "name_ja": "太田胃散A〈錠剤〉",
+   "name_ko": "오타이산 A 정제",
+   "category": "stomach",
+   "genrank_rank": 8,
+   "genrank_score": 40.8,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "リパーゼAP6",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "プロザイム6",
+     "amount": "30mg"
+    },
+    {
+     "name_ja": "ビオヂアスターゼ1000",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "ウルソデオキシコール酸",
+     "amount": "12.6mg"
+    },
+    {
+     "name_ja": "炭酸水素ナトリウム",
+     "amount": "1530mg"
+    },
+    {
+     "name_ja": "合成ヒドロタルサイト",
+     "amount": "900mg"
+    },
+    {
+     "name_ja": "沈降炭酸カルシウム",
+     "amount": "270mg"
+    },
+    {
+     "name_ja": "ケイヒ油",
+     "amount": "10.40mg"
+    },
+    {
+     "name_ja": "レモン油",
+     "amount": "4.46mg"
+    },
+    {
+     "name_ja": "ウイキョウ油",
+     "amount": "1.65mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisana/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987033209135",
+     "pack": "45錠",
+     "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisana/"
+    },
+    {
+     "code": "4987033811055",
+     "pack": "120錠",
+     "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisana/"
+    },
+    {
+     "code": "4987033811116",
+     "pack": "300錠",
+     "source_url": "https://ohta-isan.co.jp/product/medicine/ohtaisana/"
+    }
+   ],
+   "note_ko": ""
+  },
+  {
+   "id": "selbelle-premium",
+   "name_ja": "新セルベール整胃プレミアム〈錠〉",
+   "name_ko": "신 셀베르 정위 프리미엄",
+   "category": "stomach",
+   "genrank_rank": 20,
+   "genrank_score": 21.9,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": "3錠",
+   "ingredients": [
+    {
+     "name_ja": "テプレノン",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "ソウジュツ乾燥エキス",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "コウボク乾燥エキス",
+     "amount": "83.4mg"
+    },
+    {
+     "name_ja": "リパーゼAP6",
+     "amount": "14.7mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.eisai.jp/products/selbelle/selbelle_premium_t",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "cabagin-alpha-plus",
+   "name_ja": "キャベジンコーワαプラス",
+   "name_ko": "카베진 코와 α 플러스",
+   "category": "stomach",
+   "genrank_rank": 50,
+   "genrank_score": 10.6,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": "6錠",
+   "ingredients": [
+    {
+     "name_ja": "メチルメチオニンスルホニウムクロリド",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "炭酸水素ナトリウム",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "水酸化マグネシウム",
+     "amount": "210mg"
+    },
+    {
+     "name_ja": "沈降炭酸カルシウム",
+     "amount": "1340mg"
+    },
+    {
+     "name_ja": "ロートエキス3倍散",
+     "amount": "90mg"
+    },
+    {
+     "name_ja": "ソヨウ乾燥エキス",
+     "amount": "20mg"
+    },
+    {
+     "name_ja": "コウボク乾燥エキス",
+     "amount": "15mg"
+    },
+    {
+     "name_ja": "センブリ末",
+     "amount": "30mg"
+    },
+    {
+     "name_ja": "ビオヂアスターゼ2000",
+     "amount": "24mg"
+    },
+    {
+     "name_ja": "リパーゼAP12",
+     "amount": "15mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://hc.kowa.co.jp/otc/22816",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [
+    {
+     "code": "4987973125175",
+     "pack": "18錠",
+     "source_url": "https://hc.kowa.co.jp/otc/22816"
+    },
+    {
+     "code": "4987973125328",
+     "pack": "100錠",
+     "source_url": "https://hc.kowa.co.jp/otc/22816"
+    },
+    {
+     "code": "4987973126172",
+     "pack": "200錠",
+     "source_url": "https://hc.kowa.co.jp/otc/22816"
+    },
+    {
+     "code": "4987973126226",
+     "pack": "300錠",
+     "source_url": "https://hc.kowa.co.jp/otc/22816"
+    }
+   ],
+   "note_ko": ""
+  },
+  {
+   "id": "ds-ichoyaku-plus",
+   "name_ja": "第一三共胃腸薬プラス錠剤",
+   "name_ko": "다이이치산쿄 위장약 플러스",
+   "category": "stomach",
+   "genrank_rank": 46,
+   "genrank_score": 11.5,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "タカヂアスターゼN1",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "リパーゼAP12",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "有胞子性乳酸菌",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "ケイ酸アルミン酸マグネシウム",
+     "amount": "735mg"
+    },
+    {
+     "name_ja": "合成ヒドロタルサイト",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "沈降炭酸カルシウム",
+     "amount": "420mg"
+    },
+    {
+     "name_ja": "オウバク末",
+     "amount": "105mg"
+    },
+    {
+     "name_ja": "ケイヒ末",
+     "amount": "225mg"
+    },
+    {
+     "name_ja": "ショウキョウ末",
+     "amount": "75mg"
+    },
+    {
+     "name_ja": "チョウジ末",
+     "amount": "30mg"
+    },
+    {
+     "name_ja": "ウイキョウ末",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "9mg"
+    },
+    {
+     "name_ja": "アルジオキサ",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "カンゾウ末",
+     "amount": "150mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/site_dsichoyaku/products/ds_ichoyaku_plus/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "sucrate-s",
+   "name_ja": "スクラート胃腸薬S錠",
+   "name_ko": "스크라트 위장약 S",
+   "category": "stomach",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "スクラルファート水和物",
+     "amount": "1500mg"
+    },
+    {
+     "name_ja": "炭酸水素ナトリウム",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "合成ヒドロタルサイト",
+     "amount": "480mg"
+    },
+    {
+     "name_ja": "健胃生薬末(ウイキョウ・ウコン・ケイヒ・ゲンチアナ・サンショウ・ショウキョウ・チョウジ)",
+     "amount": "702mg"
+    },
+    {
+     "name_ja": "ビオヂアスターゼ2000",
+     "amount": "30mg"
+    },
+    {
+     "name_ja": "リパーゼAP12",
+     "amount": "30mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://doc.lion.co.jp/uploads/grn/block_content_image/file/1144/SucrateIchoyakuS_Tablets.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "taisho-kampo",
+   "name_ja": "大正漢方胃腸薬",
+   "name_ko": "다이쇼 한방 위장약",
+   "category": "stomach",
+   "genrank_rank": 32,
+   "genrank_score": 16.3,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": "1包(1.2g)",
+   "ingredients": [
+    {
+     "name_ja": "安中散(ケイヒ200mg・エンゴサク150mg・ボレイ150mg・ウイキョウ75mg・シュクシャ50mg・カンゾウ50mg・リョウキョウ25mg)",
+     "amount": "700mg"
+    },
+    {
+     "name_ja": "芍薬甘草湯エキス末",
+     "amount": "140mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J0601002832_04_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "biofermin-s",
+   "name_ja": "新ビオフェルミンS錠",
+   "name_ko": "신 비오페르민 S",
+   "category": "stomach",
+   "genrank_rank": 34,
+   "genrank_score": 15.6,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini",
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "コンク・ビフィズス菌末",
+     "amount": "18mg"
+    },
+    {
+     "name_ja": "コンク・フェーカリス菌末",
+     "amount": "18mg"
+    },
+    {
+     "name_ja": "コンク・アシドフィルス菌末",
+     "amount": "18mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J0601002475_11_F.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "seirogan",
+   "name_ja": "正露丸",
+   "name_ko": "정로환",
+   "category": "stomach",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "9粒",
+   "ingredients": [
+    {
+     "name_ja": "木クレオソート",
+     "amount": "400mg"
+    },
+    {
+     "name_ja": "アセンヤク末",
+     "amount": "200mg"
+    },
+    {
+     "name_ja": "オウバク末",
+     "amount": "300mg"
+    },
+    {
+     "name_ja": "カンゾウ末",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "チンピ末",
+     "amount": "300mg"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.seirogan.co.jp/seirogan/products/seirogan/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "tanabe-urso",
+   "name_ja": "タナベ胃腸薬ウルソ",
+   "name_ko": "다나베 위장약 우르소",
+   "category": "stomach",
+   "genrank_rank": 28,
+   "genrank_score": 18.0,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [
+    {
+     "name_ja": "ウルソデオキシコール酸",
+     "amount": null
+    }
+   ],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": "https://hc.tanabe-pharma.com/site_t-urso/mechanism/02/index.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "제조사 페이지에서 우르소데옥시콜산은 확인했지만 전체 성분표와 함량이 없었다."
+  },
+  {
+   "id": "pansiron-01-plus",
+   "name_ja": "パンシロン01プラス",
+   "name_ko": "판시론 01 플러스",
+   "category": "stomach",
+   "genrank_rank": 37,
+   "genrank_score": 14.0,
+   "named_by": {
+    "health-otc-best-digestive-ja": [],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "제조사 판매 페이지를 다시 열지 못해 성분을 옮기지 않았다."
+  },
+  {
+   "id": "gaster-10",
+   "name_ja": "ガスター10",
+   "name_ko": "가스터 10",
+   "category": "stomach",
+   "genrank_rank": 12,
+   "genrank_score": 30.1,
+   "named_by": {
+    "health-otc-best-digestive-ja": [],
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "gemini"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "ds-ichoyaku-tablet-s",
+   "name_ja": "第一三共胃腸薬錠剤s",
+   "name_ko": "다이이치산쿄 위장약 정제 s",
+   "category": "stomach",
+   "genrank_rank": 35,
+   "genrank_score": 15.4,
+   "named_by": {
+    "health-otc-best-digestive-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "loxonin-s-tape",
+   "name_ja": "ロキソニンSテープ",
+   "name_ko": "록소닌 S 테이프",
+   "category": "patch",
+   "genrank_rank": 4,
+   "genrank_score": 69.5,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "5.67g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/products/package_insert/pdf/loxonin-s_gel_2.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "loxonin-ex-tape",
+   "name_ja": "ロキソニンEXテープ",
+   "name_ko": "록소닌 EX 테이프",
+   "category": "patch",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "8.10g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": null
+    },
+    {
+     "name_ja": "トコフェロール酢酸エステル",
+     "amount": null
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/products/package_insert/pdf/loxonin-s_gel_2.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "loxonin-s-pap",
+   "name_ja": "ロキソニンSパップ",
+   "name_ko": "록소닌 S 파프",
+   "category": "patch",
+   "genrank_rank": 21,
+   "genrank_score": 21.5,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "1.134g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/site_loxonin-s/gaiyou/loxonin-s_pap/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "salonpas",
+   "name_ja": "サロンパス",
+   "name_ko": "샤론파스",
+   "category": "patch",
+   "genrank_rank": 13,
+   "genrank_score": 28.2,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "サリチル酸メチル",
+     "amount": "10.0g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "3.0g"
+    },
+    {
+     "name_ja": "ビタミンE酢酸エステル",
+     "amount": "2.0g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.hisamitsu.co.jp/healthcare/products/016.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "순위는 GenRank가 묶은 サロンパスシリーズ 기준이다."
+  },
+  {
+   "id": "salonpas-ex",
+   "name_ja": "サロンパスEX",
+   "name_ko": "샤론파스 EX",
+   "category": "patch",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "インドメタシン",
+     "amount": "3.5g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "3.5g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.hisamitsu.co.jp/healthcare/products/012.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "feitas-5",
+   "name_ja": "フェイタス5.0",
+   "name_ko": "페이타스 5.0",
+   "category": "patch",
+   "genrank_rank": 36,
+   "genrank_score": 14.6,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "フェルビナク",
+     "amount": "5.0g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "3.5g"
+    },
+    {
+     "name_ja": "ビタミンE酢酸エステル",
+     "amount": "2.3g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.hisamitsu.co.jp/healthcare/products/086.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "이름이 フェイタス로 바뀌었고 재고가 떨어지면 끝난다."
+  },
+  {
+   "id": "feitas-z-alpha",
+   "name_ja": "フェイタスZαジクサス",
+   "name_ko": "페이타스 Zα 지크사스",
+   "category": "patch",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "ジクロフェナクナトリウム",
+     "amount": "2.0g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "3.5g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.hisamitsu.co.jp/healthcare/products/076.html",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "roihi-tsuboko",
+   "name_ja": "ロイヒつぼ膏",
+   "name_ko": "로이히츠보코(동전 파스)",
+   "category": "patch",
+   "genrank_rank": 43,
+   "genrank_score": 11.9,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "サリチル酸メチル",
+     "amount": "7.17g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "3.25g"
+    },
+    {
+     "name_ja": "ハッカ油",
+     "amount": "0.35g"
+    },
+    {
+     "name_ja": "dl-カンフル",
+     "amount": "2.51g"
+    },
+    {
+     "name_ja": "チモール",
+     "amount": "0.05g"
+    },
+    {
+     "name_ja": "ノニル酸ワニリルアミド",
+     "amount": "0.03g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.nichiban.co.jp/general/health/stiff_shoulder/roihi_large/",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "확인한 것은 큰 크기(大判)의 성분표다."
+  },
+  {
+   "id": "ryfenda-lx",
+   "name_ja": "リフェンダLXテープ",
+   "name_ko": "리펜다 LX 테이프",
+   "category": "patch",
+   "genrank_rank": 15,
+   "genrank_score": 24.3,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "passman-ship-s",
+   "name_ja": "温感パスマンシップS",
+   "name_ko": "온감 패스맨십 S",
+   "category": "patch",
+   "genrank_rank": 31,
+   "genrank_score": 16.5,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "okyuko-z",
+   "name_ja": "温感プラスターおきゅ膏Z",
+   "name_ko": "온감 플라스터 오큐코 Z",
+   "category": "patch",
+   "genrank_rank": 33,
+   "genrank_score": 15.7,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "vantelin-hap",
+   "name_ja": "バンテリンハップ",
+   "name_ko": "반테린 하프",
+   "category": "patch",
+   "genrank_rank": 40,
+   "genrank_score": 12.9,
+   "named_by": {
+    "health-otc-best-pain-patch-ja": []
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  },
+  {
+   "id": "chlomy-p",
+   "name_ja": "クロマイ-P軟膏AS",
+   "name_ko": "크로마이 P 연고",
+   "category": "ointment",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": "100g",
+   "ingredients": [
+    {
+     "name_ja": "クロラムフェニコール",
+     "amount": "2g(力価)"
+    },
+    {
+     "name_ja": "フラジオマイシン硫酸塩",
+     "amount": "0.5g(力価)"
+    },
+    {
+     "name_ja": "プレドニゾロン",
+     "amount": "0.3g"
+    }
+   ],
+   "controlled": [],
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.daiichisankyo-hc.co.jp/products/package_insert/pdf/chlomy_p_2.pdf",
+   "source_type": "maker",
+   "checked_at": "2026-12-22",
+   "discontinued": false,
+   "jan": [],
+   "note_ko": "항생제와 스테로이드가 든 연고다."
+  },
+  {
+   "id": "makiron-s",
+   "name_ja": "マキロンS",
+   "name_ko": "마키론 S",
+   "category": "ointment",
+   "genrank_rank": null,
+   "genrank_score": null,
+   "named_by": {
+    "over-counter-medicines-family-medicine-cabinet-ja": [
+     "google-ai-mode"
+    ]
+   },
+   "ingredients_basis": null,
+   "ingredients": [],
+   "controlled": [],
+   "verdict": "unknown",
+   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
+   "source_url": null,
+   "source_type": null,
+   "checked_at": null,
+   "discontinued": false,
+   "jan": [],
+   "note_ko": ""
+  }
+ ]
+}

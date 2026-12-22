@@ -1,0 +1,167 @@
+{
+ "schema_version": 1,
+ "checked_at": "2026-12-22",
+ "controlled_ingredients": [
+  {
+   "id": "allylisopropylacetylurea",
+   "name_ko": "알릴이소프로필아세틸우레아",
+   "name_ja": [
+    "アリルイソプロピルアセチル尿素",
+    "アプロナリド",
+    "アプロナール"
+   ],
+   "name_en": [
+    "Allylisopropylacetylurea",
+    "Apronalide"
+   ],
+   "law": "마약류 관리법 시행령 별표 5 제54호",
+   "class_ko": "향정신성의약품",
+   "verdict": "stop",
+   "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157006145&bylClsCd=110201"
+  },
+  {
+   "id": "bromovalerylurea",
+   "name_ko": "브롬바레릴우레아",
+   "name_ja": [
+    "ブロモバレリル尿素",
+    "ブロムワレリル尿素"
+   ],
+   "name_en": [
+    "Bromovalerylurea",
+    "Bromisoval"
+   ],
+   "law": "마약류 관리법 시행령 별표 5 제56호",
+   "class_ko": "향정신성의약품",
+   "verdict": "stop",
+   "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=157006145&bylClsCd=110201"
+  },
+  {
+   "id": "dextromethorphan",
+   "name_ko": "덱스트로메토르판",
+   "name_ja": [
+    "デキストロメトルファン"
+   ],
+   "name_en": [
+    "Dextromethorphan"
+   ],
+   "law": "마약류 관리법 시행령 별표 6 제65호",
+   "class_ko": "향정신성의약품",
+   "verdict": "ask",
+   "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=148840741&bylClsCd=110201"
+  },
+  {
+   "id": "dihydrocodeine",
+   "name_ko": "디히드로코데인",
+   "name_ja": [
+    "ジヒドロコデイン"
+   ],
+   "name_en": [
+    "Dihydrocodeine"
+   ],
+   "law": "마약류 관리법 시행령 별표 1 제28호",
+   "class_ko": "마약",
+   "verdict": "ask",
+   "source_url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=13806&cntntsId=7641"
+  },
+  {
+   "id": "codeine",
+   "name_ko": "코데인",
+   "name_ja": [
+    "コデイン"
+   ],
+   "name_en": [
+    "Codeine"
+   ],
+   "law": "마약류 관리법 시행령 별표 1 제27호",
+   "class_ko": "마약",
+   "verdict": "ask",
+   "match_note": "일본어 コデイン은 ジヒドロコデイン 안에도 들어 있으니 긴 이름부터 맞춘다.",
+   "source_url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=13806&cntntsId=7641"
+  }
+ ],
+ "checked_not_listed": {
+  "method": "관세청 마약류 성분 목록(481개)에서 이름으로 찾음",
+  "names_ko": [
+   "아세트아미노펜",
+   "이부프로펜",
+   "록소프로펜",
+   "카페인",
+   "펙소페나딘",
+   "에피나스틴",
+   "로라타딘",
+   "세티리진",
+   "베클로메타손",
+   "모메타손",
+   "플루티카손",
+   "파모티딘",
+   "테프레논",
+   "수크랄페이트",
+   "우르소데옥시콜산",
+   "암브록솔",
+   "브롬헥신",
+   "카르보시스테인",
+   "트라넥삼산",
+   "클로르페니라민",
+   "클레마스틴",
+   "프로메타진",
+   "살리실아미드",
+   "이소프로필안티피린",
+   "벨라돈나",
+   "노스카핀",
+   "슈도에페드린",
+   "메틸에페드린",
+   "펠비낙",
+   "디클로페낙",
+   "인도메타신",
+   "살리실산메틸",
+   "클로람페니콜",
+   "프레드니솔론",
+   "크레오소트",
+   "마황",
+   "이소프로파미드",
+   "멘톨",
+   "캄파",
+   "티몰",
+   "노닐산바닐릴아미드",
+   "로트엑스",
+   "감초",
+   "계피",
+   "정향",
+   "황백",
+   "구아이페네신",
+   "구아야콜술폰산칼륨",
+   "벤포티아민",
+   "리보플라빈",
+   "헤스페리딘",
+   "글리시리진산",
+   "산화마그네슘",
+   "히드로탈시트",
+   "탄산수소나트륨",
+   "디아스타제",
+   "리파제",
+   "유산균",
+   "토코페롤",
+   "프라디오마이신"
+  ],
+  "source_url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=13806&cntntsId=7641"
+ },
+ "allowance": {
+  "text_ko": "자가 사용 의약품은 6병 또는 용법상 3개월 복용량 이내",
+  "source_urls": [
+   "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788785",
+   "https://www.customs.go.kr/pyeongtaek/cm/cntnts/cntntsView.do?mi=14066&cntntsId=7740"
+  ]
+ },
+ "caution_page": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=13807&cntntsId=7640",
+ "matching_order_ko": [
+  "글자를 NFKC로 맞추고 공백을 뺀다",
+  "긴 이름부터 찾는다",
+  "아무것도 못 찾으면 통과가 아니라 확인 필요로 돌린다"
+ ],
+ "open_questions": [
+  "디히드로코데인 복합제가 한외마약 규정(1회 10mg 이하, 다른 성분 3종 이상)에 해당할 때 세관이 실제로 어떻게 처리하는지",
+  "마황이 든 갈근탕의 반입 기준",
+  "시행령 별표는 개정될 수 있으니 제출 직전에 다시 본다"
+ ],
+ "disclaimer_ko": "최종 판단은 세관이 한다."
+}
