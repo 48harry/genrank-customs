@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "answers.html" as said %}
+{% block title %}일본 AI가 말한 {{ name }}, 한국 반입 판정 | 세관 검색대{% endblock %}
+{% block description %}일본어로 {{ name }}에 대해 묻자 AI {{ question.answers|length }}곳 중 {{ answered }}곳이 제품 이름을 말했다. 그 약마다 한국에 들고 올 때 걸리는 성분이 있는지 본다.{% endblock %}
+{% block main %}
+<section>
+  <h1>{{ name }}, 일본 AI는 이렇게 답했다</h1>
+  <p class="lead">{{ question.answers|length }}곳 중 {{ answered }}곳이 제품 이름을 말했다. 질문 원문은 <q lang="ja">{{ question.text }}</q>이다.</p>
+  <ul class="tally">
+    {% for verdict, count in counts %}
+    <li><span class="mark mark-{{ verdict }}"></span>{{ labels[verdict] }} <b>{{ count }}</b></li>
+    {% endfor %}
+  </ul>
+  <p>표에 있는 약만 한 번씩 센 수다. 순서는 약의 좋고 나쁨과 상관없다.</p>
+  {{ said.answers(question, entries, root) }}
+  <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+</section>
+<section>
+  <h2>다른 약을 물었을 때</h2>
+  <ul class="links">
+    {% for slug, other in question_names.items() if slug != question.slug %}
+    <li><a href="../{{ other|urlencode }}/" data-carry>{{ other }}</a></li>
+    {% endfor %}
+  </ul>
+  <a class="button" href="{{ root }}#medicines" data-carry>내가 산 약 올려 보기</a>
+</section>
+{% endblock %}

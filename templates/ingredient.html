@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ rule.name_ko }}, 이 성분이 든 일본 약과 한국 법령 | 세관 검색대{% endblock %}
+{% block description %}{{ rule.name_ko }}: {{ labels[rule.verdict] }}. {{ rule.law }}, {{ rule.class_ko }}. 상자에 적힌 일본어 이름과 이 성분이 든 일본 약 {{ found|length }}개를 본다.{% endblock %}
+{% block main %}
+<section>
+  <h1>{{ rule.name_ko }}</h1>
+  <p class="verdict say-{{ rule.verdict }}">{{ labels[rule.verdict] }}</p>
+  <dl class="facts">
+    <div><dt>법령</dt><dd><a href="{{ rule.source_url }}">{{ rule.law }}</a>, {{ rule.class_ko }}</dd></div>
+    <div><dt>상자</dt><dd lang="ja">{{ rule.name_ja|join(", ") }}</dd></div>
+    <div><dt>영어</dt><dd>{{ rule.name_en|join(", ") }}</dd></div>
+  </dl>
+</section>
+<section>
+  <h2>이 성분이 든 약</h2>
+  {% if found %}
+  <ul class="list">
+    {% for e in found %}
+    <li><a href="{{ root }}p/{{ e.product.id }}/" data-carry><span class="mark mark-{{ e.verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}{% if e.product.discontinued %}, 단종{% endif %}</span></span></a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>표에 있는 약 중에는 없다. 다른 약의 성분표에서 이 이름을 보면 위에 적은 대로 한다.</p>
+  {% endif %}
+</section>
+{% endblock %}

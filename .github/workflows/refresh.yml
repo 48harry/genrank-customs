@@ -1,0 +1,98 @@
+# 올릴 때마다 검사하고 배포한다. 하루 한 번은 새 측정이 있을 때만 배포한다.
+name: 검사, 갱신, 배포
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 1 * * *" # 한국 시간 오전 10시 17분
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # 새 측정 기록을 커밋한다
+      pages: read
+    outputs:
+      deploy: ${{ steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+
+      - name: 새 측정 확인
+        id: refresh
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then
+            echo "::warning::GENRANK_API_KEY 비밀값이 없어 저장된 기록으로 만든다"
+          else
+            uv run python -m customs.refresh
+          fi
+          if [ -n "$(git status --porcelain data/editions)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 도구 준비
+        if: steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: sudo apt-get update -q && sudo apt-get install -yq fonts-noto-cjk
+      - uses: actions/setup-node@v7.2.0
+        if: steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          node-version: 24
+
+      - name: 검사
+        if: steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy
+          uv run pytest -q
+          npm test
+
+      - uses: actions/configure-pages@v6.0.0
+        id: pages
+        if: steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule'
+      - name: 사이트 만들기
+        if: steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule'
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: uv run python -m customs.build --site-url "$SITE_URL"
+      - uses: actions/upload-pages-artifact@v5.0.1
+        if: steps.refresh.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          path: site
+
+      # 검사와 빌드가 끝난 기록만 남긴다. 실패하면 배포된 페이지도 기록도 그대로다.
+      - name: 새 기록 커밋
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/editions
+          git commit -m "새 측정 기록 추가"
+          git push
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5.0.1
+        id: deploy

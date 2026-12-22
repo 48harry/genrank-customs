@@ -3,7 +3,6 @@
 {% set product = entry.product %}
 {% block title %}{{ entry.product.name_ko }} 한국 반입, 걸리는 성분과 근거 | 세관 검색대{% endblock %}
 {% block description %}{{ entry.product.name_ko }}({{ entry.product.name_ja }}): {{ entry.label }}. {{ entry.product.reason_ko }}{% endblock %}
-{% block script %}<script type="module" src="{{ root }}{{ static }}product.js"></script>{% endblock %}
 {% block main %}
 <section class="result" data-page-verdict="{{ entry.verdict }}">
   <svg class="scan" viewBox="0 0 390 220" role="img" aria-label="X선 화면. {{ product.name_ko }} 상자, {{ entry.label }}.">
@@ -26,7 +25,7 @@
   <h2>걸린 성분과 근거</h2>
   {% for hit in entry.hits %}
   <dl class="facts">
-    <div><dt>성분</dt><dd><strong>{{ hit.rule.name_ko }}</strong> <span lang="ja">{{ hit.ingredient.name_ja }}</span></dd></div>
+    <div><dt>성분</dt><dd><strong><a href="{{ root }}i/{{ hit.rule.id }}/" data-carry>{{ hit.rule.name_ko }}</a></strong> <span lang="ja">{{ hit.ingredient.name_ja }}</span></dd></div>
     <div><dt>함량</dt><dd>{{ hit.ingredient.amount or "표기 없음" }}{% if entry.basis %}, {{ entry.basis }} 기준{% endif %}</dd></div>
     <div><dt>법령</dt><dd><a href="{{ hit.rule.source_url }}">{{ hit.rule.law }}</a>, {{ hit.rule.class_ko }}</dd></div>
   </dl>
@@ -38,7 +37,7 @@
   <p>성분표(<span lang="ja">成分</span>)에 아래 이름이 있으면 옆에 적은 대로 한다. 하나도 없더라도 이 표만으로는 판정할 수 없다.</p>
   <ul class="look">
     {% for rule in rules.controlled_ingredients %}
-    <li><span lang="ja">{{ rule.name_ja|join(", ") }}</span> {{ rule.name_ko }}, <strong class="say-{{ rule.verdict }}">{{ labels[rule.verdict] }}</strong></li>
+    <li><span lang="ja">{{ rule.name_ja|join(", ") }}</span> <a href="{{ root }}i/{{ rule.id }}/" data-carry>{{ rule.name_ko }}</a>, <strong class="say-{{ rule.verdict }}">{{ labels[rule.verdict] }}</strong></li>
     {% endfor %}
   </ul>
 </section>
@@ -78,7 +77,7 @@
 <section>
   <h2>이 약을 말한 일본 AI</h2>
   {% for n in namings %}
-  <p>{{ n.label }} 질문에서 {{ n.question.answers|length }}곳 중 {{ n.answers|length }}곳: {{ n.answers|map(attribute="name")|join(", ") }}</p>
+  <p><a href="{{ root }}q/{{ question_names[n.question.slug]|urlencode }}/" data-carry>{{ n.label }}</a> 질문에서 {{ n.question.answers|length }}곳 중 {{ n.answers|length }}곳: {{ n.answers|map(attribute="name")|join(", ") }}</p>
   {% else %}
   <p>이번 측정의 질문 {{ edition.questions|length }}개에서 이 제품 이름을 그대로 말한 AI는 없었다.</p>
   {% endfor %}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "xray.html" as xray %}
+{% import "answers.html" as said %}
 {% block title %}일본에서 산 약, 한국 세관에서 걸릴까 | 세관 검색대{% endblock %}
 {% block description %}일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. 이브는 한국에 못 들고 온다. 일본 약 {{ entries|length }}개의 성분과 반입 판정을 본다.{% endblock %}
 {% block script %}<script type="module" src="{{ root }}{{ static }}home.js"></script>{% endblock %}
@@ -70,7 +71,7 @@
       <h3 id="{{ verdict }}" class="say-{{ verdict }}" tabindex="-1">{{ labels[verdict] }}</h3>
       <ul class="list">
         {% for e in items %}
-        <li><a href="p/{{ e.product.id }}/"><span class="mark mark-{{ verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}{% if e.product.discontinued %}, 단종{% endif %}</span></span></a><button type="button" class="add needs-js" data-add="{{ e.product.id }}" aria-describedby="{{ verdict }}">담기</button></li>
+        <li><a href="p/{{ e.product.id }}/" data-carry><span class="mark mark-{{ verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}{% if e.product.discontinued %}, 단종{% endif %}</span></span></a><button type="button" class="add needs-js" data-add="{{ e.product.id }}" aria-describedby="{{ verdict }}">담기</button></li>
         {% endfor %}
       </ul>
     </div>
@@ -81,31 +82,13 @@
 <section id="answers">
   <h2>두통약을 묻자 AI마다 이렇게 답했다</h2>
   <p>질문 원문은 <q lang="ja">{{ question.text }}</q>이다. 순서는 약의 좋고 나쁨과 상관없다.</p>
-  <dl class="answers">
-    {% for answer in question.answers %}
-    <div>
-      <dt>{{ answer.name }}</dt>
-      <dd>
-        {% if answer.mentions %}
-        <ul>
-          {% for mention in answer.mentions %}
-          <li>
-            {% if mention.product_id %}
-            {% set e = entries[mention.product_id] %}
-            <a href="p/{{ e.product.id }}/"><span class="mark mark-{{ e.verdict }}"></span>{{ e.product.name_ko }}<span class="say say-{{ e.verdict }}">{{ e.label }}</span></a>
-            {% else %}
-            <span class="plain"><span class="mark mark-unknown"></span><span lang="ja">{{ mention.name }}</span><span class="say">제품을 하나로 정할 수 없음</span></span>
-            {% endif %}
-          </li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <span class="plain">제품 이름 없이 답했다</span>
-        {% endif %}
-      </dd>
-    </div>
+  {{ said.answers(question, entries, root) }}
+  <h3>다른 약을 물었을 때</h3>
+  <ul class="links">
+    {% for slug, name in question_names.items() if slug != question.slug %}
+    <li><a href="q/{{ name|urlencode }}/" data-carry>{{ name }}</a></li>
     {% endfor %}
-  </dl>
+  </ul>
 </section>
 
 <a id="bar" class="bar" href="#bag" hidden><span id="bar-text"></span><b>가방 보기</b></a>

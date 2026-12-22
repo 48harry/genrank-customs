@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}판정 방법과 한계 | 세관 검색대{% endblock %}
+{% block description %}일본 약 {{ entries|length }}개의 반입 판정을 어떻게 정했는지, 무엇을 아직 모르는지, 자료를 어디서 가져와 언제 확인했는지 적었다.{% endblock %}
+{% block main %}
+<section>
+  <h1>판정 방법과 한계</h1>
+  <p class="lead">일본 AI가 말한 약의 성분표를 읽고, 한국 마약류 법령에 있는 성분이 들었는지 찾는다. 판정은 AI가 하지 않고 정해 둔 규칙으로 한다.</p>
+</section>
+<section>
+  <h2>판정 네 가지</h2>
+  <dl class="facts wide">
+    <div><dt class="say-stop">{{ labels["stop"] }}</dt><dd>반입 금지로 본 향정신성 성분이 들어 있다.</dd></div>
+    <div><dt class="say-ask">{{ labels["ask"] }}</dt><dd>마약류 성분이 들어 있지만 함량이나 제품에 따라 처리가 다를 수 있다.</dd></div>
+    <div><dt class="say-pass">{{ labels["pass"] }}</dt><dd>제조사나 PMDA의 성분표를 확인했고 관세청 마약류 성분 목록에 있는 성분이 없었다.</dd></div>
+    <div><dt class="say-unknown">{{ labels["unknown"] }}</dt><dd>공식 성분표를 못 읽었거나 정보가 모자란다. 걸리는 성분이 없다는 뜻이 아니다.</dd></div>
+  </dl>
+</section>
+<section>
+  <h2>찾는 성분</h2>
+  <ul class="list">
+    {% for rule in rules.controlled_ingredients %}
+    <li><a href="{{ root }}i/{{ rule.id }}/" data-carry><span class="mark mark-{{ rule.verdict }}"></span><span><span class="ja">{{ rule.name_ko }}</span><span class="ko">{{ rule.law }}</span></span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+<section>
+  <h2>아직 모르는 것</h2>
+  <ul class="dots">
+    {% for item in rules.open_questions %}
+    <li>{{ item }}</li>
+    {% endfor %}
+    <li>같은 이름으로 성분이 바뀐 약이 있을 수 있어 약마다 확인한 날짜를 적는다</li>
+  </ul>
+</section>
+<section>
+  <h2>들고 올 수 있는 양</h2>
+  <p>{{ rules.allowance.text_ko }}다. 마약류 성분이 든 약에는 이 기준이 그대로 통하지 않는다.</p>
+  <p>{% for url in rules.allowance.source_urls %}<a href="{{ url }}">{{ ["보도자료", "평택세관 여행자 안내"][loop.index0] }}</a> {% endfor %}</p>
+</section>
+<section>
+  <h2>AI의 답은 어디서 왔나</h2>
+  <p>GenRank.com이 일본어 질문을 AI에 물어 기록한 결과를 API로 받는다. 지금 쓰는 기록은 측정 주 {{ edition.week_start }}이고 질문은 {{ edition.questions|length }}개다. 답한 AI는 {{ edition.questions[0].answers|map(attribute="name")|join(", ") }}다.</p>
+  <p>"6곳 중 4곳"처럼 적은 수에서 전체는 답한 AI의 수다. 제품 이름을 말하지 않은 AI도 들어 있다. 많이 나왔다고 좋은 약이라는 뜻은 아니다.</p>
+  <p><a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+</section>
+<section>
+  <h2>가방과 개인정보</h2>
+  <p>가방에 담은 약은 페이지 주소의 # 뒤에만 들어간다. 이 부분은 서버로 보내지지 않는다. 주소를 받은 사람은 가방을 볼 수 있다.</p>
+</section>
+<section>
+  <h2>만든 방법</h2>
+  <p>코드와 화면은 Claude Code로 만들었다. 약의 성분과 법령은 미리 정리한 표를 쓰고, 표에 없는 것은 추측하지 않고 확인이 더 필요하다고 적는다.</p>
+</section>
+{% endblock %}

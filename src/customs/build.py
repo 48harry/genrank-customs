@@ -1,5 +1,6 @@
 """Jinja2로 정적 HTML을 만든다. 실행: python -m customs.build"""
 
+import argparse
 import hashlib
 import logging
 import shutil
@@ -7,10 +8,12 @@ from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from customs.edition import Answer, Edition, QuestionRecord, latest_edition
+from customs.share import Card, draw_card
 from customs.verdict import (
     Catalog,
     ControlledIngredient,
@@ -32,6 +35,15 @@ ROOT = Path(__file__).resolve().parents[2]
 GENRANK_URL = "https://www.genrank.com/"
 HEADLINE_QUESTION = "health-otc-best-pain-relief-ja"
 HEADLINE_PREFIX = "eve-"
+# 질문 페이지의 주소이자 짧은 이름
+QUESTION_NAMES = {
+    "health-otc-best-pain-relief-ja": "두통약",
+    "cold-flu-medicines-ja": "감기약",
+    "over-counter-medicines-family-medicine-cabinet-ja": "상비약",
+    "allergy-medicines-ja": "알레르기약",
+    "health-otc-best-digestive-ja": "위장약",
+    "health-otc-best-pain-patch-ja": "파스",
+}
 # 첫 화면 X선을 지나가는 상자 수와 그 가운데 걸리는 상자의 자리
 BELT_SIZE = 6
 BELT_STAR = 4
@@ -165,12 +177,59 @@ def content_version(directory: Path) -> str:
     return digest.hexdigest()[:10]
 
 
-def build_site(data_dir: Path, out_dir: Path) -> None:
-    """자료를 읽어 사이트 전체를 다시 만든다."""
+class _Site:
+    """페이지를 쓰면서 검색용 파일에 넣을 주소를 모은다."""
+
+    def __init__(self, env: Environment, out_dir: Path, url: str | None) -> None:
+        self._env = env
+        self._out = out_dir
+        self._url = url.rstrip("/") + "/" if url else None
+        self._pages: list[str] = []
+
+    def write(self, path: str, template: str, card: Card, **context: object) -> None:
+        """path는 앞뒤 / 없는 주소이고 첫 화면은 빈 글자다."""
+        address = f"{quote(path)}/" if path else ""
+        picture = f"og/{path or 'home'}.png"
+        html = self._env.get_template(template).render(
+            root="../" * len(path.split("/")) if path else "",
+            page_url=self._url and self._url + address,
+            picture_url=self._url and self._url + quote(picture),
+            **context,
+        )
+        file = self._out / path / "index.html"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(html, encoding="utf-8", newline="\n")
+        self._pages.append(address)
+        # 그림은 절대 주소로만 부를 수 있어 배포 주소를 알 때만 만든다.
+        if self._url:
+            draw_card(card, self._out / picture)
+
+    def finish(self) -> int:
+        """robots.txt와 sitemap.xml을 쓰고 페이지 수를 돌려준다."""
+        robots = "User-agent: *\nAllow: /\n"
+        sitemap = self._out / "sitemap.xml"
+        sitemap.unlink(missing_ok=True)
+        if self._url:
+            robots += f"Sitemap: {self._url}sitemap.xml\n"
+            urls = "".join(f"<url><loc>{self._url}{p}</loc></url>\n" for p in self._pages)
+            sitemap.write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"{urls}</urlset>\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+        (self._out / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
+        return len(self._pages)
+
+
+def build_site(data_dir: Path, out_dir: Path, site_url: str | None = None) -> None:
+    """자료를 읽어 사이트 전체를 다시 만든다. site_url은 배포할 주소다."""
     rules = load_rules(data_dir / "rules.json")
     catalog = load_catalog(data_dir / "products.json")
     edition = latest_edition(data_dir / "editions")
     entries = {p.id: _entry(p, rules) for p in catalog.products}
+    version = content_version(ROOT / "static")
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
@@ -180,31 +239,45 @@ def build_site(data_dir: Path, out_dir: Path) -> None:
         lstrip_blocks=True,
     )
     env.globals.update(
+        static=f"static/{version}/",
         rules=rules,
         catalog=catalog,
         edition=edition,
+        entries=entries,
         labels=LABELS,
         source_labels=SOURCE_LABELS,
         genrank_url=GENRANK_URL,
+        question_names=QUESTION_NAMES,
     )
 
     # 표에서 빠진 약의 옛 판정이 남지 않게 만든 폴더를 비우고 시작한다.
-    for name in ("p", "static"):
+    for name in ("p", "q", "i", "og", "static"):
         shutil.rmtree(out_dir / name, ignore_errors=True)
-    version = content_version(ROOT / "static")
-    env.globals["static"] = f"static/{version}/"
     shutil.copytree(ROOT / "static", out_dir / "static" / version)
 
-    _write(out_dir / "index.html", _home(env, edition, entries, rules))
+    site = _Site(env, out_dir, site_url)
+    _write_home(site, edition, entries, rules)
+    for question in edition.questions:
+        _write_question(site, question, entries)
     for entry in entries.values():
-        html = env.get_template("product.html").render(
-            root="../../",
+        site.write(
+            f"p/{entry.product.id}",
+            "product.html",
+            Card(entry.product.name_ko, entry.product.name_ja, entry.verdict, entry.label),
             entry=entry,
             namings=_namings(entry.product, catalog, edition),
             similar=[entries[p.id] for p in similar_products(entry.product, catalog.products)],
         )
-        _write(out_dir / "p" / entry.product.id / "index.html", html)
-    logger.info("페이지 %d개를 만들었다: %s", len(entries) + 1, out_dir)
+    for rule in rules.controlled_ingredients:
+        site.write(
+            f"i/{rule.id}",
+            "ingredient.html",
+            Card(rule.name_ko, rule.name_ja[0], rule.verdict, LABELS[rule.verdict]),
+            rule=rule,
+            found=[e for e in entries.values() if any(h.rule is rule for h in e.hits)],
+        )
+    site.write("about", "about.html", Card("일본 약의 반입 판정을 이렇게 정했다"))
+    logger.info("페이지 %d개를 만들었다: %s", site.finish(), out_dir)
 
 
 def _entry(product: Product, rules: Rules) -> Entry:
@@ -217,18 +290,39 @@ def _entry(product: Product, rules: Rules) -> Entry:
     return Entry(product, judge(product, rules), hits)
 
 
-def _home(env: Environment, edition: Edition, entries: Mapping[str, Entry], rules: Rules) -> str:
+def _write_home(site: _Site, edition: Edition, entries: Mapping[str, Entry], rules: Rules) -> None:
     question = next(q for q in edition.questions if q.slug == HEADLINE_QUESTION)
     case = headline_case(question, {i: e.product for i, e in entries.items()})
-    return env.get_template("home.html").render(
-        root="./",
+    star = entries[case.product_id]
+    site.write(
+        "",
+        "home.html",
+        Card(
+            f"일본 AI {case.total}곳 중 {case.count}곳이 두통약으로 이브를 권했다",
+            verdict=star.verdict,
+            label=star.label,
+        ),
         case=case,
-        star=entries[case.product_id],
+        star=star,
         belt=_belt(question, entries, case.product_id),
         question=question,
-        entries=entries,
         groups=[(v, [e for e in entries.values() if e.verdict is v]) for v in LABELS],
         client=_client_data(edition, entries, rules),
+    )
+
+
+def _write_question(site: _Site, question: QuestionRecord, entries: Mapping[str, Entry]) -> None:
+    name = QUESTION_NAMES[question.slug]
+    named = {m.product_id for a in question.answers for m in a.mentions if m.product_id}
+    counts = Counter(entries[i].verdict for i in named)
+    site.write(
+        f"q/{name}",
+        "question.html",
+        Card(f"{name}, 일본 AI는 이렇게 답했다"),
+        name=name,
+        question=question,
+        answered=sum(bool(a.mentions) for a in question.answers),
+        counts=[(v, counts[v]) for v in LABELS if counts[v]],
     )
 
 
@@ -303,11 +397,8 @@ def _namings(product: Product, catalog: Catalog, edition: Edition) -> list[Namin
     return [n for n in found if n.answers]
 
 
-def _write(path: Path, html: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html, encoding="utf-8", newline="\n")
-
-
 if __name__ == "__main__":  # pragma: no cover
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    build_site(ROOT / "data", ROOT / "site")
+    parser = argparse.ArgumentParser(description="정적 사이트를 site/에 만든다.")
+    parser.add_argument("--site-url", help="배포할 주소. 주면 사이트맵과 og 그림도 만든다.")
+    build_site(ROOT / "data", ROOT / "site", parser.parse_args().site_url)

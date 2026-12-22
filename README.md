@@ -1,0 +1,74 @@
+# 세관 검색대
+
+일본 AI가 권한 약을 한국에 들고 올 수 있는지 알려 주는 휴대폰용 웹이다. 두고 와야 할 약과 세관에 먼저 물어볼 약을 나누고, 걸린 성분과 법령을 함께 보여 준다.
+
+| 첫 화면 | 내 가방 | 세관에 보여 줄 한 장 |
+| --- | --- | --- |
+| <img src="docs/screens/home.png" width="260" alt="일본 AI 6곳 중 4곳이 두통약으로 이브를 권했고 이브는 한국에 못 들고 온다는 첫 화면"> | <img src="docs/screens/bag.png" width="260" alt="담은 약을 두고 올 약과 세관에 물어볼 약으로 나눈 화면"> | <img src="docs/screens/customs.png" width="260" alt="성분 이름과 함량, 법령을 적어 세관에 보여 주는 화면"> |
+
+2026년 11월 29일 측정에서 일본어로 두통약을 묻자 AI 6곳 중 4곳이 이브 계열을 말했다. 이브 계열에는 한국에서 향정신성의약품인 알릴이소프로필아세틸우레아가 들어 있다.
+
+## 할 수 있는 일
+
+- 산 약을 한국어나 일본어 이름으로 찾아 가방에 담고 결과를 본다.
+- 표에 없는 약은 상자의 성분표를 붙여 넣어 걸리는 성분을 찾는다.
+- 가방을 주소로 공유한다. 담은 약은 주소의 `#` 뒤에만 있어 서버로 가지 않는다.
+- 질문 6개에 AI마다 어떤 약을 말했는지 본다.
+
+최종 판단은 세관이 한다. 이 표는 법률 자문이 아니고, 먹어도 되는지는 약사에게 묻는다.
+
+## 실행
+
+[uv](https://docs.astral.sh/uv/)가 있으면 API 키 없이 저장된 측정 기록으로 실행할 수 있다.
+
+```sh
+uv sync
+uv run python -m customs.build
+uv run python -m http.server 8123 -d site
+```
+
+브라우저에서 `http://localhost:8123`을 연다.
+
+검사는 아래와 같다. JavaScript 테스트에는 Node.js 24가 필요하다.
+
+```sh
+uv run ruff check .
+uv run mypy
+uv run pytest
+npm test
+```
+
+## GenRank API를 쓰는 곳
+
+자료 출처는 [GenRank.com](https://www.genrank.com/)이고 일본어 지수를 쓴다. 사이트 화면은 긁지 않는다.
+
+| 경로 | 쓰는 곳 |
+| --- | --- |
+| `GET /api/v2/runs` | 새로 끝난 측정이 있는지 본다 |
+| `GET /api/v2/questions/results` | 질문 6개에 AI마다 말한 약을 받는다 |
+
+새 측정을 받으려면 `.env.example`을 `.env`로 복사해 키를 넣고 `uv run python -m customs.refresh`를 실행한다. 새 측정이 없으면 호출 한 번으로 끝난다. 받은 기록은 `data/editions/`에 쌓인다. 문서와 실제 응답이 다른 점은 [docs/api-check.md](docs/api-check.md)에 적었다.
+
+## 판정 방법
+
+판정은 AI가 하지 않는다. [data/rules.json](data/rules.json)의 마약류 성분을 [data/products.json](data/products.json)의 성분표에서 찾는다. 공식 성분표를 못 읽은 약은 "확인이 더 필요해요"로 둔다. AI가 말한 이름이 표의 약과 분명히 맞지 않으면 추측해서 잇지 않는다.
+
+지금 표에는 약 69개가 있다.
+
+| 판정 | 약 |
+| --- | --- |
+| 두고 오세요 | 6개 |
+| 세관에 먼저 물어보세요 | 13개 |
+| 걸리는 성분이 없어요 | 31개 |
+| 확인이 더 필요해요 | 19개 |
+
+## 배포
+
+[GitHub Actions](.github/workflows/refresh.yml)가 `main`에 올릴 때마다 검사하고 GitHub Pages에 배포한다. 하루 한 번 새 측정을 확인하고, 있을 때만 다시 배포한다.
+
+1. 저장소의 Settings, Pages에서 Source를 GitHub Actions로 고른다.
+2. Settings, Secrets and variables, Actions에 `GENRANK_API_KEY`를 넣는다. 없으면 저장된 기록으로 배포한다.
+
+## 만든 방법
+
+코드, 화면, 테스트, 이 문서는 Claude Code로 만들었다. 약의 성분과 법령은 미리 정리한 표를 쓰고, 표에 없는 것은 만들어 넣지 않았다.

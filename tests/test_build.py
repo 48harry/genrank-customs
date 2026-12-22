@@ -6,14 +6,18 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote, unquote
 
 import pytest
+from PIL import Image
 
 from customs.build import build_site, content_version, headline_case, similar_products
 from customs.edition import latest_edition
 from customs.verdict import Product, Rules, judge
 
-DATA = Path(__file__).parent.parent / "data"
+STATIC = Path(__file__).parent.parent / "static"
+SITE_URL = "https://example.test/customs/"
+QUESTIONS = {"두통약", "감기약", "상비약", "알레르기약", "위장약", "파스"}
 LABELS = {
     "stop": "두고 오세요",
     "ask": "세관에 먼저 물어보세요",
@@ -51,9 +55,9 @@ class Page(HTMLParser):
 
 
 @pytest.fixture(scope="session")
-def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def site(tmp_path_factory: pytest.TempPathFactory, fixed_data: Path) -> Path:
     out = tmp_path_factory.mktemp("site")
-    build_site(DATA, out)
+    build_site(fixed_data, out, SITE_URL)
     return out
 
 
@@ -62,8 +66,16 @@ def pages(site: Path) -> dict[str, Page]:
     return {p.parent.relative_to(site).as_posix(): Page(p) for p in site.rglob("index.html")}
 
 
-def test_one_page_per_product(pages: dict[str, Page], products: tuple[Product, ...]) -> None:
-    assert set(pages) == {".", *(f"p/{p.id}" for p in products)}
+def test_every_planned_page_exists(
+    pages: dict[str, Page], products: tuple[Product, ...], rules: Rules
+) -> None:
+    assert set(pages) == {
+        ".",
+        "about",
+        *(f"p/{p.id}" for p in products),
+        *(f"q/{name}" for name in QUESTIONS),
+        *(f"i/{c.id}" for c in rules.controlled_ingredients),
+    }
 
 
 def test_home_shows_the_case_in_plain_html(pages: dict[str, Page]) -> None:
@@ -133,7 +145,7 @@ def test_scripts_only_come_from_this_site(pages: dict[str, Page]) -> None:
     """내용은 HTML에 다 있고, 스크립트는 가방에만 쓴다. 외부 스크립트는 없다."""
     for path, page in pages.items():
         scripts = re.findall(r"<script[^>]*>", page.html)
-        assert all("json" in s or re.search(r'src="(\./|\.\./\.\./)static/', s) for s in scripts)
+        assert all("json" in s or re.search(r'src="(\.\./)*static/', s) for s in scripts)
         assert len(scripts) == (2 if path == "." else 1), path
 
 
@@ -145,7 +157,7 @@ def test_internal_links_resolve(site: Path, pages: dict[str, Page]) -> None:
             if link.startswith("https://"):
                 continue
             target, _, anchor = link.partition("#")
-            file = (site / path / target).resolve()
+            file = (site / path / unquote(target)).resolve()
             if target == "" or target.endswith("/"):
                 file /= "index.html"
             shares_bag = anchor.startswith("bag=")
@@ -156,12 +168,12 @@ def test_internal_links_resolve(site: Path, pages: dict[str, Page]) -> None:
     assert broken == []
 
 
-def test_rebuild_removes_pages_of_dropped_products(tmp_path: Path) -> None:
+def test_rebuild_removes_pages_of_dropped_products(tmp_path: Path, fixed_data: Path) -> None:
     old = tmp_path / "p" / "old-drug" / "index.html"
     old.parent.mkdir(parents=True)
     old.write_text("옛 판정", encoding="utf-8")
 
-    build_site(DATA, tmp_path)
+    build_site(fixed_data, tmp_path)
 
     assert not old.exists()
 
@@ -187,9 +199,9 @@ def test_unrelated_names_are_not_similar(products: tuple[Product, ...]) -> None:
     assert similar_products(allegra, products) == []
 
 
-def test_headline_needs_a_mention_to_build(products: tuple[Product, ...]) -> None:
+def test_headline_needs_a_mention_to_build(products: tuple[Product, ...], fixed_data: Path) -> None:
     """다음 측정에서 이브가 사라지면 틀린 첫 문장을 내보내지 않고 빌드를 멈춘다."""
-    edition = latest_edition(DATA / "editions")
+    edition = latest_edition(fixed_data / "editions")
     pain = edition.questions[0]
     empty = pain.model_copy(
         update={"answers": tuple(a.model_copy(update={"mentions": ()}) for a in pain.answers)}
@@ -285,9 +297,70 @@ def test_static_address_changes_with_content(tmp_path: Path) -> None:
 
 
 def test_pages_use_the_versioned_static_folder(site: Path, pages: dict[str, Page]) -> None:
-    version = content_version(DATA.parent / "static")
+    version = content_version(STATIC)
     assert [p.name for p in (site / "static").iterdir()] == [version]
     for path, page in pages.items():
         static = [link for link in page.links if "static/" in link]
         assert static, path
         assert all(f"static/{version}/" in link for link in static), path
+
+
+def test_question_page_counts_this_edition(pages: dict[str, Page]) -> None:
+    pain = pages["q/두통약"].text
+    assert "6곳 중 5곳이 제품 이름을 말했다" in pain
+    assert "頭痛におすすめの市販の鎮痛薬は？" in pain
+    assert "제품 이름 없이 답했다" in pain
+    cold = pages["q/감기약"].text
+    assert "6곳 중 4곳이 제품 이름을 말했다" in cold
+
+
+def test_ingredient_page_lists_products_with_it(
+    pages: dict[str, Page], products: tuple[Product, ...], rules: Rules
+) -> None:
+    for rule in rules.controlled_ingredients:
+        page = pages[f"i/{rule.id}"]
+        assert rule.law in page.text
+        assert LABELS[rule.verdict] in page.text
+        assert all(name in page.text for name in rule.name_ja)
+        listed = {link.split("/")[-2] for link in page.links if "/p/" in link}
+        assert listed == {p.id for p in products if rule.id in p.controlled}
+    assert "표에 있는 약 중에는 없다" in pages["i/codeine"].text
+
+
+def test_about_states_method_and_open_questions(pages: dict[str, Page]) -> None:
+    about = pages["about"].text
+    for expected in ("한외마약", "Claude Code", "6병 또는 용법상 3개월 복용량 이내"):
+        assert expected in about
+
+
+def test_every_page_links_to_about(pages: dict[str, Page]) -> None:
+    missing = [path for path, p in pages.items() if not any("about/" in i for i in p.links)]
+    assert missing == []
+
+
+def test_search_files_cover_every_page(site: Path, pages: dict[str, Page]) -> None:
+    listed = re.findall(r"<loc>(.*?)</loc>", (site / "sitemap.xml").read_text(encoding="utf-8"))
+    expected = {SITE_URL + ("" if path == "." else quote(path) + "/") for path in pages}
+    assert set(listed) == expected
+    assert f"Sitemap: {SITE_URL}sitemap.xml" in (site / "robots.txt").read_text(encoding="utf-8")
+    canonical = {p.first(r'<link rel="canonical" href="(.*?)"') for p in pages.values()}
+    assert canonical == expected
+
+
+def test_every_page_has_its_own_share_picture(site: Path, pages: dict[str, Page]) -> None:
+    pictures = {p.first(r'<meta property="og:image" content="(.*?)"') for p in pages.values()}
+    assert len(pictures) == len(pages)
+    for url in pictures:
+        with Image.open(site / unquote(url.removeprefix(SITE_URL))) as picture:
+            assert picture.size == (1200, 630)
+
+
+def test_unknown_address_leaves_out_absolute_links(tmp_path: Path, fixed_data: Path) -> None:
+    """배포 주소를 모르면 틀린 주소를 적지 않는다."""
+    build_site(fixed_data, tmp_path)
+
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "canonical" not in html
+    assert "og:image" not in html
+    assert not (tmp_path / "sitemap.xml").exists()
+    assert "Sitemap:" not in (tmp_path / "robots.txt").read_text(encoding="utf-8")

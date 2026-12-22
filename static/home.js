@@ -5,7 +5,7 @@ import { findControlled, normalize } from "./ingredients.js";
 const data = JSON.parse(document.getElementById("data").textContent);
 const rules = new Map(data.ingredients.map((rule) => [rule.id, rule]));
 const $ = (id) => document.getElementById(id);
-const productLinks = [...document.querySelectorAll('a[href^="p/"]')];
+const carried = [...document.querySelectorAll("a[data-carry]")];
 const addButtons = [...document.querySelectorAll("button[data-add]")];
 
 let items = [];
@@ -161,7 +161,7 @@ function render() {
     button.textContent = inBag ? `담음 ${inBag}` : "담기";
     button.classList.toggle("on", Boolean(inBag));
   }
-  for (const link of productLinks) link.hash = hash;
+  for (const link of carried) link.hash = hash;
 }
 
 /** X선에 비친 가방. 상자 하나가 약 하나이고 짙을수록 걸리는 약이다. */

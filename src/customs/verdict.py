@@ -54,6 +54,7 @@ class Rules(_Record):
     allowance: Allowance
     caution_page: str
     disclaimer_ko: str
+    open_questions: tuple[str, ...]
 
 
 class Ingredient(_Record):

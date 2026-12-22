@@ -1,0 +1,28 @@
+{# 질문 하나에 AI마다 무엇을 말했는지. #}
+{% macro answers(question, entries, root) %}
+  <dl class="answers">
+    {% for answer in question.answers %}
+    <div>
+      <dt>{{ answer.name }}</dt>
+      <dd>
+        {% if answer.mentions %}
+        <ul>
+          {% for mention in answer.mentions %}
+          <li>
+            {% if mention.product_id %}
+            {% set e = entries[mention.product_id] %}
+            <a href="{{ root }}p/{{ e.product.id }}/" data-carry><span class="mark mark-{{ e.verdict }}"></span>{{ e.product.name_ko }}<span class="say say-{{ e.verdict }}">{{ e.label }}</span></a>
+            {% else %}
+            <span class="plain"><span class="mark mark-unknown"></span><span lang="ja">{{ mention.name }}</span><span class="say">제품을 하나로 정할 수 없음</span></span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <span class="plain">제품 이름 없이 답했다</span>
+        {% endif %}
+      </dd>
+    </div>
+    {% endfor %}
+  </dl>
+{% endmacro %}
