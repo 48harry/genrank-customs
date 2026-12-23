@@ -1,25 +1,26 @@
 {% extends "base.html" %}
+{% import "photo.html" as pic %}
 {% block title %}판정 방법과 한계 | 세관 검색대{% endblock %}
 {% block description %}일본 약 {{ entries|length }}개의 반입 판정을 어떻게 정했는지, 무엇을 아직 모르는지, 자료를 어디서 가져와 언제 확인했는지 적었다.{% endblock %}
 {% block main %}
 <section>
   <h1>판정 방법과 한계</h1>
-  <p class="lead">일본 AI가 말한 약의 성분표를 읽고, 한국 마약류 법령에 있는 성분이 들었는지 찾는다. 판정은 AI가 하지 않고 정해 둔 규칙으로 한다.</p>
+  <p>일본 AI가 말한 약의 성분표를 읽고, 한국 마약류 법령에 있는 성분이 들었는지 찾는다. 판정은 AI가 하지 않고 정해 둔 규칙으로 한다.</p>
 </section>
 <section>
   <h2>판정 네 가지</h2>
-  <dl class="facts wide">
-    <div><dt class="say-stop">{{ labels["stop"] }}</dt><dd>반입 금지로 본 향정신성 성분이 들어 있다.</dd></div>
-    <div><dt class="say-ask">{{ labels["ask"] }}</dt><dd>마약류 성분이 들어 있지만 함량이나 제품에 따라 처리가 다를 수 있다.</dd></div>
-    <div><dt class="say-pass">{{ labels["pass"] }}</dt><dd>제조사나 PMDA의 성분표를 확인했고 관세청 마약류 성분 목록에 있는 성분이 없었다.</dd></div>
-    <div><dt class="say-unknown">{{ labels["unknown"] }}</dt><dd>공식 성분표를 못 읽었거나 정보가 모자란다. 걸리는 성분이 없다는 뜻이 아니다.</dd></div>
-  </dl>
+  <ul class="look">
+    <li><span class="badge v-stop">{{ labels["stop"] }}</span><p>반입 금지로 본 향정신성 성분이 들어 있다.</p></li>
+    <li><span class="badge v-ask">{{ labels["ask"] }}</span><p>마약류 성분이 들어 있지만 함량이나 제품에 따라 처리가 다를 수 있다.</p></li>
+    <li><span class="badge v-pass">{{ labels["pass"] }}</span><p>제조사나 PMDA의 성분표를 확인했고 관세청 마약류 성분 목록에 있는 성분이 없었다.</p></li>
+    <li><span class="badge v-unknown">{{ labels["unknown"] }}</span><p>공식 성분표를 못 읽었거나 정보가 모자란다. 걸리는 성분이 없다는 뜻이 아니다.</p></li>
+  </ul>
 </section>
 <section>
   <h2>찾는 성분</h2>
   <ul class="list">
     {% for rule in rules.controlled_ingredients %}
-    <li><a href="{{ root }}i/{{ rule.id }}/" data-carry><span class="mark mark-{{ rule.verdict }}"></span><span><span class="ja">{{ rule.name_ko }}</span><span class="ko">{{ rule.law }}</span></span></a></li>
+    <li><a href="{{ root }}i/{{ rule.id }}/" data-carry><span><span class="ja">{{ rule.name_ko }}</span><span class="ko">{{ rule.law }}</span></span><span class="badge v-{{ rule.verdict }}">{{ labels[rule.verdict] }}</span></a></li>
     {% endfor %}
   </ul>
 </section>
@@ -46,6 +47,15 @@
 <section>
   <h2>가방과 개인정보</h2>
   <p>가방에 담은 약은 페이지 주소의 # 뒤에만 들어간다. 이 부분은 서버로 보내지지 않는다. 주소를 받은 사람은 가방을 볼 수 있다.</p>
+</section>
+<section>
+  <h2>상자 사진</h2>
+  <p>누구나 쓸 수 있게 공개된 사진만 쓴다. 그런 사진이 없는 약은 제조사의 공식 제품 페이지나 사진 찾기 주소로 잇는다.</p>
+  <ul class="dots">
+    {% for photo in photos.values() %}
+    <li>{{ entries[photo.product_id].product.name_ko }}. {{ pic.credit(photo) }}</li>
+    {% endfor %}
+  </ul>
 </section>
 <section>
   <h2>만든 방법</h2>

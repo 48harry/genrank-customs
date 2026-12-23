@@ -1,23 +1,28 @@
 {% extends "base.html" %}
-{% import "xray.html" as xray %}
+{% import "photo.html" as pic %}
 {% set product = entry.product %}
 {% block title %}{{ entry.product.name_ko }} 한국 반입, 걸리는 성분과 근거 | 세관 검색대{% endblock %}
 {% block description %}{{ entry.product.name_ko }}({{ entry.product.name_ja }}): {{ entry.label }}. {{ entry.product.reason_ko }}{% endblock %}
 {% block main %}
-<section class="result" data-page-verdict="{{ entry.verdict }}">
-  <svg class="scan" viewBox="0 0 390 220" role="img" aria-label="X선 화면. {{ product.name_ko }} 상자, {{ entry.label }}.">
-    {{ xray.defs() }}
-    <path class="belt" d="M0 194H390M0 202H390"/>
-    <g transform="translate(105 42)">{{ xray.box(entry) }}</g>
-  </svg>
-  <div class="finding">
-    <h1>{{ product.name_ko }}<span lang="ja">{{ product.name_ja }}</span></h1>
-    <p class="verdict say-{{ entry.verdict }}">{{ entry.label }}</p>
+<section data-page-verdict="{{ entry.verdict }}">
+  <h1>{{ product.name_ko }}<span lang="ja">{{ product.name_ja }}</span></h1>
+  <div class="result v-{{ entry.verdict }}">
+    <p class="verdict">{{ entry.label }}</p>
     <p>{{ product.reason_ko }}</p>
-    {% if product.discontinued %}<p>지금은 만들지 않는 약이다.</p>{% endif %}
-    {% if product.note_ko %}<p>{{ product.note_ko }}</p>{% endif %}
-    <a class="button" href="{{ root }}#bag={{ product.id }}" data-add="{{ product.id }}">내 가방에 담기</a>
   </div>
+  {% if product.discontinued %}<p>지금은 만들지 않는 약이다.</p>{% endif %}
+  {% if product.note_ko %}<p>{{ product.note_ko }}</p>{% endif %}
+  <a class="button" href="{{ root }}#bag={{ product.id }}" data-add="{{ product.id }}">내 가방에 담기</a>
+  {% if product.id in photos %}
+  <figure>
+    {{ pic.picture(photos[product.id], root + static, product.name_ko + " 제품 사진") }}
+    <figcaption>{{ photos[product.id].note_ko }}<br>{{ pic.credit(photos[product.id]) }}</figcaption>
+  </figure>
+  {% elif product.id in official %}
+  <a class="button second" href="{{ official[product.id].url }}">제조사 공식 페이지 보기</a>
+  {% else %}
+  <p class="links"><a href="https://www.google.com/search?udm=2&amp;q={{ product.name_ja|urlencode }}">구글에서 상자 사진 찾아보기</a></p>
+  {% endif %}
 </section>
 
 {% if entry.hits %}
@@ -37,7 +42,7 @@
   <p>성분표(<span lang="ja">成分</span>)에 아래 이름이 있으면 옆에 적은 대로 한다. 하나도 없더라도 이 표만으로는 판정할 수 없다.</p>
   <ul class="look">
     {% for rule in rules.controlled_ingredients %}
-    <li><span lang="ja">{{ rule.name_ja|join(", ") }}</span> <a href="{{ root }}i/{{ rule.id }}/" data-carry>{{ rule.name_ko }}</a>, <strong class="say-{{ rule.verdict }}">{{ labels[rule.verdict] }}</strong></li>
+    <li><span lang="ja">{{ rule.name_ja|join(", ") }}</span> <a href="{{ root }}i/{{ rule.id }}/" data-carry>{{ rule.name_ko }}</a>, <strong class="say v-{{ rule.verdict }}">{{ labels[rule.verdict] }}</strong></li>
     {% endfor %}
   </ul>
 </section>
@@ -48,7 +53,7 @@
   <h2>이름이 비슷한 약</h2>
   <ul class="list">
     {% for e in similar %}
-    <li><a href="../{{ e.product.id }}/" data-carry><span class="mark mark-{{ e.verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}, {{ e.label }}</span></span></a></li>
+    <li><a href="../{{ e.product.id }}/" data-carry><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}</span></span><span class="badge v-{{ e.verdict }}">{{ e.label }}</span></a></li>
     {% endfor %}
   </ul>
 </section>
@@ -62,7 +67,7 @@
     <tbody>
       {% set caught = entry.hits|map(attribute="ingredient")|list %}
       {% for i in product.ingredients %}
-      <tr{% if i in caught %} class="caught"{% endif %}><td lang="ja">{{ i.name_ja }}</td><td>{{ i.amount or "표기 없음" }}</td></tr>
+      <tr{% if i in caught %} class="caught v-{{ entry.verdict }}"{% endif %}><td lang="ja">{{ i.name_ja }}</td><td>{{ i.amount or "표기 없음" }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

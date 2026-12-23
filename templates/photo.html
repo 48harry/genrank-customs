@@ -1,0 +1,8 @@
+{# 제품 사진과 출처. 찍은 사람, 라이선스, 고친 내용을 적는다. 퍼블릭 도메인은 라이선스 주소가 없다. #}
+{% macro credit(photo) %}
+사진: {{ photo.author }}, <a href="{{ photo.source_url }}">{{ photo.source_ko }}</a>, {% if photo.license_url %}<a href="{{ photo.license_url }}">{{ photo.license }}</a>{% else %}{{ photo.license }}{% endif %}. {{ photo.changes_ko }}.
+{% endmacro %}
+
+{% macro picture(photo, folder, alt) %}
+<img src="{{ folder }}photos/{{ photo.file }}" alt="{{ alt }}" width="{{ photo.size[0] }}" height="{{ photo.size[1] }}">
+{% endmacro %}

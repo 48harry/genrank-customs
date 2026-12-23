@@ -13,6 +13,9 @@ from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from customs.edition import Answer, Edition, QuestionRecord, latest_edition
+from customs.fonts import write_web_fonts
+from customs.official import load_official_pages
+from customs.photos import FOLDER, Photo, load_photos
 from customs.share import Card, draw_card
 from customs.verdict import (
     Catalog,
@@ -35,6 +38,17 @@ ROOT = Path(__file__).resolve().parents[2]
 GENRANK_URL = "https://www.genrank.com/"
 HEADLINE_QUESTION = "health-otc-best-pain-relief-ja"
 HEADLINE_PREFIX = "eve-"
+# 첫 화면에서 고르는 약 종류
+KINDS = {
+    "pain": "진통제",
+    "cold": "감기약",
+    "stomach": "위장약",
+    "allergy": "알레르기약",
+    "patch": "파스",
+    "ointment": "연고",
+}
+# 상자에서 이름을 찾는 예시로 쓸 사진
+EXAMPLE_PHOTO = "pabron-gold-a"
 # 질문 페이지의 주소이자 짧은 이름
 QUESTION_NAMES = {
     "health-otc-best-pain-relief-ja": "두통약",
@@ -44,9 +58,6 @@ QUESTION_NAMES = {
     "health-otc-best-digestive-ja": "위장약",
     "health-otc-best-pain-patch-ja": "파스",
 }
-# 첫 화면 X선을 지나가는 상자 수와 그 가운데 걸리는 상자의 자리
-BELT_SIZE = 6
-BELT_STAR = 4
 
 LABELS = {
     Verdict.STOP: "두고 오세요",
@@ -115,22 +126,19 @@ class Entry:
             text = text.replace(before, after)
         return text
 
-    @property
-    def shape(self) -> str:
-        """X선 그림에 그릴 내용물. 표에서 알 수 있는 것만 그린다."""
-        if self.product.category == "patch":
-            return "patch"
-        basis = self.product.ingredients_basis or ""
-        return "pills" if any(w in basis for w in ("錠", "カプセル", "粒")) else "plain"
-
 
 @dataclass(frozen=True)
 class Case:
     """첫 화면에 보일 사례."""
 
     product_id: str
-    count: int
+    named: tuple[str, ...]
     total: int
+
+    @property
+    def count(self) -> int:
+        """이 사례를 말한 AI 수."""
+        return len(self.named)
 
 
 @dataclass(frozen=True)
@@ -152,10 +160,17 @@ def headline_case(question: QuestionRecord, products: Mapping[str, Product]) -> 
         for product_id in products
         if product_id.startswith(HEADLINE_PREFIX)
     }
-    count = sum(any(a.named(i) for i in counts) for a in question.answers)
-    if count == 0:
+    named = tuple(a.name for a in question.answers if any(a.named(i) for i in counts))
+    if not named:
         raise ValueError("이브를 말한 AI가 없어 첫 화면 사례를 다시 골라야 한다")
-    return Case(max(counts, key=lambda i: counts[i]), count, len(question.answers))
+    return Case(max(counts, key=lambda i: counts[i]), named, len(question.answers))
+
+
+def by_verdict(answer: Answer, entries: Mapping[str, Entry]) -> list[tuple[Verdict, list[Entry]]]:
+    """답에 나온 약을 판정별로 모은다. 한 답 안의 순서는 그대로 둔다."""
+    named = [entries[m.product_id] for m in answer.mentions if m.product_id]
+    groups = [(verdict, [e for e in named if e.verdict is verdict]) for verdict in LABELS]
+    return [(verdict, found) for verdict, found in groups if found]
 
 
 def similar_products(product: Product, products: Iterable[Product]) -> list[Product]:
@@ -172,8 +187,9 @@ def similar_products(product: Product, products: Iterable[Product]) -> list[Prod
 def content_version(directory: Path) -> str:
     """폴더 내용으로 만든 짧은 값. 파일이 바뀌면 주소도 바뀌어 옛 저장본을 쓰지 않는다."""
     digest = hashlib.sha256()
-    for path in sorted(directory.iterdir()):
-        digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
+    for path in sorted(p for p in directory.rglob("*") if p.is_file()):
+        name = path.relative_to(directory).as_posix()
+        digest.update(name.encode() + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()[:10]
 
 
@@ -229,7 +245,17 @@ def build_site(data_dir: Path, out_dir: Path, site_url: str | None = None) -> No
     catalog = load_catalog(data_dir / "products.json")
     edition = latest_edition(data_dir / "editions")
     entries = {p.id: _entry(p, rules) for p in catalog.products}
-    version = content_version(ROOT / "static")
+    photos = {p.product_id: p for p in load_photos(data_dir / "photos.json")}
+    if strangers := photos.keys() - entries.keys():
+        raise ValueError(f"표에 없는 약의 사진이 있다: {sorted(strangers)}")
+    official = {p.product_id: p for p in load_official_pages(data_dir / "official-pages.json")}
+    if strangers := official.keys() - entries.keys():
+        raise ValueError(f"표에 없는 약의 공식 페이지가 있다: {sorted(strangers)}")
+
+    # 표에서 빠진 약의 옛 판정이 남지 않게 만든 폴더를 비우고 시작한다.
+    for name in ("p", "q", "i", "og", "static"):
+        shutil.rmtree(out_dir / name, ignore_errors=True)
+    version = _write_static(catalog, rules, edition, photos.values(), out_dir / "static")
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
@@ -238,22 +264,20 @@ def build_site(data_dir: Path, out_dir: Path, site_url: str | None = None) -> No
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["by_verdict"] = by_verdict
     env.globals.update(
         static=f"static/{version}/",
         rules=rules,
         catalog=catalog,
         edition=edition,
         entries=entries,
+        photos=photos,
+        official=official,
         labels=LABELS,
         source_labels=SOURCE_LABELS,
         genrank_url=GENRANK_URL,
         question_names=QUESTION_NAMES,
     )
-
-    # 표에서 빠진 약의 옛 판정이 남지 않게 만든 폴더를 비우고 시작한다.
-    for name in ("p", "q", "i", "og", "static"):
-        shutil.rmtree(out_dir / name, ignore_errors=True)
-    shutil.copytree(ROOT / "static", out_dir / "static" / version)
 
     site = _Site(env, out_dir, site_url)
     _write_home(site, edition, entries, rules)
@@ -280,6 +304,26 @@ def build_site(data_dir: Path, out_dir: Path, site_url: str | None = None) -> No
     logger.info("페이지 %d개를 만들었다: %s", site.finish(), out_dir)
 
 
+def _write_static(
+    catalog: Catalog, rules: Rules, edition: Edition, photos: Iterable[Photo], out_dir: Path
+) -> str:
+    """스타일, 스크립트, 사진, 글꼴을 쓰고 그 내용으로 정한 폴더 이름을 돌려준다."""
+    folder = out_dir / "next"
+    shutil.copytree(ROOT / "static", folder)
+    # 화면에 나올 수 있는 글자는 모두 이 파일들에 있다.
+    sources = [*(ROOT / "templates").iterdir(), *(ROOT / "static").glob("*.js"), Path(__file__)]
+    texts = [path.read_text(encoding="utf-8") for path in sources]
+    texts += [catalog.model_dump_json(), rules.model_dump_json(), edition.model_dump_json()]
+    (folder / "photos").mkdir()
+    for photo in photos:
+        shutil.copy(FOLDER / photo.file, folder / "photos")
+        texts.append(photo.model_dump_json())
+    write_web_fonts("".join(texts), folder)
+    version = content_version(folder)
+    folder.rename(out_dir / version)
+    return version
+
+
 def _entry(product: Product, rules: Rules) -> Entry:
     by_id = {c.id: c for c in rules.controlled_ingredients}
     hits = tuple(
@@ -304,9 +348,13 @@ def _write_home(site: _Site, edition: Edition, entries: Mapping[str, Entry], rul
         ),
         case=case,
         star=star,
-        belt=_belt(question, entries, case.product_id),
         question=question,
-        groups=[(v, [e for e in entries.values() if e.verdict is v]) for v in LABELS],
+        example=entries[EXAMPLE_PHOTO],
+        ordered=[e for v in LABELS for e in entries.values() if e.verdict is v],
+        kinds=[
+            (kind, name, sum(e.product.category == kind for e in entries.values()))
+            for kind, name in KINDS.items()
+        ],
         client=_client_data(edition, entries, rules),
     )
 
@@ -379,15 +427,6 @@ def _others(product_id: str, edition: Edition, entries: Mapping[str, Entry]) -> 
     return sorted(together, key=lambda i: (-together[i], i))
 
 
-def _belt(question: QuestionRecord, entries: Mapping[str, Entry], star: str) -> list[Entry]:
-    """X선을 지나갈 상자. 같은 질문에 많이 나온 약부터 고르고 걸리는 상자를 끼운다."""
-    named = {m.product_id for a in question.answers for m in a.mentions if m.product_id}
-    others = sorted(named - {star}, key=lambda i: (-sum(a.named(i) for a in question.answers), i))[
-        : BELT_SIZE - 1
-    ]
-    return [entries[i] for i in (*others[:BELT_STAR], star, *others[BELT_STAR:])]
-
-
 def _namings(product: Product, catalog: Catalog, edition: Edition) -> list[Naming]:
     labels = {q.slug: q.label_ko for q in catalog.questions}
     found = [
@@ -399,6 +438,7 @@ def _namings(product: Product, catalog: Catalog, edition: Edition) -> list[Namin
 
 if __name__ == "__main__":  # pragma: no cover
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    logging.getLogger("fontTools").setLevel(logging.ERROR)
     parser = argparse.ArgumentParser(description="정적 사이트를 site/에 만든다.")
     parser.add_argument("--site-url", help="배포할 주소. 주면 사이트맵과 og 그림도 만든다.")
     build_site(ROOT / "data", ROOT / "site", parser.parse_args().site_url)

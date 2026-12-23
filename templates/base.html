@@ -19,24 +19,35 @@
 {% endif %}
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{{ root }}{{ static }}icon.svg" type="image/svg+xml">
+{% for name in ("sans-regular", "sans-bold") %}
+<link rel="preload" href="{{ root }}{{ static }}{{ name }}.woff2" as="font" type="font/woff2" crossorigin>
+{% endfor %}
 <link rel="stylesheet" href="{{ root }}{{ static }}style.css">
 {% block script %}<script type="module" src="{{ root }}{{ static }}carry.js"></script>{% endblock %}
 </head>
 <body>
+<div class="notice"><p>관세청 공식 사이트가 아니다. {{ rules.disclaimer_ko }}</p></div>
 <header class="top">
-  <a href="{{ root or "./" }}" data-carry>세관 검색대</a>
+  <div>
+    <a href="{{ root or "./" }}" data-carry>세관 검색대</a>
+    <a href="{{ root }}about/" data-carry>판정 방법</a>
+  </div>
 </header>
 <main>
 {% block main %}{% endblock %}
 </main>
 <footer class="foot">
+<div>
   <p><strong>{{ rules.disclaimer_ko }}</strong> 이 표는 법률 자문이 아니고, 먹어도 되는지는 약사에게 묻는다.</p>
-  <p>걸리는 성분이 없는 약도 {{ rules.allowance.text_ko }}만 들고 올 수 있다.
-    <a href="{{ rules.allowance.source_urls[0] }}">보도자료</a>
-    <a href="{{ rules.caution_page }}">관세청 의약품 주의사항</a></p>
-  <p>성분표와 법령을 확인한 날짜 {{ catalog.checked_at }}</p>
-  <p><a href="{{ genrank_url }}">출처: GenRank.com</a>, 일본어 지수, 측정 주 {{ edition.week_start }}</p>
-  <p><a href="{{ root }}about/" data-carry>판정 방법과 한계</a></p>
+  <p>걸리는 성분이 없는 약도 {{ rules.allowance.text_ko }}만 들고 올 수 있다.</p>
+  <p>성분표와 법령을 확인한 날짜 {{ catalog.checked_at }}<br>일본어 지수, 측정 주 {{ edition.week_start }}</p>
+  <ul>
+    <li><a href="{{ genrank_url }}">출처: GenRank.com</a></li>
+    <li><a href="{{ root }}about/" data-carry>판정 방법과 한계</a></li>
+    <li><a href="{{ rules.caution_page }}">관세청 의약품 주의사항</a></li>
+    <li><a href="{{ rules.allowance.source_urls[0] }}">보도자료</a></li>
+  </ul>
+</div>
 </footer>
 </body>
 </html>

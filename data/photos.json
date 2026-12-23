@@ -1,0 +1,125 @@
+{
+  "photos": [
+    {
+      "product_id": "pabron-gold-a",
+      "file": "pabron-gold-a.jpg",
+      "note_ko": "같은 이름의 가루약 44포 상자다. 알약 상자는 모양이 다를 수 있다.",
+      "author": "date-limite-app",
+      "source_ko": "Open Food Facts",
+      "source_url": "https://world.openfoodfacts.org/product/4987306045156",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes_ko": "상자만 남기고 잘랐다"
+    },
+    {
+      "product_id": "seirogan",
+      "file": "seirogan.jpg",
+      "note_ko": "2017년에 찍은 사용 흔적이 있는 상자다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "Davidzdh",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%AD%A3%E9%9C%B2%E4%B8%B8%E5%8C%85%E8%A3%85%E7%9B%92.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes_ko": "크기를 줄이고 제품만 남기고 잘랐다"
+    },
+    {
+      "product_id": "allegra-fx",
+      "file": "allegra-fx.jpg",
+      "note_ko": "2013년에 찍은 옛 포장이다. 상자가 비스듬히 놓여 있고 알약 포장이 함께 찍혔다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "Tatsuo Yamashita",
+      "source_ko": "Flickr",
+      "source_url": "https://www.flickr.com/photos/yto/8761092288/",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "크기를 줄였다"
+    },
+    {
+      "product_id": "biofermin-s",
+      "file": "biofermin-s.jpg",
+      "note_ko": "알약(錠)이 아니라 가루약(細粒) 45g 상자다. 2012년에 찍은 옛 포장이라 지금 알약 상자와 모양이 다르다.",
+      "author": "Masahiko Satoh",
+      "source_ko": "Flickr",
+      "source_url": "https://www.flickr.com/photos/masahiko/7253738024/",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "상자만 남기고 잘랐다"
+    },
+    {
+      "product_id": "ohta-isan",
+      "file": "ohta-isan.jpg",
+      "note_ko": "상자가 아니라 캔이다. 2007년에 찍은 옛 포장이다. 지금 포장과 모양이 다를 수 있다.",
+      "author": "ジダネ",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ota_medicinal_powder_for_the_stomach.JPG",
+      "license": "퍼블릭 도메인",
+      "license_url": "",
+      "changes_ko": "크기를 줄이고 제품만 남기고 잘랐다"
+    },
+    {
+      "product_id": "makiron-s",
+      "file": "makiron-s.jpg",
+      "note_ko": "상자가 아니라 병이다. 2017년에 찍었다. 지금 포장과 모양이 다를 수 있다.",
+      "author": "日陰猫Joga",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Makiron-S.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes_ko": "크기를 줄이고 제품만 남기고 잘랐다"
+    },
+    {
+      "product_id": "eve-quick-dx",
+      "file": "eve-quick-dx.jpg",
+      "note_ko": "2016년 일본 매장에서 찍은 사진이다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "othree",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%83%96%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E9%A0%AD%E7%97%9B%E8%96%AC_2016_(32120113125).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "매장 진열 사진에서 상자 하나만 잘랐다"
+    },
+    {
+      "product_id": "eve-quick",
+      "file": "eve-quick.jpg",
+      "note_ko": "2016년 일본 매장에서 찍은 사진이다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "othree",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%83%96%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E9%A0%AD%E7%97%9B%E8%96%AC_2016_(32120113125).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "매장 진열 사진에서 상자 하나만 잘랐다"
+    },
+    {
+      "product_id": "bufferin-premium",
+      "file": "bufferin-premium.jpg",
+      "note_ko": "2016년 일본 매장에서 찍은 사진이다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "othree",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%83%96%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E9%A0%AD%E7%97%9B%E8%96%AC_2016_(32120113125).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "매장 진열 사진에서 상자 하나만 잘랐다"
+    },
+    {
+      "product_id": "benza-l",
+      "file": "benza-l.jpg",
+      "note_ko": "2013년 일본 매장에서 찍은 사진이다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "kimubert",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%81%8B%E3%81%9C%E8%96%AC_(10818540605).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "매장 진열 사진에서 상자 하나만 잘랐다"
+    },
+    {
+      "product_id": "benza-s",
+      "file": "benza-s.jpg",
+      "note_ko": "2013년 일본 매장에서 찍은 사진이다. 지금 상자와 모양이 다를 수 있다.",
+      "author": "kimubert",
+      "source_ko": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%81%8B%E3%81%9C%E8%96%AC_(10818540605).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes_ko": "매장 진열 사진에서 상자 하나만 잘랐다"
+    }
+  ]
+}

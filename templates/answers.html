@@ -1,28 +1,43 @@
-{# 질문 하나에 AI마다 무엇을 말했는지. #}
-{% macro answers(question, entries, root) %}
+{# 질문 하나에 AI마다 무엇을 말했는지. 판정별로 모아 적는다. #}
+{% macro answers(question, entries, labels, root) %}
   <dl class="answers">
     {% for answer in question.answers %}
     <div>
       <dt>{{ answer.name }}</dt>
+      {% for verdict, found in answer|by_verdict(entries) %}
       <dd>
-        {% if answer.mentions %}
-        <ul>
-          {% for mention in answer.mentions %}
-          <li>
-            {% if mention.product_id %}
-            {% set e = entries[mention.product_id] %}
-            <a href="{{ root }}p/{{ e.product.id }}/" data-carry><span class="mark mark-{{ e.verdict }}"></span>{{ e.product.name_ko }}<span class="say say-{{ e.verdict }}">{{ e.label }}</span></a>
-            {% else %}
-            <span class="plain"><span class="mark mark-unknown"></span><span lang="ja">{{ mention.name }}</span><span class="say">제품을 하나로 정할 수 없음</span></span>
-            {% endif %}
-          </li>
+        <span class="badge v-{{ verdict }}">{{ labels[verdict] }}</span>
+        <ul class="names">
+          {% for e in found %}
+          <li><a href="{{ root }}p/{{ e.product.id }}/" data-carry>{{ e.product.name_ko }}</a></li>
           {% endfor %}
         </ul>
-        {% else %}
-        <span class="plain">제품 이름 없이 답했다</span>
-        {% endif %}
       </dd>
+      {% endfor %}
+      {% set vague = answer.mentions|rejectattr("product_id")|list %}
+      {% if vague %}
+      <dd>
+        <span class="badge v-unknown">제품을 하나로 정할 수 없음</span>
+        <ul class="names" lang="ja">
+          {% for m in vague %}
+          <li>{{ m.name }}</li>
+          {% endfor %}
+        </ul>
+      </dd>
+      {% endif %}
+      {% if not answer.mentions %}
+      <dd class="small">제품 이름 없이 답했다</dd>
+      {% endif %}
     </div>
     {% endfor %}
   </dl>
+{% endmacro %}
+
+{# 다른 질문으로 가는 링크. #}
+{% macro others(question, question_names, root) %}
+  <ul class="links">
+    {% for slug, name in question_names.items() if slug != question.slug %}
+    <li><a href="{{ root }}q/{{ name|urlencode }}/" data-carry>{{ name }}</a></li>
+    {% endfor %}
+  </ul>
 {% endmacro %}

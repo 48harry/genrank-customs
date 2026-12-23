@@ -2,6 +2,7 @@
 
 import json
 import re
+import shutil
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -13,6 +14,8 @@ from PIL import Image
 
 from customs.build import build_site, content_version, headline_case, similar_products
 from customs.edition import latest_edition
+from customs.fonts import letters
+from customs.photos import load_photos
 from customs.verdict import Product, Rules, judge
 
 STATIC = Path(__file__).parent.parent / "static"
@@ -83,7 +86,7 @@ def test_home_shows_the_case_in_plain_html(pages: dict[str, Page]) -> None:
     for expected in (
         "일본 AI 6곳 중 4곳이 두통약으로 이브를 권했다",
         "이브는 한국에 못 들고 온다",
-        "알릴이소프로필아세틸우레아 60mg",
+        "알릴이소프로필아세틸우레아, 2정에 60mg",
         "마약류 관리법 시행령 별표 5 제54호",
         "측정 주 2026-11-29",
         "출처: GenRank.com",
@@ -116,7 +119,7 @@ def test_unconfirmed_product_never_claims_nothing_was_found(
     for product in products:
         if product.verdict == "unknown":
             # 비슷한 이름의 약 목록에는 다른 약의 판정이 나올 수 있어 본문만 본다.
-            main = pages[f"p/{product.id}"].first(r'<section class="result".*?>(.*?)</section>')
+            main = pages[f"p/{product.id}"].first(r"<section data-page-verdict.*?>(.*?)</section>")
             assert main
             assert LABELS["pass"] not in main
 
@@ -293,12 +296,17 @@ def test_static_address_changes_with_content(tmp_path: Path) -> None:
     assert content_version(tmp_path) == first
 
     (tmp_path / "a.js").write_text("2", encoding="utf-8")
-    assert content_version(tmp_path) != first
+    second = content_version(tmp_path)
+    (tmp_path / "photos").mkdir()
+    (tmp_path / "photos" / "a.jpg").write_bytes(b"3")
+    assert len({first, second, content_version(tmp_path)}) == 3
 
 
 def test_pages_use_the_versioned_static_folder(site: Path, pages: dict[str, Page]) -> None:
-    version = content_version(STATIC)
-    assert [p.name for p in (site / "static").iterdir()] == [version]
+    folders = list((site / "static").iterdir())
+    version = content_version(folders[0])
+    assert [p.name for p in folders] == [version]
+    assert {p.name for p in STATIC.iterdir()} < {p.name for p in folders[0].iterdir()}
     for path, page in pages.items():
         static = [link for link in page.links if "static/" in link]
         assert static, path
@@ -364,3 +372,117 @@ def test_unknown_address_leaves_out_absolute_links(tmp_path: Path, fixed_data: P
     assert "og:image" not in html
     assert not (tmp_path / "sitemap.xml").exists()
     assert "Sitemap:" not in (tmp_path / "robots.txt").read_text(encoding="utf-8")
+
+
+def test_headline_names_the_ai_that_said_eve(pages: dict[str, Page]) -> None:
+    named = "Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Mode, Google AI Overviews"
+    assert named in pages["."].text
+
+
+def test_every_page_says_it_is_not_the_customs_office(pages: dict[str, Page]) -> None:
+    """공공 안내처럼 보이는 만큼 공식 사이트로 오해하게 두면 안 된다."""
+    assert [path for path, p in pages.items() if "관세청 공식 사이트가 아니다" not in p.text] == []
+
+
+def test_answers_are_grouped_by_verdict(pages: dict[str, Page]) -> None:
+    html = pages["q/감기약"].first(r'<dl class="answers">(.*?)</dl>')
+    claude = html.split("</div>")[0]
+    assert re.findall(r'class="badge v-(\w+)"', claude) == ["ask", "unknown", "pass"]
+    assert claude.index("파브론 S 골드 W") < claude.index("쿨원") < claude.index("페라크")
+
+
+def test_web_font_covers_every_korean_letter(site: Path) -> None:
+    """빠진 글자는 다른 글꼴로 나와 글이 얼룩덜룩해진다."""
+    folder = next((site / "static").iterdir())
+    covered = letters(folder / "sans-regular.woff2")
+    assert (folder / "sans-regular.woff2").stat().st_size < 90_000
+    for file in site.rglob("index.html"):
+        used = set(re.findall("[가-힣]", unescape(file.read_text(encoding="utf-8"))))
+        assert used <= covered, file
+
+
+def test_home_list_starts_with_what_to_leave_and_names_each_verdict(
+    pages: dict[str, Page], client: dict[str, Any]
+) -> None:
+    """목록만 보고도 판정을 알 수 있고, 두고 올 약이 맨 앞에 있다."""
+    names = pages["."].first(r'<ul class="list" id="names">(.*?)</ul>')
+    rows = re.findall(r'<li data-kind="\w+" data-verdict="(\w+)">(.*?)</li>', names, re.S)
+    assert len(rows) == len(client["products"])
+    assert [v for v, _ in rows[:7]] == ["stop"] * 6 + ["ask"]
+    for verdict, row in rows:
+        code = re.findall(r'data-add="([^"]+)"', row)[0]
+        assert verdict == client["products"][code]["verdict"]
+        assert LABELS[verdict] in row
+
+
+def test_home_filters_cover_every_kind(
+    pages: dict[str, Page], products: tuple[Product, ...]
+) -> None:
+    kinds = re.findall(r'name="kind" value="(\w+)"', pages["."].html)
+    assert set(kinds) == {p.category for p in products}
+
+
+def test_photo_is_shown_with_credit_where_it_exists(
+    site: Path, pages: dict[str, Page], fixed_data: Path
+) -> None:
+    """CC BY-SA 사진은 찍은 사람, 라이선스, 고친 내용을 함께 적어야 한다."""
+    for photo in load_photos(fixed_data / "photos.json"):
+        for path in (f"p/{photo.product_id}", "about"):
+            page = pages[path]
+            assert photo.author in page.text
+            assert photo.license in page.text
+            assert photo.changes_ko in page.text
+            assert {photo.source_url, photo.license_url} - {""} <= set(page.links)
+            assert 'href=""' not in page.html
+        assert photo.note_ko in pages[f"p/{photo.product_id}"].text
+        [file] = (site / "static").glob(f"*/photos/{photo.file}")
+        width, height = Image.open(file).size
+        assert max(width, height) <= 800
+        assert f'width="{width}" height="{height}"' in pages[f"p/{photo.product_id}"].html
+
+
+def test_every_page_with_a_photo_credits_it(pages: dict[str, Page], fixed_data: Path) -> None:
+    for photo in load_photos(fixed_data / "photos.json"):
+        shown = [p for p in pages.values() if f"photos/{photo.file}" in p.html]
+        assert len(shown) >= 1
+        assert all(photo.author in p.text and photo.license in p.text for p in shown)
+
+
+def test_product_without_photo_links_to_an_image_search(pages: dict[str, Page]) -> None:
+    link = f"https://www.google.com/search?udm=2&q={quote('イブA錠')}"
+    assert link in pages["p/eve-a"].links
+    assert not [x for x in pages["p/pabron-gold-a"].links if "google" in x]
+
+
+def test_product_without_photo_links_to_the_maker_page(
+    pages: dict[str, Page], fixed_data: Path
+) -> None:
+    """공식 페이지를 아는 약은 사진 검색 대신 제조사 페이지로 잇는다."""
+    official = json.loads((fixed_data / "official-pages.json").read_text(encoding="utf-8"))["pages"]
+    assert official
+    for item in official:
+        page = pages[f"p/{item['product_id']}"]
+        assert item["url"] in page.links
+        assert "제조사 공식 페이지 보기" in page.text
+        assert not [x for x in page.links if "google" in x]
+    assert "제조사 공식 페이지 보기" not in pages["p/eve-a"].text
+
+
+def test_maker_page_of_unknown_product_stops_the_build(tmp_path: Path, fixed_data: Path) -> None:
+    data = tmp_path / "data"
+    shutil.copytree(fixed_data, data)
+    path = data / "official-pages.json"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace('"loxonin-s-premium"', '"nope"'), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="nope"):
+        build_site(data, tmp_path / "site")
+
+
+def test_photo_of_unknown_product_stops_the_build(tmp_path: Path, fixed_data: Path) -> None:
+    data = tmp_path / "data"
+    shutil.copytree(fixed_data, data)
+    text = (data / "photos.json").read_text(encoding="utf-8")
+    (data / "photos.json").write_text(text.replace('"pabron-gold-a"', '"nope"'), encoding="utf-8")
+    with pytest.raises(ValueError, match="nope"):
+        build_site(data, tmp_path / "site")

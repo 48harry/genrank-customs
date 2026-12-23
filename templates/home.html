@@ -1,102 +1,93 @@
 {% extends "base.html" %}
-{% import "xray.html" as xray %}
 {% import "answers.html" as said %}
+{% import "photo.html" as photo %}
 {% block title %}일본에서 산 약, 한국 세관에서 걸릴까 | 세관 검색대{% endblock %}
 {% block description %}일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. 이브는 한국에 못 들고 온다. 일본 약 {{ entries|length }}개의 성분과 반입 판정을 본다.{% endblock %}
 {% block script %}<script type="module" src="{{ root }}{{ static }}home.js"></script>{% endblock %}
 {% block main %}
 {% set hit = star.hits[0] %}
-<div class="case">
-  <svg class="scan" viewBox="0 0 390 250" role="img" aria-label="X선 화면. {{ star.product.name_ko }} 상자의 알약이 짙게 보이고 {{ star.label }} 도장이 찍혀 있다.">
-    {{ xray.defs() }}
-    <path class="belt" d="M0 214H390M0 222H390"/>
-    <g class="train">
-      {% for entry in belt %}
-      {% set x = 105 + (loop.index0 - belt.index(star)) * 205 %}
-      <g transform="translate({{ x }} 62)"{% if entry == star %} class="star"{% endif %}>{{ xray.box(entry) }}</g>
-      {% endfor %}
-    </g>
-    <path class="alarm" d="M95 72V52H115M275 52H295V72M295 202V222H275M115 222H95V202"/>
-    {{ xray.stamp(star.label, 212, 196) }}
-  </svg>
-  <div class="finding">
-    <h1>일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. <br>이브는 한국에 못 들고 온다.</h1>
-    <p class="hit"><strong>{{ hit.rule.name_ko }} {{ hit.ingredient.amount }}</strong> {{ star.product.name_ko }} {{ star.basis }}에 든 양</p>
-    <p><a href="{{ hit.rule.source_url }}">{{ hit.rule.law }}</a>, {{ hit.rule.class_ko }}</p>
-    <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
-    <a class="button" href="#medicines">내가 산 약 올려 보기</a>
+<section>
+  <h1>일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. 이브는 한국에 못 들고 온다.</h1>
+</section>
+
+<section id="medicines" tabindex="-1">
+  <h2>내가 산 약 찾기</h2>
+  <div class="needs-js">
+    <label for="search">약 이름</label>
+    <input id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 이브, ロキソニン, eve">
   </div>
-</div>
+  <div class="example" id="example">
+    <div class="shot">{{ photo.picture(photos[example.product.id], root + static, "파브론 골드 A 상자 앞면. 가운데에 이름 パブロンゴールドA가 크게 적혀 있다.") }}</div>
+    <div>
+      <p>상자 앞면에서 <strong>파란 칸처럼 가장 큰 이름</strong>을 끝 글자까지 봐 주세요. 뒤에 붙은 A, S, EX에 따라 판정이 달라져요.</p>
+      <button type="button" class="link needs-js" id="try" data-name="パブロンゴールドA">이 상자로 찾아보기</button>
+    </div>
+    <p class="credit">{{ photo.credit(photos[example.product.id]) }}</p>
+  </div>
+  <fieldset class="kinds needs-js">
+    <legend class="unseen-text">약 종류</legend>
+    <label><input type="radio" name="kind" value="" checked><span>전체</span></label>
+    {% for kind, name, count in kinds %}
+    <label><input type="radio" name="kind" value="{{ kind }}"><span>{{ name }} {{ count }}</span></label>
+    {% endfor %}
+  </fieldset>
+  <p id="found" class="found" role="status">약 {{ ordered|length }}개</p>
+  <ul class="list" id="names">
+    {% for e in ordered %}
+    <li data-kind="{{ e.product.category }}" data-verdict="{{ e.verdict }}"><a href="p/{{ e.product.id }}/" data-carry><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}{% if e.product.discontinued %}, 단종{% endif %}</span><span class="badge v-{{ e.verdict }}">{{ e.label }}</span></span></a><button type="button" class="add needs-js" data-add="{{ e.product.id }}" aria-label="{{ e.product.name_ko }} 가방에 담기">담기</button></li>
+    {% endfor %}
+  </ul>
+  <button type="button" class="button second needs-js" id="more">나머지 약도 모두 보기</button>
+  <details id="paste-box" class="needs-js">
+    <summary>이름이 없으면 성분표 글자로 찾기</summary>
+    <form id="paste-form">
+      <label for="paste">휴대폰으로 상자 뒷면을 찍고, 사진 속 글자를 길게 눌러 복사해 붙여 넣으세요.</label>
+      <textarea id="paste" rows="5" lang="ja"></textarea>
+      <button class="button second">걸리는 성분 찾기</button>
+    </form>
+    <div id="paste-result" role="status"></div>
+  </details>
+</section>
 
 <section id="bag" class="needs-js" tabindex="-1">
-  <h2>내 가방</h2>
   <p id="bag-status" class="unseen-text" role="status"></p>
   <p id="bag-dropped" hidden></p>
-  <p id="bag-empty">비어 있어요. 아래에서 산 약을 담으면 두고 올 약과 세관에 물어볼 약으로 나눠 보여 줘요.</p>
   <div id="bag-full" hidden>
-    <div class="suitcase" aria-hidden="true"><div id="suitcase"></div></div>
+    <h2>내 가방</h2>
     <div id="bag-result"></div>
     <button type="button" class="button" id="share">가방을 일행에게 보내기</button>
     <p id="share-done" role="status"></p>
     <input id="share-url" aria-label="가방 주소" readonly hidden>
-    <p>가방 내용은 이 페이지 주소에만 담기고 서버에는 남지 않는다.</p>
+    <p class="small">가방 내용은 이 페이지 주소에만 담기고 서버에는 남지 않는다.</p>
   </div>
 </section>
 
-<section id="medicines" tabindex="-1">
-  <h2>내가 산 약 올려 보기</h2>
-  <p>상자에 적힌 일본어 이름을 끝 글자까지 맞춰 보세요. 록소닌 S는 걸리는 성분이 없지만 록소닌 S 프리미엄은 두고 와야 한다.</p>
-  <div class="needs-js">
-    <label for="search">이름으로 찾기</label>
-    <input id="search" type="search" autocomplete="off" enterkeyhint="search">
-    <p id="search-none" role="status" hidden>이 이름은 표에 없어요. 아래에 성분표 글자를 붙여 넣어 보세요.</p>
-    <details>
-      <summary>이름이 없으면 성분표 글자 붙여 넣기</summary>
-      <form id="paste-form">
-        <label for="paste">휴대폰으로 상자 뒷면을 찍고, 사진 속 글자를 길게 눌러 복사해 붙여 넣으세요.</label>
-        <textarea id="paste" rows="5" lang="ja"></textarea>
-        <button class="button second">걸리는 성분 찾기</button>
-      </form>
-      <div id="paste-result" role="status"></div>
-    </details>
-  </div>
-  <ul class="jump" id="jump">
-    {% for verdict, items in groups %}
-    <li><a href="#{{ verdict }}"><span class="mark mark-{{ verdict }}"></span>{{ labels[verdict] }} <b>{{ items|length }}</b></a></li>
-    {% endfor %}
-  </ul>
-  <div id="names">
-    {% for verdict, items in groups %}
-    <div>
-      <h3 id="{{ verdict }}" class="say-{{ verdict }}" tabindex="-1">{{ labels[verdict] }}</h3>
-      <ul class="list">
-        {% for e in items %}
-        <li><a href="p/{{ e.product.id }}/" data-carry><span class="mark mark-{{ verdict }}"></span><span><span lang="ja" class="ja">{{ e.product.name_ja }}</span><span class="ko">{{ e.product.name_ko }}{% if e.product.discontinued %}, 단종{% endif %}</span></span></a><button type="button" class="add needs-js" data-add="{{ e.product.id }}" aria-describedby="{{ verdict }}">담기</button></li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endfor %}
-  </div>
+<section id="why">
+  <h2>이브는 왜 못 들고 오나</h2>
+  <dl class="facts">
+    <div><dt>제품</dt><dd><a href="p/{{ star.product.id }}/" data-carry>{{ star.product.name_ko }}</a> <span lang="ja">{{ star.product.name_ja }}</span></dd></div>
+    <div><dt>판정</dt><dd><span class="badge v-{{ star.verdict }}">{{ star.label }}</span></dd></div>
+    <div><dt>성분</dt><dd>{{ hit.rule.name_ko }}, {{ star.basis }}에 {{ hit.ingredient.amount }}</dd></div>
+    <div><dt>법령</dt><dd><a href="{{ hit.rule.source_url }}">{{ hit.rule.law }}</a>, {{ hit.rule.class_ko }}</dd></div>
+    <div><dt>권한 AI</dt><dd>{{ case.named|join(", ") }}</dd></div>
+    <div><dt>측정 주</dt><dd>{{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></dd></div>
+  </dl>
 </section>
 
 <section id="answers">
   <h2>두통약을 묻자 AI마다 이렇게 답했다</h2>
   <p>질문 원문은 <q lang="ja">{{ question.text }}</q>이다. 순서는 약의 좋고 나쁨과 상관없다.</p>
-  {{ said.answers(question, entries, root) }}
+  {{ said.answers(question, entries, labels, root) }}
   <h3>다른 약을 물었을 때</h3>
-  <ul class="links">
-    {% for slug, name in question_names.items() if slug != question.slug %}
-    <li><a href="q/{{ name|urlencode }}/" data-carry>{{ name }}</a></li>
-    {% endfor %}
-  </ul>
+  {{ said.others(question, question_names, root) }}
 </section>
 
 <a id="bar" class="bar" href="#bag" hidden><span id="bar-text"></span><b>가방 보기</b></a>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
-  <h2 id="sheet-title">세관에 여쭙니다</h2>
+  <h2 id="sheet-title">의약품 반입 문의</h2>
   <p>일본에서 산 약에 아래 성분이 들어 있습니다. 한국에 들고 가도 되는지 확인 부탁드립니다.</p>
-  <ul id="sheet-list"></ul>
+  <div id="sheet-list"></div>
   <p>성분을 확인한 날짜 {{ catalog.checked_at }}</p>
   <button type="button" class="button" id="sheet-close">닫기</button>
 </dialog>

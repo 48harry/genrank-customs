@@ -1,6 +1,7 @@
 /** 첫 화면의 가방. 규칙은 bag.js에 있고 여기서는 화면만 다룬다. */
 import { changeCount, formatBag, groupByVerdict, parseBag, textCode } from "./bag.js";
-import { findControlled, normalize } from "./ingredients.js";
+import { findControlled } from "./ingredients.js";
+import { matches, searchText } from "./search.js";
 
 const data = JSON.parse(document.getElementById("data").textContent);
 const rules = new Map(data.ingredients.map((rule) => [rule.id, rule]));
@@ -119,12 +120,12 @@ const NEXT = {
 function renderGroup({ verdict, entries }) {
   return el(
     "section",
-    { className: `group group-${verdict}` },
+    { className: `group v-${verdict}` },
     el(
       "h3",
-      { className: `say-${verdict}` },
-      el("span", { className: `mark mark-${verdict}` }),
-      data.labels[verdict],
+      {},
+      el("span", { className: "head" }, data.labels[verdict]),
+      el("span", { className: "sum" }, `${countOf(entries)}개`),
     ),
     el("p", {}, NEXT[verdict]),
     verdict === "ask"
@@ -138,18 +139,17 @@ function renderGroup({ verdict, entries }) {
   );
 }
 
+const countOf = (entries) => entries.reduce((sum, { count }) => sum + count, 0);
+
 function render() {
   const groups = groupByVerdict(items, data);
-  const total = items.reduce((sum, { count }) => sum + count, 0);
+  const total = countOf(items);
   const hash = formatBag(items);
 
-  $("bag-empty").hidden = total > 0;
   $("bag-full").hidden = total === 0;
   $("bag-result").replaceChildren(...groups.map(renderGroup));
-  renderSuitcase(groups);
 
-  const count = (verdict) =>
-    (groups.find((g) => g.verdict === verdict)?.entries ?? []).reduce((n, e) => n + e.count, 0);
+  const count = (verdict) => countOf(groups.find((g) => g.verdict === verdict)?.entries ?? []);
   const parts = [`가방에 ${total}개`];
   if (count("stop")) parts.push(`두고 올 약 ${count("stop")}개`);
   if (count("ask")) parts.push(`물어볼 약 ${count("ask")}개`);
@@ -158,31 +158,12 @@ function render() {
 
   for (const button of addButtons) {
     const inBag = items.find((item) => item.code === button.dataset.add)?.count;
-    button.textContent = inBag ? `담음 ${inBag}` : "담기";
+    const { ko } = data.products[button.dataset.add];
+    button.textContent = inBag ? "빼기" : "담기";
+    button.setAttribute("aria-label", inBag ? `${ko} 가방에서 빼기` : `${ko} 가방에 담기`);
     button.classList.toggle("on", Boolean(inBag));
   }
   for (const link of carried) link.hash = hash;
-}
-
-/** X선에 비친 가방. 상자 하나가 약 하나이고 짙을수록 걸리는 약이다. */
-function renderSuitcase(groups) {
-  const boxes = groups
-    .flatMap(({ verdict, entries }) =>
-      entries.flatMap(({ code, count }) =>
-        Array.from({ length: count }, (_, i) => ({ key: `${code}_${i}`, verdict })),
-      ),
-    )
-    .slice(0, 24);
-  const old = new Set([...$("suitcase").children].map((node) => node.dataset.key));
-  $("suitcase").replaceChildren(
-    ...boxes.map(({ key, verdict }) =>
-      el(
-        "span",
-        { className: old.has(key) ? "parcel" : "parcel new", "data-key": key },
-        ...Array.from({ length: 4 }, () => el("i", { className: `mark mark-${verdict}` })),
-      ),
-    ),
-  );
 }
 
 /* 아래에 붙은 막대는 가방이 화면에 안 보일 때만 나온다. */
@@ -195,32 +176,72 @@ new IntersectionObserver(([entry]) => {
   updateBar();
 }).observe($("bag"));
 
-/* 이름 고르기 */
+/* 이름 고르기. 담은 약을 다시 누르면 뺀다. 수량은 가방에서 바꾼다. */
 for (const button of addButtons) {
   button.addEventListener("click", () => {
-    const product = data.products[button.dataset.add];
-    change(button.dataset.add, 1);
-    say(`담음: ${product.ko}. ${data.labels[product.verdict]}`);
+    const code = button.dataset.add;
+    const product = data.products[code];
+    const count = items.find((item) => item.code === code)?.count;
+    change(code, count ? -count : 1);
+    say(count ? `뺌: ${product.ko}` : `담음: ${product.ko}. ${data.labels[product.verdict]}`);
   });
 }
 
+/* 찾기. 아무것도 고르지 않았으면 두고 올 약만 먼저 보인다. */
 const rows = [...document.querySelectorAll("#names li")].map((node) => {
-  const { ja, ko } = data.products[node.querySelector("[data-add]").dataset.add];
-  return { node, name: normalize(ja + "\n" + ko) };
+  const code = node.querySelector("[data-add]").dataset.add;
+  const { ja, ko } = data.products[code];
+  return { node, text: searchText(code, ja, ko) };
 });
-$("search").addEventListener("input", (event) => {
-  const query = normalize(event.target.value);
+let showAll = false;
+
+function filter() {
+  const query = $("search").value.trim();
+  const kind = document.querySelector('[name="kind"]:checked').value;
+  const start = !query && !kind && !showAll;
   let shown = 0;
-  for (const { node, name } of rows) {
-    node.hidden = !name.includes(query);
+  for (const { node, text } of rows) {
+    const wanted = start ? node.dataset.verdict === "stop" : !kind || node.dataset.kind === kind;
+    node.hidden = !(wanted && matches(query, text));
     if (!node.hidden) shown += 1;
   }
-  for (const group of document.querySelectorAll("#names > div")) {
-    group.hidden = !group.querySelector("li:not([hidden])");
-  }
-  $("jump").hidden = query !== "";
-  $("search-none").hidden = shown > 0;
+  $("example").hidden = query !== "";
+  $("more").hidden = !start;
+  $("found").textContent = start
+    ? `이 ${shown}개는 ${data.labels.stop}`
+    : shown
+      ? `약 ${shown}개`
+      : "이 이름은 표에 없어요. 걸리지 않는다는 뜻은 아니에요. 아래에서 성분표 글자로 찾아보세요.";
+  if (!shown) $("paste-box").open = true;
+}
+
+$("search").addEventListener("input", () => {
+  // 종류를 고른 채 이름을 치면 다른 종류의 약이 없는 것처럼 보인다.
+  document.querySelector('[name="kind"][value=""]').checked = true;
+  filter();
 });
+$("search").addEventListener("keydown", (event) => {
+  // 휴대폰 자판을 내려 결과가 보이게 한다.
+  if (event.key === "Enter") event.target.blur();
+});
+for (const kind of document.querySelectorAll('[name="kind"]')) {
+  kind.addEventListener("change", () => {
+    $("search").value = "";
+    showAll = kind.value === "" && showAll;
+    filter();
+  });
+}
+$("more").addEventListener("click", () => {
+  showAll = true;
+  filter();
+  rows.find(({ node }) => node.dataset.verdict !== "stop").node.querySelector("a").focus();
+});
+$("try").addEventListener("click", () => {
+  $("search").value = $("try").dataset.name;
+  filter();
+  $("search").focus({ preventScroll: true });
+});
+filter();
 
 /* 성분표 붙여 넣기 */
 $("paste-form").addEventListener("submit", (event) => {
@@ -238,7 +259,7 @@ $("paste-form").addEventListener("submit", (event) => {
           el(
             "p",
             {},
-            el("strong", { className: `say-${rule.verdict}` }, data.labels[rule.verdict]),
+            el("strong", { className: `say v-${rule.verdict}` }, data.labels[rule.verdict]),
             ` ${rule.ko}, `,
             el("a", { href: rule.source }, rule.law),
           ),
@@ -263,25 +284,21 @@ $("paste-form").addEventListener("submit", (event) => {
 /* 세관에 보여 줄 한 장 */
 function openSheet() {
   const asks = groupByVerdict(items, data).find((group) => group.verdict === "ask").entries;
+  const row = (name, ...content) => el("div", {}, el("dt", {}, name), el("dd", {}, ...content));
   $("sheet-list").replaceChildren(
     ...asks.map((entry) =>
       el(
-        "li",
-        {},
-        el("h3", {}, entry.ko, entry.ja ? el("span", { lang: "ja" }, entry.ja) : null),
-        el("p", {}, `수량 ${entry.count}개`),
-        ...entry.hits.map((hit) => {
+        "dl",
+        { className: "facts" },
+        row("제품", entry.ko, entry.ja ? el("span", { lang: "ja" }, entry.ja) : null),
+        row("수량", `${entry.count}개`),
+        ...entry.hits.flatMap((hit) => {
           const rule = rules.get(hit.id);
-          return el(
-            "p",
-            {},
-            el("strong", {}, rule.ko),
-            hit.ja ? el("span", { lang: "ja" }, ` ${hit.ja}`) : null,
-            el("br"),
-            amount(hit, entry),
-            el("br"),
-            rule.law,
-          );
+          return [
+            row("성분", rule.ko, hit.ja ? el("span", { lang: "ja" }, hit.ja) : null),
+            row("함량", amount(hit, entry)),
+            row("법령", rule.law),
+          ];
         }),
       ),
     ),
