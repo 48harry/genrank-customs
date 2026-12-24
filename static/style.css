@@ -20,7 +20,7 @@
 .say { color: var(--tone); }
 
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; overflow-anchor: none; }
+html { -webkit-text-size-adjust: 100%; }
 body { background: #fff; color: var(--ink); font: 400 17px/1.6 var(--ko); word-break: keep-all; overflow-wrap: anywhere; }
 [lang="ja"] { font-family: var(--ja); word-break: normal; }
 [hidden] { display: none !important; }

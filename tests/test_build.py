@@ -313,6 +313,12 @@ def test_pages_use_the_versioned_static_folder(site: Path, pages: dict[str, Page
         assert all(f"static/{version}/" in link for link in static), path
 
 
+def test_style_does_not_turn_off_scroll_anchoring(site: Path) -> None:
+    """html에 overflow-anchor: none을 적으면 크롬이 검색칸이나 누른 줄을 화면에서 밀어낸다."""
+    style = next(site.glob("static/*/style.css")).read_text(encoding="utf-8")
+    assert "overflow-anchor" not in style
+
+
 def test_question_page_counts_this_edition(pages: dict[str, Page]) -> None:
     pain = pages["q/두통약"].text
     assert "6곳 중 5곳이 제품 이름을 말했다" in pain

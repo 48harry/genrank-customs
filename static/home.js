@@ -197,7 +197,8 @@ const settle = settler();
 let showAll = false;
 let openedByMiss = false;
 
-function filter() {
+/* 사진 안내는 이름을 칠 때만 바꾼다. 종류를 누를 때 다시 나오면 누른 단추가 아래로 밀린다. */
+function filter(typed = false) {
   const query = $("search").value.trim();
   const kind = document.querySelector('[name="kind"]:checked').value;
   const start = !query && !kind && !showAll;
@@ -207,7 +208,7 @@ function filter() {
   });
   settle(found.length, () => {
     for (const row of rows) row.node.hidden = !found.includes(row);
-    $("example").hidden = query !== "";
+    if (typed) $("example").hidden = query !== "";
     $("more").hidden = !start;
     $("found").textContent = start
       ? `이 ${found.length}개는 ${data.labels.stop}`
@@ -228,7 +229,7 @@ function openPasteBox(missed) {
 $("search").addEventListener("input", () => {
   // 종류를 고른 채 이름을 치면 다른 종류의 약이 없는 것처럼 보인다.
   document.querySelector('[name="kind"][value=""]').checked = true;
-  filter();
+  filter(true);
 });
 $("search").addEventListener("keydown", (event) => {
   // 휴대폰 자판을 내려 결과가 보이게 한다.
@@ -248,7 +249,7 @@ $("more").addEventListener("click", () => {
 });
 $("try").addEventListener("click", () => {
   $("search").value = $("try").dataset.name;
-  filter();
+  filter(true);
   $("search").focus({ preventScroll: true });
 });
 filter();
