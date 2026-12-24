@@ -1,7 +1,7 @@
 /** 첫 화면의 가방. 규칙은 bag.js에 있고 여기서는 화면만 다룬다. */
 import { changeCount, formatBag, groupByVerdict, parseBag, textCode } from "./bag.js";
 import { findControlled } from "./ingredients.js";
-import { matches, searchText } from "./search.js";
+import { matches, searchText, settler } from "./search.js";
 
 const data = JSON.parse(document.getElementById("data").textContent);
 const rules = new Map(data.ingredients.map((rule) => [rule.id, rule]));
@@ -193,26 +193,36 @@ const rows = [...document.querySelectorAll("#names li")].map((node) => {
   const { ja, ko } = data.products[code];
   return { node, text: searchText(code, ja, ko) };
 });
+const settle = settler();
 let showAll = false;
+let openedByMiss = false;
 
 function filter() {
   const query = $("search").value.trim();
   const kind = document.querySelector('[name="kind"]:checked').value;
   const start = !query && !kind && !showAll;
-  let shown = 0;
-  for (const { node, text } of rows) {
+  const found = rows.filter(({ node, text }) => {
     const wanted = start ? node.dataset.verdict === "stop" : !kind || node.dataset.kind === kind;
-    node.hidden = !(wanted && matches(query, text));
-    if (!node.hidden) shown += 1;
-  }
-  $("example").hidden = query !== "";
-  $("more").hidden = !start;
-  $("found").textContent = start
-    ? `이 ${shown}개는 ${data.labels.stop}`
-    : shown
-      ? `약 ${shown}개`
-      : "이 이름은 표에 없어요. 걸리지 않는다는 뜻은 아니에요. 아래에서 성분표 글자로 찾아보세요.";
-  if (!shown) $("paste-box").open = true;
+    return wanted && matches(query, text);
+  });
+  settle(found.length, () => {
+    for (const row of rows) row.node.hidden = !found.includes(row);
+    $("example").hidden = query !== "";
+    $("more").hidden = !start;
+    $("found").textContent = start
+      ? `이 ${found.length}개는 ${data.labels.stop}`
+      : found.length
+        ? `약 ${found.length}개`
+        : "이 이름은 표에 없어요. 걸리지 않는다는 뜻은 아니에요. 아래에서 성분표 글자로 찾아보세요.";
+    openPasteBox(found.length === 0);
+  });
+}
+
+/* 없는 이름이면 성분표 칸을 열고, 다시 찾으면 닫는다. 직접 연 칸은 닫지 않는다. */
+function openPasteBox(missed) {
+  const box = $("paste-box");
+  if (missed && !box.open) openedByMiss = box.open = true;
+  else if (!missed && openedByMiss) openedByMiss = box.open = false;
 }
 
 $("search").addEventListener("input", () => {

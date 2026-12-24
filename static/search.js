@@ -17,3 +17,16 @@ export function searchText(code, ja, ko) {
 export function matches(query, text) {
   return text.includes(fold(query));
 }
+
+/**
+ * 찾은 결과를 언제 그릴지 정한다. 있으면 바로, 하나도 없으면 입력이 멈춘 뒤에 그린다.
+ * "이브"를 치는 동안에도 "ㅇ"과 "입"을 지나가서, 바로 그리면 표에 없는 약으로 보인다.
+ */
+export function settler(pause = 1000) {
+  let timer;
+  return (count, draw) => {
+    clearTimeout(timer);
+    if (count > 0) draw();
+    else timer = setTimeout(draw, pause);
+  };
+}
