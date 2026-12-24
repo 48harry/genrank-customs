@@ -2,6 +2,8 @@
 
 일본 AI가 권한 약을 한국에 들고 올 수 있는지 알려 주는 휴대폰용 웹이다. 두고 와야 할 약과 세관에 먼저 물어볼 약을 나누고, 걸린 성분과 법령을 함께 보여 준다.
 
+**사이트:** https://48harry.github.io/genrank-customs/
+
 | 첫 화면 | 내 가방 | 세관에 보여 줄 한 장 |
 | --- | --- | --- |
 | <img src="docs/screens/home.png" width="260" alt="일본 AI 6곳 중 4곳이 두통약으로 이브를 권했고 이브는 한국에 못 들고 온다는 첫 화면"> | <img src="docs/screens/bag.png" width="260" alt="담은 약을 두고 올 약과 세관에 물어볼 약으로 나눈 화면"> | <img src="docs/screens/customs.png" width="260" alt="성분 이름과 함량, 법령을 적어 세관에 보여 주는 화면"> |
