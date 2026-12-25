@@ -34,6 +34,8 @@ from customs.verdict import (
 logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
+# GitHub의 파일 화면은 영상을 재생하지 않아 README는 사이트에 함께 올린 영상으로 잇는다.
+DEMO_VIDEO = ROOT / "video" / "세관-검색대-시연.mp4"
 # 질문 페이지의 주소 모양을 확인하지 못해 첫 페이지로 잇는다. docs/api-check.md를 본다.
 GENRANK_URL = "https://www.genrank.com/"
 HEADLINE_QUESTION = "health-otc-best-pain-relief-ja"
@@ -256,6 +258,7 @@ def build_site(data_dir: Path, out_dir: Path, site_url: str | None = None) -> No
     for name in ("p", "q", "i", "og", "static"):
         shutil.rmtree(out_dir / name, ignore_errors=True)
     version = _write_static(catalog, rules, edition, photos.values(), out_dir / "static")
+    shutil.copy(DEMO_VIDEO, out_dir / "demo.mp4")
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),

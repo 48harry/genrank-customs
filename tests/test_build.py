@@ -1,5 +1,6 @@
 """정적 페이지 테스트. 원본 자료로 사이트 전체를 한 번 만들어 확인한다."""
 
+import filecmp
 import json
 import re
 import shutil
@@ -367,6 +368,17 @@ def test_every_page_has_its_own_share_picture(site: Path, pages: dict[str, Page]
     for url in pictures:
         with Image.open(site / unquote(url.removeprefix(SITE_URL))) as picture:
             assert picture.size == (1200, 630)
+
+
+def test_readme_video_plays_from_this_site(site: Path) -> None:
+    """GitHub의 파일 화면은 영상을 재생하지 않아 README가 사이트에 올린 영상으로 잇는다."""
+    root = STATIC.parent
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    found = re.search(r"https://48harry\.github\.io/genrank-customs/(\S+\.mp4)", readme)
+    assert found
+    served = site / found[1]
+    assert served.is_file()
+    assert filecmp.cmp(served, root / "video" / "세관-검색대-시연.mp4", shallow=False)
 
 
 def test_unknown_address_leaves_out_absolute_links(tmp_path: Path, fixed_data: Path) -> None:

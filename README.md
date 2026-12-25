@@ -4,6 +4,8 @@
 
 **사이트:** https://48harry.github.io/genrank-customs/
 
+**시연 영상:** https://48harry.github.io/genrank-customs/demo.mp4 (88초, 합성 음성. [대본과 사진 출처](docs/video-script.md))
+
 | 첫 화면 | 내 가방 | 세관에 보여 줄 한 장 |
 | --- | --- | --- |
 | <img src="docs/screens/home.png" width="260" alt="일본 AI 6곳 중 4곳이 두통약으로 이브를 권했고 이브는 한국에 못 들고 온다는 첫 화면"> | <img src="docs/screens/bag.png" width="260" alt="담은 약을 두고 올 약과 세관에 물어볼 약으로 나눈 화면"> | <img src="docs/screens/customs.png" width="260" alt="성분 이름과 함량, 법령을 적어 세관에 보여 주는 화면"> |
@@ -73,7 +75,7 @@ npm test
 
 ## 만든 방법
 
-코드, 화면, 테스트, 이 문서는 Claude Code로 만들었다. 약의 성분과 법령은 미리 정리한 표를 쓰고, 표에 없는 것은 만들어 넣지 않았다.
+코드, 화면, 테스트, 시연 영상, 이 문서는 Claude Code로 만들었다. 약의 성분과 법령은 미리 정리한 표를 쓰고, 표에 없는 것은 만들어 넣지 않았다.
 
 화면 글꼴은 Pretendard GOV, 공유 그림의 일본어 글꼴은 IBM Plex Sans JP에서 필요한 글자만 남기고 이름을 바꾼 것이다. 라이선스는 [OFL-Pretendard.txt](assets/fonts/OFL-Pretendard.txt)와 [OFL-Plex.txt](assets/fonts/OFL-Plex.txt)에 있다.
 
