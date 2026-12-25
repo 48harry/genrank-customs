@@ -1,7 +1,7 @@
 /** 첫 화면의 가방. 규칙은 bag.js에 있고 여기서는 화면만 다룬다. */
 import { changeCount, formatBag, groupByVerdict, parseBag, textCode } from "./bag.js";
 import { findControlled } from "./ingredients.js";
-import { matches, searchText, settler } from "./search.js";
+import { search, searchText, settler } from "./search.js";
 
 const data = JSON.parse(document.getElementById("data").textContent);
 const rules = new Map(data.ingredients.map((rule) => [rule.id, rule]));
@@ -191,7 +191,7 @@ for (const button of addButtons) {
 const rows = [...document.querySelectorAll("#names li")].map((node) => {
   const code = node.querySelector("[data-add]").dataset.add;
   const { ja, ko } = data.products[code];
-  return { node, text: searchText(code, ja, ko) };
+  return { node, text: searchText(code, ja, ko, node.dataset.kind) };
 });
 const settle = settler();
 let showAll = false;
@@ -202,10 +202,10 @@ function filter(typed = false) {
   const query = $("search").value.trim();
   const kind = document.querySelector('[name="kind"]:checked').value;
   const start = !query && !kind && !showAll;
-  const found = rows.filter(({ node, text }) => {
-    const wanted = start ? node.dataset.verdict === "stop" : !kind || node.dataset.kind === kind;
-    return wanted && matches(query, text);
-  });
+  const wanted = rows.filter(({ node }) =>
+    start ? node.dataset.verdict === "stop" : !kind || node.dataset.kind === kind,
+  );
+  const found = search(query, wanted);
   settle(found.length, () => {
     for (const row of rows) row.node.hidden = !found.includes(row);
     if (typed) $("example").hidden = query !== "";

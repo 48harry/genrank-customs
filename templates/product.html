@@ -80,7 +80,7 @@
 </section>
 
 <section>
-  <h2>이 약을 말한 일본 AI</h2>
+  <h2>일본어로 물었을 때 이 약을 말한 AI</h2>
   {% for n in namings %}
   <p><a href="{{ root }}q/{{ question_names[n.question.slug]|urlencode }}/" data-carry>{{ n.label }}</a> 질문에서 {{ n.question.answers|length }}곳 중 {{ n.answers|length }}곳: {{ n.answers|map(attribute="name")|join(", ") }}</p>
   {% else %}

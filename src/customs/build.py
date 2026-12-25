@@ -345,7 +345,7 @@ def _write_home(site: _Site, edition: Edition, entries: Mapping[str, Entry], rul
         "",
         "home.html",
         Card(
-            f"일본 AI {case.total}곳 중 {case.count}곳이 두통약으로 이브를 권했다",
+            f"일본어로 두통약을 묻자 AI {case.total}곳 중 {case.count}곳이 이브를 권했다",
             verdict=star.verdict,
             label=star.label,
         ),
@@ -369,7 +369,7 @@ def _write_question(site: _Site, question: QuestionRecord, entries: Mapping[str,
     site.write(
         f"q/{name}",
         "question.html",
-        Card(f"{name}, 일본 AI는 이렇게 답했다"),
+        Card(f"{name}, 일본어로 묻자 AI는 이렇게 답했다"),
         name=name,
         question=question,
         answered=sum(bool(a.mentions) for a in question.answers),

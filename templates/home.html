@@ -2,12 +2,14 @@
 {% import "answers.html" as said %}
 {% import "photo.html" as photo %}
 {% block title %}일본에서 산 약, 한국 세관에서 걸릴까 | 세관 검색대{% endblock %}
-{% block description %}일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. 이브는 한국에 못 들고 온다. 일본 약 {{ entries|length }}개의 성분과 반입 판정을 본다.{% endblock %}
+{% block description %}일본어로 두통약을 묻자 AI {{ case.total }}곳 중 {{ case.count }}곳이 이브를 권했다. 이브는 한국에 못 들고 온다. 일본 약 {{ entries|length }}개의 성분과 반입 판정을 본다.{% endblock %}
 {% block script %}<script type="module" src="{{ root }}{{ static }}home.js"></script>{% endblock %}
 {% block main %}
 {% set hit = star.hits[0] %}
 <section>
-  <h1>일본 AI {{ case.total }}곳 중 {{ case.count }}곳이 두통약으로 이브를 권했다. 이브는 한국에 못 들고 온다.</h1>
+  <h1>일본어로 두통약을 묻자 AI {{ case.total }}곳 중 {{ case.count }}곳이 이브를 권했다. 이브는 한국에 못 들고 온다.</h1>
+  <p class="small">측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+  <p>일본에서 약을 사거나 짐을 싸기 전에, 한국 세관에 걸리는 성분이 들었는지 찾아보는 곳이다.</p>
 </section>
 
 <section id="medicines" tabindex="-1">

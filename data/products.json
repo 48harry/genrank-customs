@@ -681,7 +681,7 @@
      "source_url": "https://www.seims.co.jp/shop/g/g4987306045156"
     }
    ],
-   "note_ko": "언론 보도에 따르면 관세청이 여행객에게 보낸 안내 문자가 이 제품 이름을 직접 들었다. 바코드는 같은 이름의 가루약(微粒) 것이고, 성분표는 알약 것이다."
+   "note_ko": "언론 보도에 따르면 관세청이 여행객에게 보낸 안내 문자가 이 제품 이름을 직접 들었다. 성분표는 알약 것이고, 같은 이름의 가루약(微粒)도 있다."
   },
   {
    "id": "lulu-a-gold-dx-alpha",
@@ -1261,7 +1261,7 @@
    "checked_at": "2026-12-22",
    "discontinued": false,
    "jan": [],
-   "note_ko": "GenRank에는 ストナシリーズ(14위, 28.0점)로 묶여 나온다. 시리즈의 한 제품을 대표로 확인한 것이라 시리즈 전체 판정은 아니다."
+   "note_ko": "ストナ 시리즈 가운데 이 제품만 확인했다. 시리즈 전체의 판정은 아니다."
   },
   {
    "id": "pelac-t",
@@ -1312,7 +1312,7 @@
      "source_url": "https://online.daiichisankyo-hc.co.jp/shop/g/g626981/"
     }
    ],
-   "note_ko": "GenRank 표기는 ペラックT錠이고 지금 파는 이름은 끝에 a가 붙는다."
+   "note_ko": "AI의 답에는 ペラックT錠으로 나온다. 지금 파는 이름은 끝에 a가 붙는다."
   },
   {
    "id": "pylon-pl",
@@ -1380,7 +1380,7 @@
    "checked_at": "2026-12-22",
    "discontinued": false,
    "jan": [],
-   "note_ko": "GenRank 추천 목록에는 없다. パイロンPL錠과 헷갈리기 쉬워 비교용으로 넣었다. 나머지 성분은 옮기지 않았다."
+   "note_ko": "이름이 비슷한 パイロンPL錠과 판정이 다르다. 성분표에는 걸리는 성분만 적었다."
   },
   {
    "id": "kakonal",
@@ -1584,7 +1584,7 @@
    "checked_at": "2026-12-22",
    "discontinued": false,
    "jan": [],
-   "note_ko": "GenRank 표기는 ストナリニZ다."
+   "note_ko": "AI의 답에는 ストナリニZ로 나온다."
   },
   {
    "id": "nazal-alpha-ar",
@@ -1638,7 +1638,7 @@
    "checked_at": "2026-12-22",
    "discontinued": false,
    "jan": [],
-   "note_ko": "설명서에서 성분 이름은 확인했고 함량은 글자가 깨져 비워 두었다."
+   "note_ko": "설명서에서 성분 이름은 확인했지만 함량은 읽지 못했다."
   },
   {
    "id": "algard-series",
@@ -2333,7 +2333,7 @@
    "checked_at": null,
    "discontinued": false,
    "jan": [],
-   "note_ko": "제조사 판매 페이지를 다시 열지 못해 성분을 옮기지 않았다."
+   "note_ko": "제조사 페이지에서 성분을 확인하지 못했다."
   },
   {
    "id": "gaster-10",
@@ -2504,7 +2504,7 @@
    "checked_at": "2026-12-22",
    "discontinued": false,
    "jan": [],
-   "note_ko": "순위는 GenRank가 묶은 サロンパスシリーズ 기준이다."
+   "note_ko": ""
   },
   {
    "id": "salonpas-ex",

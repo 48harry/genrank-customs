@@ -21,7 +21,7 @@ def test_verdicts_look_different(tmp_path: Path) -> None:
 
 def test_long_title_is_wrapped_inside_the_picture() -> None:
     font = _font(KO_BOLD, 62)
-    lines = _wrap("일본 AI 6곳 중 4곳이 두통약으로 이브를 권했다", font, 640)
+    lines = _wrap("일본어로 두통약을 묻자 AI 6곳 중 4곳이 이브를 권했다", font, 640)
     assert len(lines) > 1
     assert all(font.getlength(line) <= WIDTH for line in lines)
 

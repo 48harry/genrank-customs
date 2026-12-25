@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% import "answers.html" as said %}
-{% block title %}일본 AI가 말한 {{ name }}, 한국 반입 판정 | 세관 검색대{% endblock %}
+{% block title %}일본어로 묻자 AI가 말한 {{ name }}, 한국 반입 판정 | 세관 검색대{% endblock %}
 {% block description %}일본어로 {{ name }}에 대해 묻자 AI {{ question.answers|length }}곳 중 {{ answered }}곳이 제품 이름을 말했다. 그 약마다 한국에 들고 올 때 걸리는 성분이 있는지 본다.{% endblock %}
 {% block main %}
 <section>
-  <h1>{{ name }}, 일본 AI는 이렇게 답했다</h1>
+  <h1>{{ name }}, 일본어로 묻자 AI는 이렇게 답했다</h1>
   <p>{{ question.answers|length }}곳 중 {{ answered }}곳이 제품 이름을 말했다. 질문 원문은 <q lang="ja">{{ question.text }}</q>이다.</p>
   <ul class="jump">
     {% for verdict, count in counts %}

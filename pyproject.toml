@@ -1,7 +1,7 @@
 [project]
 name = "customs"
 version = "0.1.0"
-description = "일본 AI가 권한 약을 한국 세관 기준으로 확인하는 정적 웹"
+description = "일본어로 물은 AI가 권한 약을 한국 세관 기준으로 확인하는 정적 웹"
 requires-python = ">=3.11"
 dependencies = [
     "brotli>=1.2.1",

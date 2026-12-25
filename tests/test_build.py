@@ -85,7 +85,7 @@ def test_every_planned_page_exists(
 def test_home_shows_the_case_in_plain_html(pages: dict[str, Page]) -> None:
     text = pages["."].text
     for expected in (
-        "일본 AI 6곳 중 4곳이 두통약으로 이브를 권했다",
+        "일본어로 두통약을 묻자 AI 6곳 중 4곳이 이브를 권했다",
         "이브는 한국에 못 들고 온다",
         "알릴이소프로필아세틸우레아, 2정에 60mg",
         "마약류 관리법 시행령 별표 5 제54호",
@@ -93,6 +93,25 @@ def test_home_shows_the_case_in_plain_html(pages: dict[str, Page]) -> None:
         "출처: GenRank.com",
     ):
         assert expected in text
+
+
+def test_first_section_tells_the_use_and_the_source(pages: dict[str, Page]) -> None:
+    """무엇을 하는 곳인지, 제목의 숫자가 언제 어디서 나왔는지는 바로 옆에서 보여야 한다."""
+    first = pages["."].first(r"<main>\s*<section>(.*?)</section>")
+    for expected in ("약을 사거나 짐을 싸기 전에", "측정 주 2026-11-29", "출처: GenRank.com"):
+        assert expected in first
+
+
+def test_pages_do_not_call_them_japanese_ai(pages: dict[str, Page]) -> None:
+    """일본어로 물은 것이고, 여섯 곳 가운데 일본 회사의 AI는 하나뿐이다."""
+    assert [path for path, page in pages.items() if "일본 AI" in page.html] == []
+
+
+def test_work_notes_are_not_shown(pages: dict[str, Page]) -> None:
+    """자료를 옮기며 남긴 말은 약을 찾는 사람에게 뜻이 없다."""
+    notes = ("제출", "바코드", "옮기지", "비워 두", "비교용", "GenRank 표기", "GenRank가 묶은")
+    found = {(path, note) for path, page in pages.items() for note in notes if note in page.text}
+    assert found == set()
 
 
 def test_home_lists_every_product(pages: dict[str, Page], products: tuple[Product, ...]) -> None:
@@ -379,6 +398,13 @@ def test_readme_video_plays_from_this_site(site: Path) -> None:
     served = site / found[1]
     assert served.is_file()
     assert filecmp.cmp(served, root / "video" / "세관-검색대-시연.mp4", shallow=False)
+
+
+def test_readme_sample_bag_holds_known_products(products: tuple[Product, ...]) -> None:
+    readme = (STATIC.parent / "README.md").read_text(encoding="utf-8")
+    found = re.search(r"https://48harry\.github\.io/genrank-customs/#bag=(\S+)", readme)
+    assert found
+    assert set(found[1].split(".")) <= {p.id for p in products}
 
 
 def test_unknown_address_leaves_out_absolute_links(tmp_path: Path, fixed_data: Path) -> None:
