@@ -19,6 +19,10 @@ const SPELLINGS = {
   α: ["알파"],
 };
 
+/** A부터 Z까지 읽는 소리. "이브 A"를 "이브에이"로 적는 사람이 있다. */
+const LETTERS =
+  "에이 비 시 디 이 에프 지 에이치 아이 제이 케이 엘 엠 엔 오 피 큐 알 에스 티 유 브이 더블유 엑스 와이 제트".split(" ");
+
 /** 약 종류마다 치는 말. 키는 data/products.json의 category다. */
 const KIND_WORDS = {
   pain: "해열진통제 해열제 두통약",
@@ -44,7 +48,10 @@ function spellings(ko) {
       name.includes(word) ? [name, ...others.map((other) => name.replace(word, other))] : [name],
     );
   }
-  return names;
+  const spoken = names.map((name) =>
+    name.replace(/[a-z]/giu, (letter) => LETTERS[letter.toLowerCase().charCodeAt(0) - 97]),
+  );
+  return [...new Set([...names, ...spoken])];
 }
 
 /** 약 하나에서 찾을 글자. 한 줄이 이름 하나이고, 줄마다 약 종류를 덧붙인다. 코드는 로마자 이름이다. */

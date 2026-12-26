@@ -222,6 +222,17 @@ class _Site:
         if self._url:
             draw_card(card, self._out / picture)
 
+    def write_missing(self) -> None:
+        """없는 주소에서 GitHub Pages가 보여 줄 404.html을 쓴다.
+
+        어느 깊이의 주소에서도 열려 링크가 절대 주소여야 하므로, 배포 주소를 알 때만 만든다.
+        """
+        file = self._out / "404.html"
+        file.unlink(missing_ok=True)
+        if self._url:
+            html = self._env.get_template("missing.html").render(root=self._url, page_url=None)
+            file.write_text(html, encoding="utf-8", newline="\n")
+
     def finish(self) -> int:
         """robots.txt와 sitemap.xml을 쓰고 페이지 수를 돌려준다."""
         robots = "User-agent: *\nAllow: /\n"
@@ -304,6 +315,7 @@ def build_site(data_dir: Path, out_dir: Path, site_url: str | None = None) -> No
             found=[e for e in entries.values() if any(h.rule is rule for h in e.hits)],
         )
     site.write("about", "about.html", Card("일본 약의 반입 판정을 이렇게 정했다"))
+    site.write_missing()
     logger.info("페이지 %d개를 만들었다: %s", site.finish(), out_dir)
 
 

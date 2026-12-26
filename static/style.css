@@ -24,7 +24,9 @@ html { -webkit-text-size-adjust: 100%; }
 body { background: #fff; color: var(--ink); font: 400 17px/1.6 var(--ko); word-break: keep-all; overflow-wrap: anywhere; }
 [lang="ja"] { font-family: var(--ja); word-break: normal; }
 [hidden] { display: none !important; }
-html:not(.js) .needs-js { display: none; }
+/* 스크립트가 켜지기 전에는 자리만 비워 둔다. 나중에 끼워 넣으면 읽던 글이 밀린다. */
+html:not(.js) .needs-js { visibility: hidden; }
+@media (scripting: none) { html:not(.js) .needs-js { display: none; } }
 [tabindex="-1"]:focus { outline: none; }
 .unseen-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 ul { list-style: none; padding: 0; }

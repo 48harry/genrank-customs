@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}페이지를 찾지 못했다 | 세관 검색대{% endblock %}
+{% block description %}이 주소에는 페이지가 없다. 약 이름으로 다시 찾아본다.{% endblock %}
+{% block main %}
+<section>
+  <h1>이 주소에는 페이지가 없다</h1>
+  <p>주소가 잘렸거나 잘못 적혔을 수 있다. 첫 화면에서 약 이름으로 다시 찾아본다.</p>
+  <a class="button" href="{{ root }}#medicines" data-carry>내가 산 약 찾기</a>
+</section>
+{% endblock %}

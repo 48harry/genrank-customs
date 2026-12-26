@@ -4,6 +4,7 @@ import filecmp
 import json
 import re
 import shutil
+from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,7 +18,7 @@ from customs.build import build_site, content_version, headline_case, similar_pr
 from customs.edition import latest_edition
 from customs.fonts import letters
 from customs.photos import load_photos
-from customs.verdict import Product, Rules, judge
+from customs.verdict import Product, Rules, Verdict, judge
 
 STATIC = Path(__file__).parent.parent / "static"
 SITE_URL = "https://example.test/customs/"
@@ -155,7 +156,7 @@ def test_every_page_states_the_limit_and_source(pages: dict[str, Page]) -> None:
     for path, page in pages.items():
         assert "최종 판단은 세관이 한다" in page.text, path
         assert "출처: GenRank.com" in page.text, path
-        assert "2026-12-22" in page.text, path
+        assert "2026-12-26" in page.text, path
 
 
 def test_forbidden_wording_is_absent(pages: dict[str, Page]) -> None:
@@ -237,7 +238,7 @@ def test_unconfirmed_page_tells_what_to_do_per_ingredient(
     pages: dict[str, Page], rules: Rules
 ) -> None:
     """상자에서 찾은 성분마다 규칙의 판정을 그대로 안내해야 한다."""
-    guide = pages["p/gaster-10"].first(r'<ul class="look">(.*?)</ul>')
+    guide = pages["p/kakonal"].first(r'<ul class="look">(.*?)</ul>')
     rows = re.findall(r"<li>(.*?)</li>", guide, re.S)
     assert len(rows) == len(rules.controlled_ingredients)
     for row, rule in zip(rows, rules.controlled_ingredients, strict=True):
@@ -301,12 +302,19 @@ def test_home_offers_to_pick_every_product(
     assert sorted(buttons) == sorted(p.id for p in products)
 
 
-def test_client_source_is_named_for_what_it_is(client: dict[str, Any]) -> None:
+def test_client_source_is_named_for_what_it_is(
+    client: dict[str, Any], products: tuple[Product, ...]
+) -> None:
     """제삼자 사이트를 공식 설명서라고 적으면 안 된다."""
-    products = client["products"]
-    assert products["claritin-ex"]["source"]["label"] == "의약품 정보 사이트"
-    assert products["eve-a"]["source"]["label"] == "제조사 제품 설명"
-    assert products["gaster-10"]["source"] is None
+    names = {
+        "maker": "제조사 제품 설명",
+        "pmda": "일본 의약품 기구(PMDA) 설명서",
+        "third_party": "의약품 정보 사이트",
+        None: None,
+    }
+    for product in products:
+        source = client["products"][product.id]["source"]
+        assert (source and source["label"]) == names[product.source_type], product.id
 
 
 def test_static_address_changes_with_content(tmp_path: Path) -> None:
@@ -337,6 +345,13 @@ def test_style_does_not_turn_off_scroll_anchoring(site: Path) -> None:
     """html에 overflow-anchor: none을 적으면 크롬이 검색칸이나 누른 줄을 화면에서 밀어낸다."""
     style = next(site.glob("static/*/style.css")).read_text(encoding="utf-8")
     assert "overflow-anchor" not in style
+
+
+def test_style_keeps_room_for_controls_until_the_script_runs(site: Path) -> None:
+    """찾기 칸이 나중에 끼어들면 읽던 글이 밀린다. 스크립트를 끈 브라우저에서만 자리를 없앤다."""
+    style = next(site.glob("static/*/style.css")).read_text(encoding="utf-8")
+    assert "html:not(.js) .needs-js { visibility: hidden; }" in style
+    assert "@media (scripting: none) { html:not(.js) .needs-js { display: none; } }" in style
 
 
 def test_question_page_counts_this_edition(pages: dict[str, Page]) -> None:
@@ -400,6 +415,20 @@ def test_readme_video_plays_from_this_site(site: Path) -> None:
     assert filecmp.cmp(served, root / "video" / "세관-검색대-시연.mp4", shallow=False)
 
 
+def test_readme_counts_match_the_tables(
+    pages: dict[str, Page], products: tuple[Product, ...], rules: Rules
+) -> None:
+    """README의 숫자는 손으로 적어서, 표를 고치면 옛 숫자가 남기 쉽다."""
+    readme = (STATIC.parent / "README.md").read_text(encoding="utf-8")
+    counts = Counter(judge(p, rules) for p in products)
+    for verdict, label in LABELS.items():
+        assert f"| {label} | {counts[Verdict(verdict)]}개 |" in readme
+    for name, verdict in (("두통약", "stop"), ("감기약", "ask")):
+        shown = dict(re.findall(r'v-(\w+)"><b>(\d+)개</b>', pages[f"q/{name}"].html))
+        total = sum(map(int, shown.values()))
+        assert f"{name}으로 나온 약 {total}개 중 {shown[verdict]}개는" in readme
+
+
 def test_readme_sample_bag_holds_known_products(products: tuple[Product, ...]) -> None:
     readme = (STATIC.parent / "README.md").read_text(encoding="utf-8")
     found = re.search(r"https://48harry\.github\.io/genrank-customs/#bag=(\S+)", readme)
@@ -416,6 +445,20 @@ def test_unknown_address_leaves_out_absolute_links(tmp_path: Path, fixed_data: P
     assert "og:image" not in html
     assert not (tmp_path / "sitemap.xml").exists()
     assert "Sitemap:" not in (tmp_path / "robots.txt").read_text(encoding="utf-8")
+    assert not (tmp_path / "404.html").exists()
+
+
+def test_missing_address_shows_a_korean_page_with_absolute_links(site: Path) -> None:
+    """GitHub Pages는 어느 깊이의 없는 주소에서도 404.html을 보여 준다."""
+    page = Page(site / "404.html")
+    assert "이 주소에는 페이지가 없다" in page.text
+    assert "최종 판단은 세관이 한다" in page.text
+    assert f"{SITE_URL}#medicines" in page.links
+    assert [link for link in page.links if not link.startswith("https://")] == []
+    static = [link for link in page.links if "/static/" in link]
+    assert static
+    assert all((site / link.removeprefix(SITE_URL)).is_file() for link in static)
+    assert "404" not in (site / "sitemap.xml").read_text(encoding="utf-8")
 
 
 def test_headline_names_the_ai_that_said_eve(pages: dict[str, Page]) -> None:
@@ -429,10 +472,12 @@ def test_every_page_says_it_is_not_the_customs_office(pages: dict[str, Page]) ->
 
 
 def test_answers_are_grouped_by_verdict(pages: dict[str, Page]) -> None:
-    html = pages["q/감기약"].first(r'<dl class="answers">(.*?)</dl>')
-    claude = html.split("</div>")[0]
-    assert re.findall(r'class="badge v-(\w+)"', claude) == ["ask", "unknown", "pass"]
-    assert claude.index("파브론 S 골드 W") < claude.index("쿨원") < claude.index("페라크")
+    html = pages["q/상비약"].first(r'<dl class="answers">(.*?)</dl>')
+    gemini = next(row for row in html.split("</div>") if "Gemini 3.5 Flash-Lite" in row)
+    verdicts = re.findall(r'class="badge v-(\w+)"', gemini)
+    assert verdicts[:4] == ["stop", "ask", "unknown", "pass"]
+    names = [gemini.index(name) for name in ("이브 A", "파브론 골드 A", "카코날", "타이레놀 A")]
+    assert names == sorted(names)
 
 
 def test_web_font_covers_every_korean_letter(site: Path) -> None:

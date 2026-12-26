@@ -54,9 +54,9 @@ def test_table_verdict_matches_judgement(products: tuple[Product, ...], rules: R
 def test_table_counts(products: tuple[Product, ...], rules: Rules) -> None:
     assert Counter(judge(p, rules) for p in products) == {
         Verdict.STOP: 6,
-        Verdict.ASK: 13,
-        Verdict.PASS: 31,
-        Verdict.UNKNOWN: 19,
+        Verdict.ASK: 14,
+        Verdict.PASS: 45,
+        Verdict.UNKNOWN: 4,
     }
 
 
@@ -66,7 +66,7 @@ def test_table_counts(products: tuple[Product, ...], rules: Rules) -> None:
         ("loxonin-s", "loxonin-s-premium", ("pass", "stop")),
         ("pylon-pl", "pylon-pl-gold", ("pass", "ask")),
         ("bufferin-luna-j", "bufferin-premium", ("pass", "stop")),
-        ("ds-ichoyaku-plus", "ds-ichoyaku-tablet-s", ("pass", "unknown")),
+        ("stonarhini-z", "stona-ib-gel-ex", ("pass", "ask")),
     ],
 )
 def test_similar_names_get_their_own_verdict(

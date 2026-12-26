@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "checked_at": "2026-12-22",
+ "checked_at": "2026-12-26",
  "genrank_week_start": "2026-11-29",
  "genrank_language": "ja",
  "source_label": "출처: GenRank.com",
@@ -556,14 +556,19 @@
      "google-ai-mode"
     ]
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "アセトアミノフェン",
+     "amount": "300mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J2101000169_01_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -1282,7 +1287,7 @@
      "amount": "750mg"
     },
     {
-     "name_ja": "カンゾウ乾燥エキス",
+     "name_ja": "カンゾウ粗エキス",
      "amount": "198mg"
     },
     {
@@ -1423,14 +1428,23 @@
      "claude"
     ]
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "6カプセル",
+   "ingredients": [
+    {
+     "name_ja": "L-カルボシステイン",
+     "amount": "750mg"
+    },
+    {
+     "name_ja": "ブロムヘキシン塩酸塩",
+     "amount": "12mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J0601012180_02_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -1447,30 +1461,44 @@
      "google-ai-mode"
     ]
    },
-   "ingredients_basis": null,
+   "ingredients_basis": "3錠",
    "ingredients": [
     {
      "name_ja": "イブプロフェン",
-     "amount": null
-    },
-    {
-     "name_ja": "アンブロキソール塩酸塩",
-     "amount": null
+     "amount": "200mg"
     },
     {
      "name_ja": "d-クロルフェニラミンマレイン酸塩",
-     "amount": null
+     "amount": "1.75mg"
+    },
+    {
+     "name_ja": "ジヒドロコデインリン酸塩",
+     "amount": "8mg"
+    },
+    {
+     "name_ja": "dl-メチルエフェドリン塩酸塩",
+     "amount": "30mg"
+    },
+    {
+     "name_ja": "アンブロキソール塩酸塩",
+     "amount": "22.5mg"
+    },
+    {
+     "name_ja": "リボフラビン",
+     "amount": "4mg"
     }
    ],
-   "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": "https://brand.taisho.co.jp/pabron/jizoku/",
-   "source_type": "maker",
-   "checked_at": "2026-12-22",
+   "controlled": [
+    "dihydrocodeine"
+   ],
+   "verdict": "ask",
+   "reason_ko": "디히드로코데인이 들어 있다. 시행령 별표 1의 28번 마약 성분이다. 함량이 적은 복합제는 한외마약 규정에 해당할 수 있어, 들고 오기 전에 세관에 확인해야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K2108000010_04_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": "제조사 페이지가 6개 성분 중 3개만 적었다."
+   "note_ko": ""
   },
   {
    "id": "allegra-fx",
@@ -1544,11 +1572,11 @@
     }
    ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": "https://www.qlife.jp/meds/otc4987306048393.html",
-   "source_type": "third_party",
-   "checked_at": "2026-12-22",
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1701000007_06_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [
     {
@@ -1557,7 +1585,7 @@
      "source_url": "https://www.qlife.jp/meds/otc4987306048393.html"
     }
    ],
-   "note_ko": "성분은 의약품 정보 사이트에서만 확인했다. 제조사나 PMDA 설명서로 다시 확인해야 한다."
+   "note_ko": ""
   },
   {
    "id": "stonarhini-z",
@@ -1623,11 +1651,11 @@
    "named_by": {
     "allergy-medicines-ja": []
    },
-   "ingredients_basis": null,
+   "ingredients_basis": "100g",
    "ingredients": [
     {
      "name_ja": "モメタゾンフランカルボン酸エステル水和物",
-     "amount": null
+     "amount": "52mg"
     }
    ],
    "controlled": [],
@@ -1635,10 +1663,10 @@
    "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
    "source_url": "https://search.sato-seiyaku.co.jp/pub/wp-content/uploads/2025/09/ナソネックス_添付文書.pdf",
    "source_type": "maker",
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": "설명서에서 성분 이름은 확인했지만 함량은 읽지 못했다."
+   "note_ko": ""
   },
   {
    "id": "algard-series",
@@ -1660,7 +1688,7 @@
    "checked_at": null,
    "discontinued": false,
    "jan": [],
-   "note_ko": ""
+   "note_ko": "제품 하나가 아니라 여러 제품에 함께 붙는 이름이다. 제품마다 성분표가 따로 있어 하나로 판정할 수 없다."
   },
   {
    "id": "alesion-eye",
@@ -1682,7 +1710,7 @@
    "checked_at": null,
    "discontinued": false,
    "jan": [],
-   "note_ko": ""
+   "note_ko": "이 이름의 시판 안약은 공식 설명서를 찾지 못했다."
   },
   {
    "id": "contac-z",
@@ -1694,17 +1722,22 @@
    "named_by": {
     "allergy-medicines-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "セチリジン塩酸塩",
+     "amount": "10mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J2001000184_04_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": ""
+   "note_ko": "AI의 답에는 コンタック鼻炎Z로 나온다. 지금 파는 이름은 앞에 新이 붙는다."
   },
   {
    "id": "flonase",
@@ -1716,17 +1749,22 @@
    "named_by": {
     "allergy-medicines-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "100mL",
+   "ingredients": [
+    {
+     "name_ja": "フルチカゾンプロピオン酸エステル",
+     "amount": "51mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1910000017_05_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": ""
+   "note_ko": "설명서에는 이름 뒤에 〈季節性アレルギー専用〉가 붙는다."
   },
   {
    "id": "allerbi",
@@ -1738,14 +1776,19 @@
    "named_by": {
     "allergy-medicines-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "2錠",
+   "ingredients": [
+    {
+     "name_ja": "フェキソフェナジン塩酸塩",
+     "amount": "120mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J1701000127_02_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -2293,22 +2336,22 @@
    "named_by": {
     "health-otc-best-digestive-ja": []
    },
-   "ingredients_basis": null,
+   "ingredients_basis": "1錠",
    "ingredients": [
     {
      "name_ja": "ウルソデオキシコール酸",
-     "amount": null
+     "amount": "50mg"
     }
    ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": "https://hc.tanabe-pharma.com/site_t-urso/mechanism/02/index.html",
-   "source_type": "maker",
-   "checked_at": "2026-12-22",
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1602000003_02_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": "제조사 페이지에서 우르소데옥시콜산은 확인했지만 전체 성분표와 함량이 없었다."
+   "note_ko": ""
   },
   {
    "id": "pansiron-01-plus",
@@ -2323,17 +2366,70 @@
      "gemini"
     ]
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "3包",
+   "ingredients": [
+    {
+     "name_ja": "ニンジン末",
+     "amount": "225mg"
+    },
+    {
+     "name_ja": "ケイヒ末",
+     "amount": "435mg"
+    },
+    {
+     "name_ja": "L-グルタミン",
+     "amount": "405mg"
+    },
+    {
+     "name_ja": "アルジオキサ",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "カンゾウ末",
+     "amount": "225mg"
+    },
+    {
+     "name_ja": "ビオヂアスターゼ2000",
+     "amount": "90mg"
+    },
+    {
+     "name_ja": "プロザイム6",
+     "amount": "15mg"
+    },
+    {
+     "name_ja": "リパーゼAP6",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "炭酸水素ナトリウム",
+     "amount": "1200mg"
+    },
+    {
+     "name_ja": "炭酸マグネシウム",
+     "amount": "690mg"
+    },
+    {
+     "name_ja": "沈降炭酸カルシウム",
+     "amount": "360mg"
+    },
+    {
+     "name_ja": "メタケイ酸アルミン酸マグネシウム",
+     "amount": "240mg"
+    },
+    {
+     "name_ja": "ロートエキス",
+     "amount": "30mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J1001000402_04_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": "제조사 페이지에서 성분을 확인하지 못했다."
+   "note_ko": ""
   },
   {
    "id": "gaster-10",
@@ -2348,14 +2444,19 @@
      "gemini"
     ]
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "1錠",
+   "ingredients": [
+    {
+     "name_ja": "ファモチジン",
+     "amount": "10mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1103000023_07_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -2370,14 +2471,67 @@
    "named_by": {
     "health-otc-best-digestive-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "9錠",
+   "ingredients": [
+    {
+     "name_ja": "タカヂアスターゼN1",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "リパーゼAP12",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "アカメガシワエキス",
+     "amount": "63mg"
+    },
+    {
+     "name_ja": "カンゾウ末",
+     "amount": "150mg"
+    },
+    {
+     "name_ja": "ケイ酸アルミン酸マグネシウム",
+     "amount": "720mg"
+    },
+    {
+     "name_ja": "合成ヒドロタルサイト",
+     "amount": "300mg"
+    },
+    {
+     "name_ja": "水酸化マグネシウム",
+     "amount": "600mg"
+    },
+    {
+     "name_ja": "オウバク末",
+     "amount": "105mg"
+    },
+    {
+     "name_ja": "ケイヒ末",
+     "amount": "225mg"
+    },
+    {
+     "name_ja": "ウイキョウ末",
+     "amount": "60mg"
+    },
+    {
+     "name_ja": "チョウジ末",
+     "amount": "30mg"
+    },
+    {
+     "name_ja": "ショウキョウ末",
+     "amount": "75mg"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "9mg"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J2101000114_03_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -2660,14 +2814,19 @@
    "named_by": {
     "health-otc-best-pain-patch-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "ロキソプロフェンナトリウム水和物",
+     "amount": "5.67g"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/J2101000126_01_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -2682,14 +2841,31 @@
    "named_by": {
     "health-otc-best-pain-patch-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "サリチル酸グリコール",
+     "amount": "2.0g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "1.0g"
+    },
+    {
+     "name_ja": "トコフェロール酢酸エステル",
+     "amount": "1.0g"
+    },
+    {
+     "name_ja": "トウガラシエキス",
+     "amount": "0.30g"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K2211000013_02_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""
@@ -2704,17 +2880,46 @@
    "named_by": {
     "health-otc-best-pain-patch-ja": []
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "膏体100g",
+   "ingredients": [
+    {
+     "name_ja": "dl-カンフル",
+     "amount": "1.26g"
+    },
+    {
+     "name_ja": "l-メントール",
+     "amount": "3.16g"
+    },
+    {
+     "name_ja": "ハッカ油",
+     "amount": "0.79g"
+    },
+    {
+     "name_ja": "サリチル酸メチル",
+     "amount": "6.32g"
+    },
+    {
+     "name_ja": "グリチルレチン酸",
+     "amount": "0.148g"
+    },
+    {
+     "name_ja": "トコフェロール酢酸エステル",
+     "amount": "0.35g"
+    },
+    {
+     "name_ja": "ノニル酸ワニリルアミド",
+     "amount": "0.053g"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K0712000003_05_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
-   "note_ko": ""
+   "note_ko": "설명서에는 おきゅ膏Z로 나온다."
   },
   {
    "id": "vantelin-hap",
@@ -2736,7 +2941,7 @@
    "checked_at": null,
    "discontinued": false,
    "jan": [],
-   "note_ko": ""
+   "note_ko": "이 이름 그대로인 제품의 설명서를 찾지 못했다. 이름이 비슷한 약으로 バンテリンコーワパップS와 バンテリンコーワパップホット가 있다."
   },
   {
    "id": "chlomy-p",
@@ -2777,8 +2982,8 @@
   },
   {
    "id": "makiron-s",
-   "name_ja": "マキロンS",
-   "name_ko": "마키론 S",
+   "name_ja": "マキロンs",
+   "name_ko": "마키론 s",
    "category": "ointment",
    "genrank_rank": null,
    "genrank_score": null,
@@ -2787,14 +2992,27 @@
      "google-ai-mode"
     ]
    },
-   "ingredients_basis": null,
-   "ingredients": [],
+   "ingredients_basis": "100mL",
+   "ingredients": [
+    {
+     "name_ja": "ベンゼトニウム塩化物",
+     "amount": "0.1g"
+    },
+    {
+     "name_ja": "アラントイン",
+     "amount": "0.2g"
+    },
+    {
+     "name_ja": "クロルフェニラミンマレイン酸塩",
+     "amount": "0.2g"
+    }
+   ],
    "controlled": [],
-   "verdict": "unknown",
-   "reason_ko": "공식 성분표를 읽지 못했거나 판정에 필요한 정보가 모자란다.",
-   "source_url": null,
-   "source_type": null,
-   "checked_at": null,
+   "verdict": "pass",
+   "reason_ko": "공식 성분표에 관세청 마약류 성분 목록(481개)에 있는 성분이 없다. 자가 사용 범위(6병 또는 3개월 복용량 이내)를 지켜야 한다.",
+   "source_url": "https://www.info.pmda.go.jp/downfiles/otc/PDF/K1103000035_07_A.pdf",
+   "source_type": "pmda",
+   "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [],
    "note_ko": ""

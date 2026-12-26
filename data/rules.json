@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "checked_at": "2026-12-22",
+ "checked_at": "2026-12-26",
  "controlled_ingredients": [
   {
    "id": "allylisopropylacetylurea",
@@ -141,7 +141,24 @@
    "리파제",
    "유산균",
    "토코페롤",
-   "프라디오마이신"
+   "프라디오마이신",
+   "인삼",
+   "글루타민",
+   "알디옥사",
+   "프로자임",
+   "탄산마그네슘",
+   "탄산칼슘",
+   "규산알루민산마그네슘",
+   "예덕나무",
+   "수산화마그네슘",
+   "회향",
+   "생강",
+   "살리실산글리콜",
+   "고추",
+   "박하",
+   "글리시레트산",
+   "벤제토늄",
+   "알란토인"
   ],
   "source_url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=13806&cntntsId=7641"
  },

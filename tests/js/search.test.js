@@ -49,6 +49,26 @@ test("다른 표기를 치는 도중에도 찾는다", () => {
   assert.deepEqual(find("로키소"), find("록소닌"));
 });
 
+test("영문자를 읽은 소리대로 적어도 찾는다", () => {
+  for (const [query, ids] of [
+    ["이브에이", ["eve-a", "eve-a-ex"]],
+    ["이브 에이 이엑스", ["eve-a-ex"]],
+    ["파브론골드에이", ["pabron-gold-a"]],
+    ["록소닌 에스 프리미엄", ["loxonin-s-premium"]],
+    ["로키소닌에스 프리미엄", ["loxonin-s-premium"]],
+    ["버퍼린 에이", []],
+  ]) {
+    assert.deepEqual(find(query), ids, query);
+  }
+});
+
+test("영문자가 든 이름은 모두 한글만으로 찾을 수 있다", () => {
+  for (const { id, text } of items) {
+    const [, , ...names] = text.split("\n");
+    assert.ok(names.some((name) => !/[a-zα]/u.test(name)), id);
+  }
+});
+
 test("약 종류를 치면 그 종류의 약이 모두 나온다", () => {
   for (const [kind, words] of Object.entries({
     pain: ["진통제", "두통약", "해열제"],
