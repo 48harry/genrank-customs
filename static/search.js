@@ -41,7 +41,7 @@ function fold(text) {
 }
 
 /** 한국어 이름을 흔히 적는 표기마다 하나씩 만든다. */
-function spellings(ko) {
+export function spellings(ko) {
   let names = [ko];
   for (const [word, others] of Object.entries(SPELLINGS)) {
     names = names.flatMap((name) =>

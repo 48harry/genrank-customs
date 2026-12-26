@@ -143,7 +143,23 @@
    "source_type": "pmda",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987300052709",
+     "pack": "20錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300052709/"
+    },
+    {
+     "code": "4987300052716",
+     "pack": "40錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300052716/"
+    },
+    {
+     "code": "4987300052730",
+     "pack": "60錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300052730/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -187,9 +203,24 @@
    "discontinued": false,
    "jan": [
     {
+     "code": "4987300060308",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060308/"
+    },
+    {
+     "code": "4987300060315",
+     "pack": "36錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060315/"
+    },
+    {
      "code": "4987300028483",
      "pack": "60錠",
      "source_url": "https://shop.tsuruha.co.jp/10087138.html"
+    },
+    {
+     "code": "4987300054987",
+     "pack": "90錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300054987/"
     }
    ],
    "note_ko": ""
@@ -288,7 +319,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4903301373209",
+     "pack": "20錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4903301373209/"
+    },
+    {
+     "code": "4903301373216",
+     "pack": "40錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4903301373216/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -336,6 +378,11 @@
      "code": "4987107619006",
      "pack": "12錠",
      "source_url": "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4987107619006"
+    },
+    {
+     "code": "4987107619013",
+     "pack": "24錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107619013/"
     }
    ],
    "note_ko": "이름이 비슷한 록소닌 S와 판정이 다르다."
@@ -412,7 +459,13 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107617668",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107617668/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -445,7 +498,13 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107630025",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107630025/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -482,7 +541,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987910003030",
+     "pack": "10錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987910003030/"
+    },
+    {
+     "code": "4987910003047",
+     "pack": "20錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987910003047/"
+    },
+    {
+     "code": "4987910002705",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987910002705/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -512,7 +587,13 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4903301241850",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4903301241850/"
+    }
+   ],
    "note_ko": "제조사 페이지에 함량이 없다. 유효 성분은 아세트아미노펜 하나로 적혀 있다."
   },
   {
@@ -623,7 +704,33 @@
    "source_type": "pmda",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987306047372",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306047372/"
+    },
+    {
+     "code": "4987306047389",
+     "pack": "42錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306047389/"
+    },
+    {
+     "code": "4987306047396",
+     "pack": "60錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306047396/"
+    },
+    {
+     "code": "4987306047488",
+     "pack": "微粒 12包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306047488/"
+    },
+    {
+     "code": "4987306047495",
+     "pack": "微粒 24包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306047495/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -680,6 +787,21 @@
    "checked_at": "2026-12-22",
    "discontinued": false,
    "jan": [
+    {
+     "code": "4987306045125",
+     "pack": "130錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306045125/"
+    },
+    {
+     "code": "4987306045132",
+     "pack": "210錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306045132/"
+    },
+    {
+     "code": "4987306045149",
+     "pack": "微粒 28包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306045149/"
+    },
     {
      "code": "4987306045156",
      "pack": "微粒 44包",
@@ -748,7 +870,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107625441",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107625441/"
+    },
+    {
+     "code": "4987107625458",
+     "pack": "60錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107625458/"
+    },
+    {
+     "code": "4987107625465",
+     "pack": "90錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107625465/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -807,7 +945,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107673398",
+     "pack": "45錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107673398/"
+    },
+    {
+     "code": "4987107673381",
+     "pack": "90錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107673381/"
+    },
+    {
+     "code": "4987107673367",
+     "pack": "135錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107673367/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -867,7 +1021,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987300068007",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300068007/"
+    },
+    {
+     "code": "4987300069011",
+     "pack": "24錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300069011/"
+    },
+    {
+     "code": "4987300069028",
+     "pack": "36錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300069028/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -914,7 +1084,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987123144773",
+     "pack": "18錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987123144773/"
+    },
+    {
+     "code": "4987123144858",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987123144858/"
+    },
+    {
+     "code": "4987123144865",
+     "pack": "45錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987123144865/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -973,7 +1159,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987123144797",
+     "pack": "18錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987123144797/"
+    },
+    {
+     "code": "4987123144872",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987123144872/"
+    },
+    {
+     "code": "4987123144889",
+     "pack": "60錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987123144889/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1214,7 +1416,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107614681",
+     "pack": "12カプセル",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107614681/"
+    },
+    {
+     "code": "4987107614704",
+     "pack": "36カプセル",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107614704/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1265,7 +1478,13 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987316014784",
+     "pack": "12カプセル",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987316014784/"
+    }
+   ],
    "note_ko": "ストナ 시리즈 가운데 이 제품만 확인했다. 시리즈 전체의 판정은 아니다."
   },
   {
@@ -1315,6 +1534,11 @@
      "code": "4987107626981",
      "pack": "18錠",
      "source_url": "https://online.daiichisankyo-hc.co.jp/shop/g/g626981/"
+    },
+    {
+     "code": "4987107626998",
+     "pack": "36錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107626998/"
     }
    ],
    "note_ko": "AI의 답에는 ペラックT錠으로 나온다. 지금 파는 이름은 끝에 a가 붙는다."
@@ -1357,7 +1581,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987904100479",
+     "pack": "24錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987904100479/"
+    },
+    {
+     "code": "4987904100486",
+     "pack": "48錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987904100486/"
+    }
+   ],
    "note_ko": "이름이 비슷한 パイロンPL錠ゴールド에는 덱스트로메토르판이 들어 있다."
   },
   {
@@ -1384,7 +1619,18 @@
    "source_type": "pmda",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987904100790",
+     "pack": "18錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987904100790/"
+    },
+    {
+     "code": "4987904100806",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987904100806/"
+    }
+   ],
    "note_ko": "이름이 비슷한 パイロンPL錠과 판정이 다르다. 성분표에는 걸리는 성분만 적었다."
   },
   {
@@ -1446,7 +1692,13 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987060007858",
+     "pack": "24カプセル",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987060007858/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1497,7 +1749,18 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987306067172",
+     "pack": "18錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306067172/"
+    },
+    {
+     "code": "4987306067189",
+     "pack": "30錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306067189/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1524,7 +1787,33 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987300060605",
+     "pack": "14錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060605/"
+    },
+    {
+     "code": "4987300060612",
+     "pack": "28錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060612/"
+    },
+    {
+     "code": "4987188166048",
+     "pack": "28錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188166048/"
+    },
+    {
+     "code": "4987300060629",
+     "pack": "56錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060629/"
+    },
+    {
+     "code": "4987188166062",
+     "pack": "56錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188166062/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1551,7 +1840,28 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987300060001",
+     "pack": "6錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060001/"
+    },
+    {
+     "code": "4987300060018",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060018/"
+    },
+    {
+     "code": "4987300060063",
+     "pack": "24錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060063/"
+    },
+    {
+     "code": "4987300060070",
+     "pack": "48錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987300060070/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1579,6 +1889,11 @@
    "checked_at": "2026-12-26",
    "discontinued": false,
    "jan": [
+    {
+     "code": "4987306048386",
+     "pack": "7錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306048386/"
+    },
     {
      "code": "4987306048393",
      "pack": "14錠",
@@ -1611,7 +1926,13 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987316014692",
+     "pack": "12カプセル",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987316014692/"
+    }
+   ],
    "note_ko": "AI의 답에는 ストナリニZ로 나온다."
   },
   {
@@ -1638,7 +1959,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987316018744",
+     "pack": "10mL",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987316018744/"
+    },
+    {
+     "code": "4987316018799",
+     "pack": "C 10mL",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987316018799/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -1736,7 +2068,18 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987246602341",
+     "pack": "16錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987246602341/"
+    },
+    {
+     "code": "4987246602358",
+     "pack": "32錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987246602358/"
+    }
+   ],
    "note_ko": "AI의 답에는 コンタック鼻炎Z로 나온다. 지금 파는 이름은 앞에 新이 붙는다."
   },
   {
@@ -1763,7 +2106,13 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987246602204",
+     "pack": "8mL",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987246602204/"
+    }
+   ],
    "note_ko": "설명서에는 이름 뒤에 〈季節性アレルギー専用〉가 붙는다."
   },
   {
@@ -1999,7 +2348,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987028114918",
+     "pack": "18錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987028114918/"
+    },
+    {
+     "code": "4987028114925",
+     "pack": "36錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987028114925/"
+    },
+    {
+     "code": "4987028114963",
+     "pack": "72錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987028114963/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2162,7 +2527,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107170835",
+     "pack": "50錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107170835/"
+    },
+    {
+     "code": "4987107170842",
+     "pack": "180錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107170842/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2209,7 +2585,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4903301177234",
+     "pack": "36錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4903301177234/"
+    },
+    {
+     "code": "4903301177241",
+     "pack": "102錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4903301177241/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2240,7 +2627,28 @@
    "source_type": "pmda",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987306009639",
+     "pack": "12包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306009639/"
+    },
+    {
+     "code": "4987306009646",
+     "pack": "20包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306009646/"
+    },
+    {
+     "code": "4987306009653",
+     "pack": "32包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306009653/"
+    },
+    {
+     "code": "4987306009486",
+     "pack": "48包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306009486/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2278,7 +2686,23 @@
    "source_type": "pmda",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987306059160",
+     "pack": "48錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306059160/"
+    },
+    {
+     "code": "4987306054783",
+     "pack": "350錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306054783/"
+    },
+    {
+     "code": "4987306054790",
+     "pack": "540錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987306054790/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2350,7 +2774,18 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987128264605",
+     "pack": "20錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987128264605/"
+    },
+    {
+     "code": "4987128304158",
+     "pack": "60錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987128304158/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2428,7 +2863,23 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987241199570",
+     "pack": "14包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987241199570/"
+    },
+    {
+     "code": "4987241199648",
+     "pack": "28包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987241199648/"
+    },
+    {
+     "code": "4987241199624",
+     "pack": "48包",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987241199624/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2458,7 +2909,18 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107600035",
+     "pack": "6錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107600035/"
+    },
+    {
+     "code": "4987107600042",
+     "pack": "12錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107600042/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2533,7 +2995,23 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107676795",
+     "pack": "45錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107676795/"
+    },
+    {
+     "code": "4987107676801",
+     "pack": "170錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107676801/"
+    },
+    {
+     "code": "4987107676818",
+     "pack": "290錠",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107676818/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2560,7 +3038,28 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107617859",
+     "pack": "7枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107617859/"
+    },
+    {
+     "code": "4987107617866",
+     "pack": "14枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107617866/"
+    },
+    {
+     "code": "4987107636973",
+     "pack": "21枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107636973/"
+    },
+    {
+     "code": "4987107617873",
+     "pack": "L 7枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107617873/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2595,7 +3094,28 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107631985",
+     "pack": "7枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107631985/"
+    },
+    {
+     "code": "4987107631992",
+     "pack": "14枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107631992/"
+    },
+    {
+     "code": "4987107637000",
+     "pack": "21枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107637000/"
+    },
+    {
+     "code": "4987107632005",
+     "pack": "L 7枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107632005/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2622,7 +3142,13 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107617897",
+     "pack": "7枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107617897/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2657,7 +3183,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987188100554",
+     "pack": "40枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188100554/"
+    },
+    {
+     "code": "4987188100561",
+     "pack": "80枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188100561/"
+    },
+    {
+     "code": "4987188100578",
+     "pack": "120枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188100578/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2688,7 +3230,23 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987188100424",
+     "pack": "20枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188100424/"
+    },
+    {
+     "code": "4987188100431",
+     "pack": "40枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188100431/"
+    },
+    {
+     "code": "4987188100493",
+     "pack": "60枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188100493/"
+    }
+   ],
    "note_ko": ""
   },
   {
@@ -2723,7 +3281,33 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987188124406",
+     "pack": "10枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188124406/"
+    },
+    {
+     "code": "4987188124413",
+     "pack": "20枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188124413/"
+    },
+    {
+     "code": "4987188124437",
+     "pack": "50枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188124437/"
+    },
+    {
+     "code": "4987188124468",
+     "pack": "大判 10枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188124468/"
+    },
+    {
+     "code": "4987188124475",
+     "pack": "大判 20枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987188124475/"
+    }
+   ],
    "note_ko": "이름이 フェイタス로 바뀌었고 재고가 떨어지면 끝난다."
   },
   {
@@ -2801,7 +3385,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987167007263",
+     "pack": "156枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987167007263/"
+    },
+    {
+     "code": "4987167059101",
+     "pack": "大判 78枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987167059101/"
+    }
+   ],
    "note_ko": "확인한 것은 큰 크기(大判)의 성분표다."
   },
   {
@@ -2918,7 +3513,18 @@
    "source_type": "pmda",
    "checked_at": "2026-12-26",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987524904211",
+     "pack": "28枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987524904211/"
+    },
+    {
+     "code": "4987103045267",
+     "pack": "120枚",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987103045267/"
+    }
+   ],
    "note_ko": "설명서에는 おきゅ膏Z로 나온다."
   },
   {
@@ -2977,7 +3583,18 @@
    "source_type": "maker",
    "checked_at": "2026-12-22",
    "discontinued": false,
-   "jan": [],
+   "jan": [
+    {
+     "code": "4987107608703",
+     "pack": "6g",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107608703/"
+    },
+    {
+     "code": "4987107625281",
+     "pack": "12g",
+     "source_url": "https://www.seims.co.jp/shop/g/g4987107625281/"
+    }
+   ],
    "note_ko": "항생제와 스테로이드가 든 연고다."
   },
   {

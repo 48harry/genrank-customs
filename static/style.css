@@ -14,7 +14,7 @@
 
 /* 판정마다 글자, 테두리, 바탕 색. 색만으로 알리지 않고 늘 판정 문구를 함께 적는다. */
 .v-stop { --tone: #b3200e; --edge: #e4a79f; --tint: #fdf0ee; }
-.v-ask { --tone: #7d4f00; --edge: #e0c07f; --tint: #fff6e1; }
+.v-ask { --tone: #7d4f00; --edge: #e0c07f; --tint: #fff6e1; --fill: #cf7a00; }
 .v-pass { --tone: #1d6a2f; --edge: #a5cfae; --tint: #eff8f1; }
 .v-unknown { --tone: #464c53; --edge: #b1b8be; --tint: #f4f5f6; }
 .say { color: var(--tone); }
@@ -47,6 +47,7 @@ h1 { font-size: 26px; line-height: 1.4; letter-spacing: -0.01em; }
 h1 [lang="ja"] { display: block; font-size: 18px; font-weight: 400; color: var(--muted); }
 h2 { font-size: 22px; line-height: 1.4; }
 h3 { font-size: 18px; line-height: 1.5; }
+h4 { font-size: 17px; }
 main > section { padding-top: 56px; }
 main > section:first-child { padding-top: 32px; }
 main > #medicines { padding-top: 28px; }
@@ -71,17 +72,50 @@ section > .facts { margin-top: 20px; }
 .verdict { font-size: 22px; font-weight: 700; line-height: 1.4; color: var(--tone); }
 .result .verdict + p { margin-top: 4px; }
 
+/* 스크립트가 늦거나 오지 않으면 찾기 칸이 나올 자리에서 알린다. 스크립트 없이 시간으로만 나타난다. */
+.field { position: relative; }
+section > .field { margin-top: 20px; }
+.waiting span { position: absolute; inset: 0; background: #fff; visibility: hidden; animation: show 1ms 1s forwards; }
+.waiting span + span { animation-delay: 8s; }
+@keyframes show { to { visibility: visible; } }
+.js .waiting { display: none; }
+@media (scripting: none) { .waiting { display: none; } }
+
 /* 찾기 */
 label { display: block; font-weight: 700; }
 section > .needs-js { margin-top: 20px; }
 input, textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; min-height: 52px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; }
-input::placeholder { color: var(--muted); }
-details { margin-top: 8px; }
-summary { display: flex; align-items: center; min-height: 44px; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-summary::-webkit-details-marker { display: none; }
-details[open] { padding-bottom: 16px; }
-details label { margin-top: 4px; font-weight: 400; }
-details .button, #paste-result p { margin-top: 12px; }
+:is(input, textarea)::placeholder { color: var(--muted); }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.ways .button { min-width: 0; padding-inline: 8px; }
+.button:disabled { border-color: var(--line); background: var(--gray); color: var(--ink); cursor: default; }
+.panel { margin-top: 20px; padding: 18px 0 24px; border-block: 1px solid var(--line); }
+.panel .button, .panel form > p, #paste-why { margin-top: 12px; }
+#paste-why { margin: 0 0 14px; }
+#paste-result > * { margin-top: 12px; }
+#paste-result > h3 { margin-top: 28px; }
+#paste-result > h4 { margin-top: 20px; }
+#paste-sample { margin-top: 6px; }
+#paste-result { scroll-margin-top: 12px; }
+#paste-result > .list { border-top: 2px solid var(--ink); }
+
+/* 바코드로 찾는 창 */
+.scan-top { display: flex; align-items: center; justify-content: space-between; }
+#scan-close { min-width: 44px; text-align: right; }
+.view { position: relative; height: 300px; margin-top: 16px; border-radius: 6px; background: var(--ink); overflow: hidden; }
+.view video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.view span { position: absolute; inset: 26% 8%; border: 3px solid #fff; border-radius: 6px; }
+#scan-say { margin-top: 16px; font-weight: 700; }
+#scan-result .button, .other-ways > * + * { margin-top: 12px; }
+#scan-result .links { margin-top: 6px; }
+#scan-result > img { width: 226px; margin-top: 16px; }
+.other-ways { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+.other-ways label.button { position: relative; cursor: pointer; }
+.other-ways [type="file"] { position: absolute; inset: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.inline { display: flex; gap: 10px; margin-top: 8px; }
+.inline input { flex: 1; min-width: 0; margin: 0; }
+.inline .button { width: auto; min-width: 84px; }
+.inline [type="date"] { height: 52px; }
 
 /* 판정별 개수 */
 .jump { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-width: 1px 0 0 1px; }
@@ -100,7 +134,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .credit { grid-column: 1 / -1; margin-top: -6px; font-size: 13px; color: var(--muted); }
 .shot { position: relative; }
 .shot::after { content: ""; position: absolute; left: 19%; top: 43%; width: 64%; height: 41%; border: 3px solid var(--blue); border-radius: 4px; }
-.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
 
 /* 약 종류 */
 .kinds { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
@@ -127,12 +161,14 @@ section > .list { border-top: 2px solid var(--ink); }
 .add.on { border-color: var(--muted); background: var(--gray); color: var(--ink); }
 
 /* 내 가방 */
-#bag:has(> #bag-full[hidden]) { padding-top: 0; }
+.note { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--gray); }
+.note p + p { margin-top: 6px; }
+.note .button { margin-top: 12px; }
 #bag { scroll-margin-top: 0; }
 .group { margin-top: 32px; }
 .group .head { font-size: 20px; }
 .group h3 { display: flex; align-items: baseline; justify-content: space-between; }
-.group .button { margin-top: 14px; }
+.group > .button { margin-top: 14px; }
 .items { margin-top: 12px; border-top: 2px solid var(--ink); }
 .items > li { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .items p { margin-top: 6px; font-size: 16px; }
@@ -143,9 +179,24 @@ section > .list { border-top: 2px solid var(--ink); }
 .step { width: 44px; height: 44px; border: 0; background: none; font-size: 20px; }
 #share { margin-top: 32px; }
 #share ~ p { margin-top: 12px; }
+#remind-form { margin-top: 12px; }
+#remind-done { margin-top: 12px; }
+#remind-done:empty { display: none; }
 #share-done:empty { display: none; }
 .bar { position: fixed; inset: auto 0 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 16px; text-decoration: none; }
 .bar b { flex: none; padding: 9px 16px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 15px; }
+
+/* 답 하나에 나온 약을 상자로 늘어놓은 줄 */
+.boxes { border-top: 2px solid var(--ink); }
+.boxes > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.boxes dt { font-weight: 700; }
+dd.row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; font-size: 16px; }
+.belt { display: flex; gap: 4px; }
+.belt i, .legend i { display: block; width: 24px; height: 16px; border: 1px solid var(--fill, var(--tone)); border-radius: 3px; background: var(--fill, var(--tone)); }
+:is(.belt, .legend) i.v-pass { background: var(--tint); }
+:is(.belt, .legend) i:is(.vague, .v-unknown) { border: 1px dashed var(--muted); background: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
 
 /* AI의 답. AI마다 판정별로 모아 적는다. */
 .answers { border-top: 2px solid var(--ink); }
@@ -154,10 +205,11 @@ section > .list { border-top: 2px solid var(--ink); }
 .answers dd { margin: 4px 0 0; }
 .answers .badge { margin-top: 8px; }
 .names { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.names > li { display: flex; align-items: center; min-height: 44px; font-size: 16px; }
-.names a { display: flex; align-items: center; min-height: 44px; }
+.names > li { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; }
+.names .badge { margin-top: 0; }
+.names a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; }
+.links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 section > h3 { margin-top: 32px; }
 
 .look { border-top: 2px solid var(--ink); }

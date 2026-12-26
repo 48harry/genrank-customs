@@ -1,4 +1,4 @@
-"""GenRank API 호출. ETag로 저장본을 다시 쓰고, 한도에 걸리면 한 번만 다시 부른다."""
+"""GenRank API 호출과 페이지 주소. ETag로 저장본을 다시 쓰고, 한도에 걸리면 한 번만 다시 부른다."""
 
 import hashlib
 import json
@@ -6,7 +6,8 @@ import logging
 import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
+from urllib.parse import quote
 
 import httpx
 from pydantic import BaseModel, SecretStr, ValidationError
@@ -15,10 +16,17 @@ logger = logging.getLogger(__name__)
 
 BASE_URL = "https://www.genrank.com/api/v2"
 LANGUAGE = "ja"
+# 일본어 지수를 보여 주는 곳. 주소 모양의 근거는 docs/api-check.md에 있다.
+SITE_URL = "https://www.genrank.com/ja-jp"
 # 분당 한도는 1분 안에 풀린다. 이보다 길면 하루나 한 달 한도이니 기다리지 않는다.
 MAX_WAIT_SECONDS = 60
 
 Json = dict[str, Any]
+
+
+def page_url(kind: Literal["q", "e", "c"], slug: str) -> str:
+    """질문(q), 제품(e), 분류(c)를 사람이 볼 수 있는 GenRank 페이지 주소."""
+    return f"{SITE_URL}/{kind}/{quote(slug, safe='')}"
 
 
 class GenRankError(Exception):

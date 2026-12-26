@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ rule.name_ko }}, 이 성분이 든 일본 약과 한국 법령 | 세관 검색대{% endblock %}
-{% block description %}{{ rule.name_ko }}: {{ labels[rule.verdict] }}. {{ rule.law }}, {{ rule.class_ko }}. 상자에 적힌 일본어 이름과 이 성분이 든 일본 약 {{ found|length }}개를 본다.{% endblock %}
+{% block description %}{{ rule.name_ko }}: {{ labels[rule.verdict] }}. {{ rule.law }}, {{ rule.class_ko }}. 상자에는 {{ rule.name_ja[0] }}라고 적힌다. 표에 있는 일본 약 {{ entries|length }}개 가운데 {% if found %}{{ found|length }}개에 이 성분이 들었다{% else %}이 성분이 든 약은 없다{% endif %}.{% endblock %}
 {% block main %}
 <section>
   <h1>{{ rule.name_ko }}</h1>

@@ -2,22 +2,44 @@
 {% import "answers.html" as said %}
 {% import "photo.html" as photo %}
 {% block title %}일본에서 산 약, 한국 세관에서 걸릴까 | 세관 검색대{% endblock %}
-{% block description %}일본어로 두통약을 묻자 AI {{ case.total }}곳 중 {{ case.count }}곳이 이브를 권했다. 이브는 한국에 못 들고 온다. 일본 약 {{ entries|length }}개의 성분과 반입 판정을 본다.{% endblock %}
-{% block script %}<script type="module" src="{{ root }}{{ static }}home.js"></script>{% endblock %}
+{% block description %}일본어로 두통약을 묻자 AI {{ case.total }}곳 중 {{ case.count }}곳이 이브를 권했다. 이브는 한국에 못 들고 온다. 상자 바코드를 찍거나 AI의 답을 붙여 넣으면 일본 약 {{ entries|length }}개 가운데 걸리는 약을 골라 준다.{% endblock %}
+{% block script %}
+{% for name in ("bag", "barcode", "dom", "ingredients", "mentions", "remind", "scan", "search", "status", "store") %}
+<link rel="modulepreload" href="{{ root }}{{ static }}{{ name }}.js">
+{% endfor %}
+<script type="module" src="{{ root }}{{ static }}home.js"></script>{% endblock %}
 {% block main %}
 {% set hit = star.hits[0] %}
 <section>
   <h1>일본어로 두통약을 묻자 AI {{ case.total }}곳 중 {{ case.count }}곳이 이브를 권했다. 이브는 한국에 못 들고 온다.</h1>
-  <p class="small">측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
-  <p>일본에서 약을 사거나 짐을 싸기 전에, 한국 세관에 걸리는 성분이 들었는지 찾아보는 곳이다.</p>
+  <p class="small">{{ said.source(edition, question.slug, question_names[question.slug]) }}</p>
+  <p>이브를 권한 답 {{ case.count }}개 가운데 해외나 세관을 말한 답은 {{ case.abroad|how_many(case.count) }}. 일본에서 약을 사거나 짐을 싸기 전에 걸리는 성분이 들었는지 찾아보는 곳이다.</p>
 </section>
 
 <section id="medicines" tabindex="-1">
-  <h2>내가 산 약 찾기</h2>
-  <div class="needs-js">
-    <label for="search">약 이름</label>
-    <input id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 이브, ロキソニン, eve">
+  <h2><label for="search">내가 산 약 찾기</label></h2>
+  <div class="field">
+    <p class="waiting"><span>찾기 칸을 불러오고 있어요. 아래 약 이름은 지금도 눌러 볼 수 있어요.</span><span>찾기 칸을 불러오지 못했어요. 인터넷을 확인하고 이 페이지를 새로 열어 주세요. 아래 약 이름은 지금도 눌러 볼 수 있어요.</span></p>
+    <div class="needs-js">
+      <input id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="약 이름. 예: 이브, ロキソニン, eve">
+      <div class="ways">
+        <button type="button" class="button" id="scan-open">상자 바코드 찍기</button>
+        <button type="button" class="button second" id="paste-open" aria-expanded="false" aria-controls="paste-box">AI 답 붙여 넣기</button>
+      </div>
+      <button type="button" class="link" id="paste-sample" data-text="{{ sample.answer.name }}의 답에 나온 {{ question_names[finding.question.slug] }}: {{ sample.answer.mentions|map(attribute="name")|join(", ") }}">AI가 말한 {{ question_names[finding.question.slug] }} {{ sample.answer.mentions|length }}개로 해 보기</button>
+    </div>
   </div>
+  <div id="paste-box" class="panel" hidden>
+    <p id="paste-why" hidden>이 이름은 표에 없어요. 걸리지 않는다는 뜻은 아니에요. 상자 뒷면의 성분표 글자로 찾아보세요.</p>
+    <form id="paste-form">
+      <label for="paste">AI의 답이나 쇼핑 목록, 상자 뒷면의 성분표를 그대로 붙여 넣으세요.</label>
+      <textarea id="paste" rows="5" placeholder="예: 이브퀵 DX, 파브론골드A, 카베진"></textarea>
+      <p class="small">상자 글자는 휴대폰으로 찍은 사진에서 길게 누르면 복사돼요.</p>
+      <button class="button">걸리는 약 찾기</button>
+    </form>
+    <div id="paste-result" role="status"></div>
+  </div>
+  <noscript><p>자바스크립트가 꺼져 있어 찾기와 가방을 쓸 수 없어요. 아래 약 이름을 누르면 판정이 나와요.</p></noscript>
   <div class="example" id="example">
     <div class="shot">{{ photo.picture(photos[example.product.id], root + static, "파브론 골드 A 상자 앞면. 가운데에 이름 パブロンゴールドA가 크게 적혀 있다.") }}</div>
     <div>
@@ -40,29 +62,79 @@
     {% endfor %}
   </ul>
   <button type="button" class="button second needs-js" id="more">나머지 약도 모두 보기</button>
-  <details id="paste-box" class="needs-js">
-    <summary>이름이 없으면 성분표 글자로 찾기</summary>
-    <form id="paste-form">
-      <label for="paste">휴대폰으로 상자 뒷면을 찍고, 사진 속 글자를 길게 눌러 복사해 붙여 넣으세요.</label>
-      <textarea id="paste" rows="5" lang="ja"></textarea>
-      <button class="button second">걸리는 성분 찾기</button>
-    </form>
-    <div id="paste-result" role="status"></div>
-  </details>
 </section>
 
 <section id="bag" class="needs-js" tabindex="-1">
+  <h2>내 가방</h2>
   <p id="bag-status" class="unseen-text" role="status"></p>
   <p id="bag-dropped" hidden></p>
+  <div id="bag-note" class="note" hidden></div>
+  <p id="bag-empty">아직 담은 약이 없어요. 약 이름 옆의 담기를 누르면 두고 올 약, 세관에 물어볼 약, 걸리는 성분이 없는 약으로 나눠 보여 줘요. 담은 약은 이 기기에 남아 다음에 열어도 그대로 있고, 귀국 전날 저녁 8시에 울리는 알림도 만들 수 있어요.</p>
   <div id="bag-full" hidden>
-    <h2>내 가방</h2>
+    <p id="bag-kept" class="small"></p>
     <div id="bag-result"></div>
+    <section class="group">
+      <h3>귀국 전날 알림</h3>
+      <p>귀국하는 날을 고르면 전날 저녁 8시에 울리는 캘린더 파일을 만들어요. 두고 올 약과 물어볼 약의 이름이 들어가요.</p>
+      <form id="remind-form">
+        <label for="remind-day">귀국하는 날</label>
+        <div class="inline"><input type="date" id="remind-day" required><button class="button second">알림 만들기</button></div>
+      </form>
+      <p id="remind-done" role="status"></p>
+    </section>
     <button type="button" class="button" id="share">가방을 일행에게 보내기</button>
     <p id="share-done" role="status"></p>
     <input id="share-url" aria-label="가방 주소" readonly hidden>
-    <p class="small">가방 내용은 이 페이지 주소에만 담기고 서버에는 남지 않는다.</p>
+    <p class="small">가방 내용은 이 기기의 브라우저와 이 페이지 주소에만 있고 서버에는 남지 않는다.</p>
+    <button type="button" class="link" id="bag-clear">가방 비우기</button>
   </div>
 </section>
+
+<section id="finding">
+  <h2>일본어로 묻자 AI가 말한 {{ question_names[finding.question.slug] }} {{ finding.confirmed }}개 중 {{ finding.caught }}개에 한국 마약류 성분이 들었다</h2>
+  <p>그런데 이 질문의 답 {{ belts|length }}개 가운데 그 성분이 들었다고 알린 답은 {{ finding.told|how_many(belts|length) }}. 질문 {{ edition.questions|length }}개의 답 {{ all_answers|length }}개를 모두 보아도 해외나 세관 이야기는 {{ all_answers|selectattr("border")|list|length|how_many(all_answers|length) }}.</p>
+  {% for belt in belts if belt.nothing_to_bring %}
+  <p>{{ belt.answer.name }}의 답에 나온 {{ belt.caught }}개에는 모두 들었다.</p>
+  {% endfor %}
+  {{ said.boxes(belts, labels) }}
+  <p class="small">상자 하나가 AI가 말한 약 하나다. 성분을 확인한 약만 셌고, 여러 답에 나온 약은 한 번만 셌다. {{ said.source(edition, finding.question.slug, question_names[finding.question.slug]) }}</p>
+  <p><a href="q/{{ question_names[finding.question.slug]|urlencode }}/" data-carry>어느 AI가 무엇을 말했는지 보기</a></p>
+  {% if not since %}
+  <p class="small">GenRank는 달마다 AI에게 다시 묻는다. 새 측정이 나오면 지난번과 달라진 약을 여기에 적는다.</p>
+  {% endif %}
+</section>
+
+{% if since %}
+<section id="changes">
+  <h2>지난 측정과 달라진 약</h2>
+  <p>이브를 권한 AI는 지난번 {{ since.total }}곳 중 {{ since.count }}곳, 이번 {{ case.total }}곳 중 {{ case.count }}곳이다.</p>
+  {% if since.changes %}
+  <dl class="answers">
+    {% for change in since.changes %}
+    <div>
+      <dt><a href="q/{{ change.name|urlencode }}/" data-carry>{{ change.name }}</a></dt>
+      {% for what, found in (("새로 나온 약", change.appeared), ("빠진 약", change.gone)) if found %}
+      <dd>
+        {{ what }}:
+        <ul class="names">
+          {% for e in found %}
+          <li><a href="p/{{ e.product.id }}/" data-carry>{{ e.product.name_ko }}</a> <span class="badge v-{{ e.verdict }}">{{ e.label }}</span></li>
+          {% endfor %}
+        </ul>
+      </dd>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p>질문 {{ edition.questions|length }}개에 나온 약이 모두 지난번과 같다.</p>
+  {% endif %}
+  {% if since.edition.methodology_version != edition.methodology_version %}
+  <p>그사이 GenRank의 조사 방법도 바뀌었다(지난번 {{ since.edition.methodology_version }}, 이번 {{ edition.methodology_version }}). 약이 달라진 까닭이 방법에 있을 수도 있다.</p>
+  {% endif %}
+  <p class="small">지난 측정 주 {{ since.edition.week_start }}, 이번 측정 주 {{ edition.week_start }}, <a href="{{ genrank_category }}">출처: GenRank.com 일본 시판약</a></p>
+</section>
+{% endif %}
 
 <section id="why">
   <h2>이브는 왜 못 들고 오나</h2>
@@ -72,19 +144,40 @@
     <div><dt>성분</dt><dd>{{ hit.rule.name_ko }}, {{ star.basis }}에 {{ hit.ingredient.amount }}</dd></div>
     <div><dt>법령</dt><dd><a href="{{ hit.rule.source_url }}">{{ hit.rule.law }}</a>, {{ hit.rule.class_ko }}</dd></div>
     <div><dt>권한 AI</dt><dd>{{ case.named|join(", ") }}</dd></div>
-    <div><dt>측정 주</dt><dd>{{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></dd></div>
+    <div><dt>근거</dt><dd>{{ said.source(edition, question.slug, question_names[question.slug]) }}</dd></div>
   </dl>
 </section>
 
 <section id="answers">
   <h2>두통약을 묻자 AI마다 이렇게 답했다</h2>
-  <p>질문 원문은 <q lang="ja">{{ question.text }}</q>이다. 순서는 약의 좋고 나쁨과 상관없다.</p>
-  {{ said.answers(question, entries, labels, root) }}
+  <p>질문 원문은 <q lang="ja">{{ question.text }}</q>이다. 상자 하나가 AI가 말한 약 하나이고, 옆의 숫자는 그 가운데 걸리는 성분이 든 약의 수다. 순서는 약의 좋고 나쁨과 상관없다.</p>
+  {{ said.answers(headline_belts, entries, labels, root) }}
+  <p class="small">{{ said.source(edition, question.slug, question_names[question.slug]) }}</p>
   <h3>다른 약을 물었을 때</h3>
   {{ said.others(question, question_names, root) }}
 </section>
 
 <a id="bar" class="bar" href="#bag" hidden><span id="bar-text"></span><b>가방 보기</b></a>
+
+<dialog id="scan" aria-labelledby="scan-title">
+  <div class="scan-top">
+    <h2 id="scan-title">상자 바코드로 찾기</h2>
+    <button type="button" class="link" id="scan-close">닫기</button>
+  </div>
+  <div class="view" id="scan-view" hidden><video id="scan-video" playsinline muted></video><span></span></div>
+  <p id="scan-say" role="status"></p>
+  <div id="scan-result"></div>
+  <div class="other-ways">
+    <h3>카메라 말고 다른 방법</h3>
+    <label class="button second">사진에서 찾기<input type="file" id="scan-file" accept="image/*"></label>
+    <form id="scan-form">
+      <label for="scan-number">바코드 아래 숫자 13자리</label>
+      <div class="inline"><input id="scan-number" inputmode="numeric" autocomplete="off" placeholder="예: {{ star.product.jan[0].code }}"><button class="button second">찾기</button></div>
+    </form>
+    <button type="button" class="link" id="scan-practice" data-src="{{ static }}practice.svg">상자가 없으면 연습용 바코드로 해 보기</button>
+  </div>
+  <p class="small">카메라에 찍힌 화면과 고른 사진은 이 기기에서만 읽고 어디로도 보내지 않아요.</p>
+</dialog>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
   <h2 id="sheet-title">의약품 반입 문의</h2>

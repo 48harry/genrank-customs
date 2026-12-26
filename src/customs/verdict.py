@@ -64,6 +64,14 @@ class Ingredient(_Record):
     amount: str | None = None
 
 
+class Barcode(_Record):
+    """상자 바코드 번호 하나. 포장 크기마다 번호가 다르다."""
+
+    code: str
+    pack: str
+    source_url: str
+
+
 class Product(_Record):
     """성분표의 제품 하나. verdict와 controlled는 손으로 적힌 값이다."""
 
@@ -80,6 +88,7 @@ class Product(_Record):
     source_type: str | None
     checked_at: date | None
     discontinued: bool
+    jan: tuple[Barcode, ...] = ()
     note_ko: str
 
 

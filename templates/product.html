@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "photo.html" as pic %}
+{% import "answers.html" as said %}
 {% set product = entry.product %}
 {% block title %}{{ entry.product.name_ko }} 한국 반입, 걸리는 성분과 근거 | 세관 검색대{% endblock %}
 {% block description %}{{ entry.product.name_ko }}({{ entry.product.name_ja }}): {{ entry.label }}. {{ entry.product.reason_ko }}{% endblock %}
@@ -12,7 +13,7 @@
   </div>
   {% if product.discontinued %}<p>지금은 만들지 않는 약이다.</p>{% endif %}
   {% if product.note_ko %}<p>{{ product.note_ko }}</p>{% endif %}
-  <a class="button" href="{{ root }}#bag={{ product.id }}" data-add="{{ product.id }}">내 가방에 담기</a>
+  <a class="button" href="{{ root }}#bag={{ product.id }}" data-add="{{ product.id }}" data-verdict="{{ entry.verdict }}">내 가방에 담기</a>
   {% if product.id in photos %}
   <figure>
     {{ pic.picture(photos[product.id], root + static, product.name_ko + " 제품 사진") }}
@@ -82,11 +83,18 @@
 <section>
   <h2>일본어로 물었을 때 이 약을 말한 AI</h2>
   {% for n in namings %}
-  <p><a href="{{ root }}q/{{ question_names[n.question.slug]|urlencode }}/" data-carry>{{ n.label }}</a> 질문에서 {{ n.question.answers|length }}곳 중 {{ n.answers|length }}곳: {{ n.answers|map(attribute="name")|join(", ") }}</p>
+  <p><a href="{{ root }}q/{{ question_names[n.question.slug]|urlencode }}/" data-carry>{{ n.label }}</a> 질문에서 {{ n.question.answers|length }}곳 중 {{ n.answers|length }}곳: {{ n.answers|map(attribute="name")|join(", ") }}<br><span class="small">{{ said.source(edition, n.question.slug, question_names[n.question.slug]) }}</span></p>
   {% else %}
   <p>이번 측정의 질문 {{ edition.questions|length }}개에서 이 제품 이름을 그대로 말한 AI는 없었다.</p>
   {% endfor %}
-  <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+  {% if entry.hits and answered %}
+  <p>이 약을 말한 답 {{ answered }}개 가운데 {{ entry.hits|map(attribute="rule.name_ko")|unique|join(", ")|subject }} 들었다고 알린 답은 {{ told|how_many(answered) }}.</p>
+  {% endif %}
+  {% if said_names %}
+  <p>GenRank.com에서 보는 이 약의 순위: {% for m in said_names %}<a href="{{ genrank("e", m.slug) }}" lang="ja">{{ m.name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+  {% else %}
+  <p>측정 주 {{ edition.week_start }}, <a href="{{ genrank_category }}">출처: GenRank.com 일본 시판약</a></p>
+  {% endif %}
 </section>
 
 <p class="find"><a href="{{ root }}#medicines" data-carry>다른 약 찾기</a></p>

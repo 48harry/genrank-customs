@@ -1,10 +1,22 @@
+{# 답 하나에 나온 약을 말한 순서대로 상자 하나씩으로 늘어놓고, 같은 내용을 글로도 적는다. #}
+{% macro row(belt) %}
+<dd class="row">
+  {% if belt.verdicts %}
+  <span class="belt" aria-hidden="true">{% for verdict in belt.verdicts %}<i class="{{ "v-" ~ verdict if verdict else "vague" }}"></i>{% endfor %}</span>
+  {% endif %}
+  {% set vague = belt.verdicts|length - belt.confirmed %}
+  <span>{% if belt.confirmed %}{{ belt.confirmed }}개 중 <b>{{ belt.caught }}개</b>{{ ", " if vague }}{% endif %}{% if vague %}정할 수 없는 이름 {{ vague }}개{% endif %}{% if not belt.verdicts %}제품 이름 없이 답했다{% endif %}</span>
+</dd>
+{% endmacro %}
+
 {# 질문 하나에 AI마다 무엇을 말했는지. 판정별로 모아 적는다. #}
-{% macro answers(question, entries, labels, root) %}
+{% macro answers(belts, entries, labels, root) %}
   <dl class="answers">
-    {% for answer in question.answers %}
+    {% for belt in belts %}
     <div>
-      <dt>{{ answer.name }}</dt>
-      {% for verdict, found in answer|by_verdict(entries) %}
+      <dt>{{ belt.answer.name }}</dt>
+      {{ row(belt) }}
+      {% for verdict, found in belt.answer|by_verdict(entries) %}
       <dd>
         <span class="badge v-{{ verdict }}">{{ labels[verdict] }}</span>
         <ul class="names">
@@ -14,24 +26,46 @@
         </ul>
       </dd>
       {% endfor %}
-      {% set vague = answer.mentions|rejectattr("product_id")|list %}
+      {% set vague = belt.answer.mentions|rejectattr("product_id")|list %}
       {% if vague %}
       <dd>
         <span class="badge v-unknown">제품을 하나로 정할 수 없음</span>
         <ul class="names" lang="ja">
           {% for m in vague %}
-          <li>{{ m.name }}</li>
+          <li>{% if m.slug %}<a href="{{ genrank("e", m.slug) }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</li>
           {% endfor %}
         </ul>
       </dd>
-      {% endif %}
-      {% if not answer.mentions %}
-      <dd class="small">제품 이름 없이 답했다</dd>
       {% endif %}
     </div>
     {% endfor %}
   </dl>
 {% endmacro %}
+
+{# 답마다 말한 약의 판정만 견주는 그림. #}
+{% macro boxes(belts, labels) %}
+  <dl class="boxes">
+    {% for belt in belts %}
+    <div>
+      <dt>{{ belt.answer.name }}</dt>
+      {{ row(belt) }}
+    </div>
+    {% endfor %}
+  </dl>
+  <ul class="legend small">
+    {% for verdict, label in labels.items() if belts|map(attribute="verdicts")|sum(start=())|select("equalto", verdict)|list %}
+    <li><i class="v-{{ verdict }}" aria-hidden="true"></i>{{ label }}</li>
+    {% endfor %}
+    {% if belts|map(attribute="verdicts")|sum(start=())|select("none")|list %}
+    <li><i class="vague" aria-hidden="true"></i>하나로 정할 수 없는 이름</li>
+    {% endif %}
+  </ul>
+{% endmacro %}
+
+{# 숫자 옆에 적는 측정 주와, 같은 질문을 보여 주는 GenRank 페이지. #}
+{% macro source(edition, slug, name) %}
+측정 주 {{ edition.week_start }}, <a href="{{ genrank("q", slug) }}">출처: GenRank.com {{ name }} 질문</a>
+{%- endmacro %}
 
 {# 다른 질문으로 가는 링크. #}
 {% macro others(question, question_names, root) %}

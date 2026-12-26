@@ -11,9 +11,9 @@
     <li><div class="row v-{{ verdict }}"><b>{{ count }}개</b>{{ labels[verdict] }}</div></li>
     {% endfor %}
   </ul>
-  <p class="small">표에 있는 약만 한 번씩 센 수다. 순서는 약의 좋고 나쁨과 상관없다.</p>
-  {{ said.answers(question, entries, labels, root) }}
-  <p class="small">측정 주 {{ edition.week_start }}, <a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+  <p class="small">표에 있는 약만 한 번씩 센 수다. 순서는 약의 좋고 나쁨과 상관없다. 아래 상자 하나는 AI가 말한 약 하나이고, 옆의 숫자는 그 가운데 걸리는 성분이 든 약의 수다.</p>
+  {{ said.answers(belts, entries, labels, root) }}
+  <p class="small">{{ said.source(edition, question.slug, name) }}</p>
 </section>
 <section>
   <h2>다른 약을 물었을 때</h2>

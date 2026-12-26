@@ -6,7 +6,7 @@ import httpx
 import pytest
 from pydantic import SecretStr
 
-from customs.genrank import GenRankClient, GenRankError
+from customs.genrank import GenRankClient, GenRankError, page_url
 
 
 class Harness:
@@ -162,3 +162,13 @@ def test_network_failure_is_an_error(tmp_path: Path) -> None:
         h.client.runs()
 
     assert caught.value.status is None
+
+
+def test_page_address_escapes_japanese_names() -> None:
+    """slug에 일본어와 #가 될 수 있는 글자가 들어 있어 그대로 적으면 다른 주소가 된다."""
+    assert page_url("q", "cold-flu-medicines-ja") == (
+        "https://www.genrank.com/ja-jp/q/cold-flu-medicines-ja"
+    )
+    assert page_url("e", "イブa錠") == (
+        "https://www.genrank.com/ja-jp/e/%E3%82%A4%E3%83%96a%E9%8C%A0"
+    )

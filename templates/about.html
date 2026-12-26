@@ -42,11 +42,31 @@
   <h2>AI의 답은 어디서 왔나</h2>
   <p>GenRank.com이 일본어 질문을 AI에 물어 기록한 결과를 API로 받는다. 지금 쓰는 기록은 측정 주 {{ edition.week_start }}이고 질문은 {{ edition.questions|length }}개다. 답한 AI는 {{ edition.questions[0].answers|map(attribute="name")|join(", ") }}다.</p>
   <p>"6곳 중 4곳"처럼 적은 수에서 전체는 답한 AI의 수다. 제품 이름을 말하지 않은 AI도 들어 있다. 많이 나왔다고 좋은 약이라는 뜻은 아니다.</p>
-  <p><a href="{{ genrank_url }}">출처: GenRank.com</a></p>
+  <h3>질문마다 GenRank.com에서 원문 보기</h3>
+  <ul class="dots">
+    {% for q in edition.questions %}
+    <li>{{ question_names[q.slug] }}, <a href="{{ genrank("q", q.slug) }}" lang="ja">{{ q.text }}</a></li>
+    {% endfor %}
+    <li><a href="{{ genrank_category }}">일본 시판약과 상비약 전체 순위</a></li>
+  </ul>
+</section>
+<section>
+  <h2>연습용 바코드</h2>
+  <p>약 상자가 없어도 바코드 찾기를 해 볼 수 있다. 이 그림을 다른 화면에 띄우고 첫 화면의 상자 바코드 찍기로 찍는다. {{ practice[0].product.name_ko }} {{ practice[1] }} 상자의 바코드이고 번호는 {{ practice[0].product.jan[0].code }}이다.</p>
+  <figure><img src="{{ root }}{{ static }}practice.svg" alt="연습용 바코드 {{ practice[0].product.jan[0].code }}" width="452" height="320"></figure>
+  <p>번호는 제조사 페이지와 일본 약국의 상품 페이지에서 {{ codes }}개를 확인했다. 약국 페이지의 성분표가 이 표와 다르면 넣지 않았다. 표에 없는 번호는 판정하지 않고, 이름이나 성분표 글자로 찾게 한다.</p>
+</section>
+<section>
+  <h2>새 측정을 받지 못했을 때</h2>
+  <p>하루에 한 번 GenRank.com에 새 측정이 나왔는지 묻는다. 답이 없거나 오류가 나면 지난 측정 기록을 그대로 보여 주고, 언제 확인하지 못했는지를 모든 화면의 맨 아래에 적는다.</p>
+  <p>화면을 열 때도 지금 보는 기록이 가장 새것인지 다시 확인한다. 이 확인이 늦거나 인터넷이 끊기면 같은 자리에 알리고, 그동안에도 약 찾기는 그대로 된다.</p>
 </section>
 <section>
   <h2>가방과 개인정보</h2>
-  <p>가방에 담은 약은 페이지 주소의 # 뒤에만 들어간다. 이 부분은 서버로 보내지지 않는다. 주소를 받은 사람은 가방을 볼 수 있다.</p>
+  <p>가방에 담은 약은 이 기기의 브라우저와 페이지 주소의 # 뒤에만 들어간다. 둘 다 서버로 보내지 않는다. 다음에 열면 담은 약이 그대로 있고, 그사이 판정이 바뀐 약이 있으면 알려 준다. 가방 비우기를 누르면 이 기기에서도 지워진다.</p>
+  <p>주소를 받은 사람은 가방을 볼 수 있다. 받은 가방을 열어도 내 가방은 바뀌지 않고, 합칠지는 직접 고른다.</p>
+  <p>귀국 전날 알림은 이 기기에서 캘린더 파일을 만드는 것이다. 연락처를 묻거나 문자를 보내지 않는다.</p>
+  <p>카메라는 단추를 누를 때만 켜고 창을 닫으면 끈다. 찍힌 화면과 고른 사진, 붙여 넣은 글은 이 기기에서만 읽고 어디로도 보내지 않는다.</p>
 </section>
 <section>
   <h2>상자 사진</h2>

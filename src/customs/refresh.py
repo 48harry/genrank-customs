@@ -4,6 +4,7 @@ import logging
 from pathlib import Path
 from typing import Protocol
 
+from customs.check import save_check
 from customs.edition import latest_edition, make_edition
 from customs.genrank import GenRankClient, GenRankError, Json
 from customs.match import Matcher
@@ -28,16 +29,19 @@ class Client(Protocol):
 def refresh(client: Client, data_dir: Path) -> bool:
     """새 기록을 저장했으면 True. 새 측정이 없으면 호출 한 번으로 끝난다.
 
-    잠깐 안 되는 실패는 지난 기록을 그대로 쓰면 되므로 경고만 남긴다. 키가 막힌 것처럼
-    기다려도 풀리지 않는 실패는 그대로 올려 보낸다.
+    잠깐 안 되는 실패는 지난 기록을 그대로 쓰면 되므로 멈추지 않고, 화면에 알릴 기록만 남긴다.
+    키가 막힌 것처럼 기다려도 풀리지 않는 실패는 그대로 올려 보낸다.
     """
     try:
-        return _refresh(client, data_dir)
+        changed = _refresh(client, data_dir)
     except GenRankError as error:
         if error.status is None or error.status == 429 or error.status >= 500:
             logger.warning("새 측정을 받지 못해 지난 기록을 쓴다: %s", error)
+            save_check(data_dir, ok=False)
             return False
         raise
+    save_check(data_dir, ok=True)
+    return changed
 
 
 def _refresh(client: Client, data_dir: Path) -> bool:

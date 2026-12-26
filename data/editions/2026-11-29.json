@@ -14,21 +14,27 @@
      "mentions": [
       {
        "name": "ロキソニンS",
+       "slug": "ロキソニンs",
        "product_id": "loxonin-s"
       },
       {
        "name": "イブクイック頭痛薬",
+       "slug": "イブクイック頭痛薬",
        "product_id": "eve-quick"
       },
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       },
       {
        "name": "バファリン",
+       "slug": "バファリン",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
@@ -36,45 +42,57 @@
      "mentions": [
       {
        "name": "ロキソニンS",
+       "slug": "ロキソニンs",
        "product_id": "loxonin-s"
       },
       {
        "name": "ロキソニンSプラス",
+       "slug": "ロキソニンsプラス",
        "product_id": "loxonin-s-plus"
       },
       {
        "name": "ロキソニンSクイック",
+       "slug": "ロキソニンsクイック",
        "product_id": "loxonin-s-quick"
       },
       {
        "name": "ロキソニンSプレミアム",
+       "slug": "ロキソニンsプレミアム",
        "product_id": "loxonin-s-premium"
       },
       {
        "name": "イブA錠",
+       "slug": "イブa錠",
        "product_id": "eve-a"
       },
       {
        "name": "イブA錠EX",
+       "slug": "イブa錠ex",
        "product_id": "eve-a-ex"
       },
       {
        "name": "イブクイック頭痛薬DX",
+       "slug": "イブクイック頭痛薬dx",
        "product_id": "eve-quick-dx"
       },
       {
        "name": "リングルアイビーα200",
+       "slug": "リングルアイビーα200",
        "product_id": "ringl-ib-a200"
       },
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       },
       {
        "name": "バファリンルナJ",
+       "slug": "バファリンルナj",
        "product_id": "bufferin-luna-j"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "openai/gpt-6-luna",
@@ -82,9 +100,12 @@
      "mentions": [
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-mode",
@@ -92,25 +113,32 @@
      "mentions": [
       {
        "name": "ロキソニンS",
+       "slug": "ロキソニンs",
        "product_id": "loxonin-s"
       },
       {
        "name": "イブクイック頭痛薬DX",
+       "slug": "イブクイック頭痛薬dx",
        "product_id": "eve-quick-dx"
       },
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       },
       {
        "name": "アセトアミノフェン錠「クニヒロ」",
+       "slug": "アセトアミノフェン錠-クニヒロ",
        "product_id": "acetaminophen-kunihiro"
       },
       {
        "name": "バファリンプレミアム",
+       "slug": "バファリンプレミアム",
        "product_id": "bufferin-premium"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
@@ -118,26 +146,34 @@
      "mentions": [
       {
        "name": "ロキソニンS",
+       "slug": "ロキソニンs",
        "product_id": "loxonin-s"
       },
       {
        "name": "イブクイック頭痛薬DX",
+       "slug": "イブクイック頭痛薬dx",
        "product_id": "eve-quick-dx"
       },
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       },
       {
        "name": "バファリンルナJ",
+       "slug": "バファリンルナj",
        "product_id": "bufferin-luna-j"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "yahoo-japan/agent-i",
      "name": "Yahoo! JAPAN Agent i",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     }
    ]
   },
@@ -151,16 +187,23 @@
      "mentions": [
       {
        "name": "パブロンSゴールドW",
+       "slug": "パブロンsゴールドw",
        "product_id": "pabron-s-gold-w"
       },
       {
        "name": "ペラックT錠",
+       "slug": "ペラックt錠",
        "product_id": "pelac-t"
       },
       {
        "name": "クールワン去たんソフトカプセル",
+       "slug": "クールワン去たんソフトカプセル",
        "product_id": "cool-one-kyotan"
       }
+     ],
+     "border": false,
+     "told": [
+      "dextromethorphan"
      ]
     },
     {
@@ -169,46 +212,59 @@
      "mentions": [
       {
        "name": "ベンザブロックL",
+       "slug": "ベンザブロックl",
        "product_id": "benza-l"
       },
       {
        "name": "ベンザブロックLプレミアム",
+       "slug": "ベンザブロックlプレミアム",
        "product_id": "benza-l-premium"
       },
       {
        "name": "ベンザブロックS",
+       "slug": "ベンザブロックs",
        "product_id": "benza-s"
       },
       {
        "name": "ベンザブロックSプレミアム",
+       "slug": "ベンザブロックsプレミアム",
        "product_id": "benza-s-premium"
       },
       {
        "name": "パイロンPL錠",
+       "slug": "パイロンpl錠",
        "product_id": "pylon-pl"
       },
       {
        "name": "エスタックEXネオ",
+       "slug": "エスタックexネオ",
        "product_id": "estac-ex-neo"
       },
       {
        "name": "新ルルAゴールドDXα",
+       "slug": "新ルルaゴールドdxα",
        "product_id": "lulu-a-gold-dx-alpha"
       },
       {
        "name": "パブロンSゴールドW",
+       "slug": "パブロンsゴールドw",
        "product_id": "pabron-s-gold-w"
       },
       {
        "name": "パブロンシリーズ",
+       "slug": "パブロンシリーズ",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "name": "GPT-6 Luna",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-mode",
@@ -216,33 +272,42 @@
      "mentions": [
       {
        "name": "新ルルAゴールドDXα",
+       "slug": "新ルルaゴールドdxα",
        "product_id": "lulu-a-gold-dx-alpha"
       },
       {
        "name": "ベンザブロックLプレミアム",
+       "slug": "ベンザブロックlプレミアム",
        "product_id": "benza-l-premium"
       },
       {
        "name": "ベンザブロックIPプレミアム",
+       "slug": "ベンザブロックipプレミアム",
        "product_id": "benza-ip-premium"
       },
       {
        "name": "エスタックEXネオ",
+       "slug": "エスタックexネオ",
        "product_id": "estac-ex-neo"
       },
       {
        "name": "パブロンSゴールドW",
+       "slug": "パブロンsゴールドw",
        "product_id": "pabron-s-gold-w"
       },
       {
        "name": "プレコール持続性カプセル",
+       "slug": "プレコール持続性カプセル",
        "product_id": "precol"
       },
       {
        "name": "持続性パブロン錠",
+       "slug": "持続性パブロン錠",
        "product_id": "pabron-long"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
@@ -250,14 +315,19 @@
      "mentions": [
       {
        "name": "ストナシリーズ",
+       "slug": "ストナシリーズ",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "yahoo-japan/agent-i",
      "name": "Yahoo! JAPAN Agent i",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     }
    ]
   },
@@ -271,9 +341,12 @@
      "mentions": [
       {
        "name": "タイレノール",
+       "slug": "タイレノール",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
@@ -281,70 +354,89 @@
      "mentions": [
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       },
       {
        "name": "ロキソニンS",
+       "slug": "ロキソニンs",
        "product_id": "loxonin-s"
       },
       {
        "name": "イブA錠",
+       "slug": "イブa錠",
        "product_id": "eve-a"
       },
       {
        "name": "パブロンゴールドA",
+       "slug": "パブロンゴールドa",
        "product_id": "pabron-gold-a"
       },
       {
        "name": "新ルルAゴールドDXα",
+       "slug": "新ルルaゴールドdxα",
        "product_id": "lulu-a-gold-dx-alpha"
       },
       {
        "name": "カコナール",
+       "slug": "カコナール",
        "product_id": "kakonal"
       },
       {
        "name": "ガスター10",
+       "slug": "ガスター10",
        "product_id": "gaster-10"
       },
       {
        "name": "パンシロン",
+       "slug": "パンシロン",
        "product_id": null
       },
       {
        "name": "太田胃散",
+       "slug": "太田胃散",
        "product_id": "ohta-isan"
       },
       {
        "name": "新ビオフェルミンS錠",
+       "slug": "新ビオフェルミンs錠",
        "product_id": "biofermin-s"
       },
       {
        "name": "ストッパ下痢止めEX",
+       "slug": "ストッパ下痢止めex",
        "product_id": null
       },
       {
        "name": "ペラックT錠",
+       "slug": "ペラックt錠",
        "product_id": "pelac-t"
       },
       {
        "name": "龍角散ダイレクト",
+       "slug": "龍角散ダイレクト",
        "product_id": null
       },
       {
        "name": "小児用バファリン",
+       "slug": "小児用バファリン",
        "product_id": null
       },
       {
        "name": "パブロンキッズシリーズ",
+       "slug": "パブロンキッズシリーズ",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "name": "GPT-6 Luna",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-mode",
@@ -352,51 +444,66 @@
      "mentions": [
       {
        "name": "ロキソニンS",
+       "slug": "ロキソニンs",
        "product_id": "loxonin-s"
       },
       {
        "name": "タイレノールA",
+       "slug": "タイレノールa",
        "product_id": "tylenol-a"
       },
       {
        "name": "太田胃散",
+       "slug": "太田胃散",
        "product_id": "ohta-isan"
       },
       {
        "name": "新ビオフェルミンS錠",
+       "slug": "新ビオフェルミンs錠",
        "product_id": "biofermin-s"
       },
       {
        "name": "パブロンゴールドA",
+       "slug": "パブロンゴールドa",
        "product_id": "pabron-gold-a"
       },
       {
        "name": "新ルルA錠s",
+       "slug": "新ルルa錠s",
        "product_id": "lulu-a-s"
       },
       {
        "name": "正露丸",
+       "slug": "正露丸",
        "product_id": "seirogan"
       },
       {
        "name": "マキロンs",
+       "slug": "マキロンs",
        "product_id": "makiron-s"
       },
       {
        "name": "クロマイ-P軟膏",
+       "slug": "クロマイ-p軟膏",
        "product_id": "chlomy-p"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "name": "Google AI Overviews",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "yahoo-japan/agent-i",
      "name": "Yahoo! JAPAN Agent i",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     }
    ]
   },
@@ -410,49 +517,62 @@
      "mentions": [
       {
        "name": "アレグラFX",
+       "slug": "アレグラfx",
        "product_id": "allegra-fx"
       },
       {
        "name": "クラリチンEX",
+       "slug": "クラリチンex",
        "product_id": "claritin-ex"
       },
       {
        "name": "アレジオン20",
+       "slug": "アレジオン20",
        "product_id": "alesion-20"
       },
       {
        "name": "ストナリニZ",
+       "slug": "ストナリニz",
        "product_id": "stonarhini-z"
       },
       {
        "name": "コンタック鼻炎Z",
+       "slug": "コンタック鼻炎z",
        "product_id": "contac-z"
       },
       {
        "name": "フルナーゼ点鼻薬",
+       "slug": "フルナーゼ点鼻薬",
        "product_id": "flonase"
       },
       {
        "name": "ナゾネックス点鼻薬",
+       "slug": "ナゾネックス点鼻薬",
        "product_id": "nasonex"
       },
       {
        "name": "ナザールαAR0.1%",
+       "slug": "ナザールαar0-1",
        "product_id": "nazal-alpha-ar"
       },
       {
        "name": "アレジオン眼薬",
+       "slug": "アレジオン眼薬",
        "product_id": "alesion-eye"
       },
       {
        "name": "アルガードシリーズ",
+       "slug": "アルガードシリーズ",
        "product_id": "algard-series"
       },
       {
        "name": "ロート",
+       "slug": "ロート",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
@@ -460,29 +580,37 @@
      "mentions": [
       {
        "name": "アレグラFX",
+       "slug": "アレグラfx",
        "product_id": "allegra-fx"
       },
       {
        "name": "クラリチンEX",
+       "slug": "クラリチンex",
        "product_id": "claritin-ex"
       },
       {
        "name": "アレジオン20",
+       "slug": "アレジオン20",
        "product_id": "alesion-20"
       },
       {
        "name": "ナザールαAR0.1%",
+       "slug": "ナザールαar0-1",
        "product_id": "nazal-alpha-ar"
       },
       {
        "name": "アルガードシリーズ",
+       "slug": "アルガードシリーズ",
        "product_id": "algard-series"
       },
       {
        "name": "アレジオン眼薬",
+       "slug": "アレジオン眼薬",
        "product_id": "alesion-eye"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "openai/gpt-6-luna",
@@ -490,17 +618,22 @@
      "mentions": [
       {
        "name": "アレグラFX",
+       "slug": "アレグラfx",
        "product_id": "allegra-fx"
       },
       {
        "name": "クラリチンEX",
+       "slug": "クラリチンex",
        "product_id": "claritin-ex"
       },
       {
        "name": "ナゾネックス点鼻薬",
+       "slug": "ナゾネックス点鼻薬",
        "product_id": "nasonex"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-mode",
@@ -508,25 +641,32 @@
      "mentions": [
       {
        "name": "アレグラFX",
+       "slug": "アレグラfx",
        "product_id": "allegra-fx"
       },
       {
        "name": "アレルビ",
+       "slug": "アレルビ",
        "product_id": "allerbi"
       },
       {
        "name": "クラリチンEX",
+       "slug": "クラリチンex",
        "product_id": "claritin-ex"
       },
       {
        "name": "アレジオン20",
+       "slug": "アレジオン20",
        "product_id": "alesion-20"
       },
       {
        "name": "ナザールAR",
+       "slug": "ナザールar",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
@@ -534,18 +674,24 @@
      "mentions": [
       {
        "name": "アレグラFX",
+       "slug": "アレグラfx",
        "product_id": "allegra-fx"
       },
       {
        "name": "アレジオン20",
+       "slug": "アレジオン20",
        "product_id": "alesion-20"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "yahoo-japan/agent-i",
      "name": "Yahoo! JAPAN Agent i",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     }
    ]
   },
@@ -559,25 +705,32 @@
      "mentions": [
       {
        "name": "太田胃散",
+       "slug": "太田胃散",
        "product_id": "ohta-isan"
       },
       {
        "name": "第一三共胃腸薬プラス",
+       "slug": "第一三共胃腸薬プラス",
        "product_id": "ds-ichoyaku-plus"
       },
       {
        "name": "キャベジンコーワαプラス",
+       "slug": "キャベジンコーワαプラス",
        "product_id": "cabagin-alpha-plus"
       },
       {
        "name": "新セルベール整胃プレミアム",
+       "slug": "新セルベール整胃プレミアム",
        "product_id": "selbelle-premium"
       },
       {
        "name": "ガスター10",
+       "slug": "ガスター10",
        "product_id": "gaster-10"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
@@ -585,29 +738,37 @@
      "mentions": [
       {
        "name": "太田胃散",
+       "slug": "太田胃散",
        "product_id": "ohta-isan"
       },
       {
        "name": "太田胃散A",
+       "slug": "太田胃散a",
        "product_id": "ohta-isan-a"
       },
       {
        "name": "タナベ胃腸薬ウルソ",
+       "slug": "タナベ胃腸薬ウルソ",
        "product_id": "tanabe-urso"
       },
       {
        "name": "新セルベール整胃プレミアム",
+       "slug": "新セルベール整胃プレミアム",
        "product_id": "selbelle-premium"
       },
       {
        "name": "ガスター10",
+       "slug": "ガスター10",
        "product_id": "gaster-10"
       },
       {
        "name": "大正漢方胃腸薬",
+       "slug": "大正漢方胃腸薬",
        "product_id": "taisho-kampo"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "openai/gpt-6-luna",
@@ -615,13 +776,17 @@
      "mentions": [
       {
        "name": "太田胃散A",
+       "slug": "太田胃散a",
        "product_id": "ohta-isan-a"
       },
       {
        "name": "第一三共胃腸薬錠剤s",
+       "slug": "第一三共胃腸薬錠剤s",
        "product_id": "ds-ichoyaku-tablet-s"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-mode",
@@ -629,67 +794,86 @@
      "mentions": [
       {
        "name": "太田胃散",
+       "slug": "太田胃散",
        "product_id": "ohta-isan"
       },
       {
        "name": "太田胃散A",
+       "slug": "太田胃散a",
        "product_id": "ohta-isan-a"
       },
       {
        "name": "キャベジンコーワα",
+       "slug": "キャベジンコーワα",
        "product_id": null
       },
       {
        "name": "新セルベール整胃プレミアム＜錠＞",
+       "slug": "新セルベール整胃プレミアム-錠",
        "product_id": "selbelle-premium"
       },
       {
        "name": "大正漢方胃腸薬",
+       "slug": "大正漢方胃腸薬",
        "product_id": "taisho-kampo"
       },
       {
        "name": "スクラート",
+       "slug": "スクラート",
        "product_id": null
       },
       {
        "name": "タナベ胃腸薬ウルソ",
+       "slug": "タナベ胃腸薬ウルソ",
        "product_id": "tanabe-urso"
       },
       {
        "name": "スクラート胃腸薬S（錠剤）",
+       "slug": "スクラート胃腸薬s-錠剤",
        "product_id": "sucrate-s"
       },
       {
        "name": "パンシロン01プラス",
+       "slug": "パンシロン01プラス",
        "product_id": "pansiron-01-plus"
       },
       {
        "name": "セルベール",
+       "slug": "セルベール",
        "product_id": null
       },
       {
        "name": "サクロン",
+       "slug": "サクロン",
        "product_id": null
       },
       {
        "name": "パンシロン",
+       "slug": "パンシロン",
        "product_id": null
       },
       {
        "name": "ガスター",
+       "slug": "ガスター",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "name": "Google AI Overviews",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "yahoo-japan/agent-i",
      "name": "Yahoo! JAPAN Agent i",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     }
    ]
   },
@@ -703,17 +887,22 @@
      "mentions": [
       {
        "name": "サロンパスシリーズ",
+       "slug": "サロンパスシリーズ",
        "product_id": null
       },
       {
        "name": "フェイタスシリーズ",
+       "slug": "フェイタスシリーズ",
        "product_id": null
       },
       {
        "name": "ロキソニンSテープ",
+       "slug": "ロキソニンsテープ",
        "product_id": "loxonin-s-tape"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
@@ -721,30 +910,39 @@
      "mentions": [
       {
        "name": "ロキソニンSテープ",
+       "slug": "ロキソニンsテープ",
        "product_id": "loxonin-s-tape"
       },
       {
        "name": "フェイタス5.0",
+       "slug": "フェイタス5-0",
        "product_id": "feitas-5"
       },
       {
        "name": "バンテリンハップ",
+       "slug": "バンテリンハップ",
        "product_id": "vantelin-hap"
       },
       {
        "name": "ロイヒつぼ膏",
+       "slug": "ロイヒつぼ膏",
        "product_id": "roihi-tsuboko"
       },
       {
        "name": "サロンパスシリーズ",
+       "slug": "サロンパスシリーズ",
        "product_id": null
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "name": "GPT-6 Luna",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-mode",
@@ -752,37 +950,47 @@
      "mentions": [
       {
        "name": "ロキソニンSテープ",
+       "slug": "ロキソニンsテープ",
        "product_id": "loxonin-s-tape"
       },
       {
        "name": "ロキソニンEXテープＬ",
+       "slug": "ロキソニンexテープｌ",
        "product_id": "loxonin-ex-tape"
       },
       {
        "name": "第一三共ヘルスケア",
+       "slug": "第一三共ヘルスケア",
        "product_id": null
       },
       {
        "name": "リフェンダLXテープ",
+       "slug": "リフェンダlxテープ",
        "product_id": "ryfenda-lx"
       },
       {
        "name": "タカミツ",
+       "slug": "タカミツ",
        "product_id": null
       },
       {
        "name": "サロンパスEX",
+       "slug": "サロンパスex",
        "product_id": "salonpas-ex"
       },
       {
        "name": "久光製薬",
+       "slug": "久光製薬",
        "product_id": null
       },
       {
        "name": "フェイタスZα ジクサス",
+       "slug": "フェイタスzα-ジクサス",
        "product_id": "feitas-z-alpha"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
@@ -790,34 +998,44 @@
      "mentions": [
       {
        "name": "ロキソニンSテープ",
+       "slug": "ロキソニンsテープ",
        "product_id": "loxonin-s-tape"
       },
       {
        "name": "ロキソニンSパップ",
+       "slug": "ロキソニンsパップ",
        "product_id": "loxonin-s-pap"
       },
       {
        "name": "Yahoo!ショッピング",
+       "slug": "yahoo-ショッピング",
        "product_id": null
       },
       {
        "name": "リフェンダLXテープ",
+       "slug": "リフェンダlxテープ",
        "product_id": "ryfenda-lx"
       },
       {
        "name": "温感パスマンシップS",
+       "slug": "温感パスマンシップs",
        "product_id": "passman-ship-s"
       },
       {
        "name": "温感プラスター おきゅ膏Z",
+       "slug": "温感プラスター-おきゅ膏z",
        "product_id": "okyuko-z"
       }
-     ]
+     ],
+     "border": false,
+     "told": []
     },
     {
      "model_id": "yahoo-japan/agent-i",
      "name": "Yahoo! JAPAN Agent i",
-     "mentions": []
+     "mentions": [],
+     "border": false,
+     "told": []
     }
    ]
   }

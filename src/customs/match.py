@@ -6,7 +6,7 @@ GenRank의 slug는 일본어 이름에서 만든 값이라 성분표의 id와 �
 
 from collections.abc import Iterable
 
-from customs.verdict import Product, Rules, Verdict, judge, normalize
+from customs.verdict import Product, Rules, Verdict, find_controlled, judge, normalize
 
 # 같은 제품인데 GenRank의 표기가 성분표와 다른 것. 근거는 docs/api-check.md에 있다.
 # 시리즈나 상표 전체를 가리키는 이름은 제품마다 성분이 달라 넣지 않는다.
@@ -49,6 +49,10 @@ class Matcher:
     def find(self, name: str) -> Product | None:
         """이름이 가리키는 제품을 찾는다. 표에 없으면 None이다."""
         return self._by_name.get(normalize(name))
+
+    def ingredients(self, text: str) -> list[str]:
+        """글에 이름이 나온 걸리는 성분의 id."""
+        return find_controlled(text, self._rules)
 
     def judge(self, name: str) -> Verdict:
         """이름으로 판정한다. 표에 없으면 unknown이다."""
