@@ -96,3 +96,7 @@ npm test
 화면 글꼴은 Pretendard GOV, 공유 그림의 일본어 글꼴은 IBM Plex Sans JP에서 필요한 글자만 남기고 이름을 바꾼 것이다. 라이선스는 [OFL-Pretendard.txt](assets/fonts/OFL-Pretendard.txt)와 [OFL-Plex.txt](assets/fonts/OFL-Plex.txt)에 있다.
 
 상자 사진은 누구나 쓸 수 있게 공개된 것만 [assets/photos](assets/photos)에 넣고, 찍은 사람과 라이선스를 [data/photos.json](data/photos.json)에 적는다. 두 곳에 더하면 그 약의 페이지에 사진이 나온다. 직접 찍은 사진도 같은 방법으로 넣는다. 사진마다 라이선스가 다르다. 잘라 쓴 CC BY-SA 사진은 고친 사진도 같은 라이선스를 따른다. 사진이 없는 약은 [data/official-pages.json](data/official-pages.json)에 적은 제조사 페이지로 잇는다. 제조사가 링크 조건을 둔 곳은 넣지 않는다.
+
+## 라이선스
+
+코드와 문서, 직접 정리한 표는 [MIT 라이선스](LICENSE)를 따른다. 글꼴, 상자 사진, 사진이 나오는 시연 영상과 화면 그림에는 위에 적은 저마다의 라이선스가 붙는다. [data/editions](data/editions)의 측정 기록은 GenRank.com의 자료라서 MIT에 들지 않는다.
